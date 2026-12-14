@@ -1,11 +1,12 @@
 // 장보기 목록 (/list)
 // S5: 점검 완료 후 이번 장보기 물건 이름만 보여 줘요 (docs/slices.md S5 완료 조건).
 // S6: 진행 중인 장보기가 있으면 맨 위에 "가족에게 묻기" 버튼.
-// 나/가족 표시와 체크(S8), 장보기 완료(S10)는 그 슬라이스에서 붙여요.
+// S8: 물건마다 "나" / "가족" 표시 + 체크 칸. 장보기 완료(S10)는 그 슬라이스에서 붙여요.
 import { Suspense } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import ShareButton from "./share-button";
+import ItemList, { type ListItem } from "./item-list";
 
 export default function ListPage() {
   return (
@@ -43,7 +44,7 @@ async function List() {
   // 내 진행 중(open) 장보기와 그 물건을 함께 읽어요. 다른 사람 것은 RLS가 막아요.
   const { data: trips, error } = await supabase
     .from("shopping_trips")
-    .select("id, share_token, trip_items(id, name, created_at)")
+    .select("id, share_token, trip_items(id, name, source, checked, created_at)")
     .eq("status", "open")
     .limit(1);
 
@@ -63,7 +64,7 @@ async function List() {
     );
   }
 
-  const items = [...(trip.trip_items as { id: string; name: string; created_at: string }[])].sort(
+  const items = [...(trip.trip_items as (ListItem & { created_at: string })[])].sort(
     (a, b) => a.created_at.localeCompare(b.created_at) || a.id.localeCompare(b.id),
   );
 
@@ -73,13 +74,9 @@ async function List() {
       {items.length === 0 ? (
         <p className="text-gray-600">아직 물건이 없어요</p>
       ) : (
-        <ol className="flex flex-col divide-y rounded border">
-          {items.map((item) => (
-            <li key={item.id} className="px-4 py-3">
-              {item.name}
-            </li>
-          ))}
-        </ol>
+        <ItemList
+          items={items.map(({ id, name, source, checked }) => ({ id, name, source, checked }))}
+        />
       )}
     </>
   );
