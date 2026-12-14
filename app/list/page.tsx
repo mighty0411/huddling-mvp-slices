@@ -1,20 +1,22 @@
 // 장보기 목록 (/list)
 // S5: 점검 완료 후 이번 장보기 물건 이름만 보여 줘요 (docs/slices.md S5 완료 조건).
 // S6: 진행 중인 장보기가 있으면 맨 위에 "가족에게 묻기" 버튼.
-// S8: 물건마다 "나" / "가족" 표시 + 체크 칸. 장보기 완료(S10)는 그 슬라이스에서 붙여요.
+// S8: 물건마다 "나" / "가족" 표시 + 체크 칸.
+// S10: 맨 아래 "장보기 완료" 버튼. 끝낸 직후(?done=1)에는 "수고했어요!" 안내.
 import { Suspense } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import ShareButton from "./share-button";
 import ItemList, { type ListItem } from "./item-list";
+import FinishButton from "./finish-button";
 
-export default function ListPage() {
+export default function ListPage({ searchParams }: PageProps<"/list">) {
   return (
     <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-4 p-6">
       <h1 className="text-2xl font-semibold">장보기 목록</h1>
       {/* 로그인 정보(쿠키)와 DB는 요청할 때만 알 수 있어서 Suspense로 감싸요 (Cache Components 규칙). */}
       <Suspense fallback={<p className="text-gray-500">불러오는 중…</p>}>
-        <List />
+        <List searchParams={searchParams} />
       </Suspense>
       <Link href="/" className="text-sm text-gray-500 underline">
         처음으로
@@ -23,7 +25,7 @@ export default function ListPage() {
   );
 }
 
-async function List() {
+async function List({ searchParams }: { searchParams: PageProps<"/list">["searchParams"] }) {
   const supabase = await createClient();
   const {
     data: { user },
@@ -54,6 +56,18 @@ async function List() {
 
   const trip = trips[0];
   if (!trip) {
+    // S10: 방금 장보기를 끝냈으면 인사와 다음 점검 링크를 보여 줘요.
+    const { done } = await searchParams;
+    if (done === "1") {
+      return (
+        <div className="flex flex-col gap-3">
+          <p>수고했어요! 다음 장보기 때 점검해요</p>
+          <Link href="/check" className="rounded border px-4 py-3 text-center">
+            점검하러 가기
+          </Link>
+        </div>
+      );
+    }
     return (
       <div className="flex flex-col gap-3">
         <p>먼저 점검을 해 주세요</p>
@@ -78,6 +92,7 @@ async function List() {
           items={items.map(({ id, name, source, checked }) => ({ id, name, source, checked }))}
         />
       )}
+      <FinishButton tripId={trip.id} />
     </>
   );
 }
