@@ -1,0 +1,66 @@
+"use client";
+// S7. 가족 화면의 입력 칸 (D3: 추가만, 내가 방금 넣은 물건만 보여 줘요)
+// "방금 넣은 물건"은 서버에서 다시 읽지 않고 이 화면이 기억만 해요.
+import { useActionState, useState } from "react";
+import { addFamilyItem, type AddResult } from "./actions";
+
+const MESSAGES: Record<Exclude<AddResult, "added">, string> = {
+  invalid: "1~30자로 적어 주세요",
+  full: "이번 장보기에는 더 넣을 수 없어요",
+  closed: "이번 장보기는 끝났어요",
+  missing: "링크를 다시 확인해 주세요",
+  error: "넣지 못했어요. 다시 눌러 주세요.",
+};
+
+export default function FamilyForm({ token }: { token: string }) {
+  const [name, setName] = useState("");
+  const [added, setAdded] = useState<string[]>([]);
+
+  const [result, action, pending] = useActionState<AddResult | null>(async () => {
+    const clean = name.trim();
+    if (clean.length < 1 || clean.length > 30) return "invalid";
+    const r = await addFamilyItem(token, clean);
+    if (r === "added") {
+      setAdded((prev) => [...prev, clean]);
+      setName("");
+    }
+    return r;
+  }, null);
+
+  return (
+    <div className="flex flex-col gap-4">
+      <form action={action} className="flex flex-col gap-2">
+        <input
+          name="name"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          placeholder="참기름"
+          autoComplete="off"
+          className="rounded border px-3 py-3"
+        />
+        <button
+          type="submit"
+          disabled={pending}
+          className="rounded bg-black px-4 py-3 font-semibold text-white"
+        >
+          {pending ? "넣는 중…" : "더하기"}
+        </button>
+        {result === "added" && <p className="text-green-700">넣었어요</p>}
+        {result && result !== "added" && <p className="text-red-600">{MESSAGES[result]}</p>}
+      </form>
+
+      {added.length > 0 && (
+        <div className="flex flex-col gap-2">
+          <p className="text-sm text-gray-600">방금 넣은 물건</p>
+          <ul data-testid="just-added" className="flex flex-col divide-y rounded border">
+            {added.map((item, i) => (
+              <li key={i} className="px-4 py-2">
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  );
+}
