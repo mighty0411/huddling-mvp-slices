@@ -1,0 +1,74 @@
+// S2. 장보는 사람이 기본 자주 사는 물건 20개를 받는다 (docs/slices.md)
+import { Suspense } from "react";
+import Link from "next/link";
+import { createClient } from "@/lib/supabase/server";
+
+export default function ItemsPage() {
+  return (
+    <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-4 p-6">
+      <h1 className="text-2xl font-semibold">자주 사는 물건</h1>
+      {/* 로그인 정보(쿠키)와 DB는 요청할 때만 알 수 있어서 Suspense로 감싸요 (Cache Components 규칙). */}
+      <Suspense fallback={<p className="text-gray-500">불러오는 중…</p>}>
+        <Items />
+      </Suspense>
+      <Link href="/" className="text-sm text-gray-500 underline">
+        처음으로
+      </Link>
+    </main>
+  );
+}
+
+async function Items() {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  // 로그인(S1)은 처음 화면에서 해요.
+  if (!user) {
+    return (
+      <p>
+        먼저{" "}
+        <Link href="/" className="underline">
+          처음 화면
+        </Link>
+        에서 시작해 주세요.
+      </p>
+    );
+  }
+
+  // 먼저 기본 20개 넣기를 불러요. DB 함수가 "내 물건이 0개일 때만" 넣어요.
+  // 1개 이상이면 아무것도 하지 않아서 몇 번 불러도 40개가 되지 않아요.
+  // (읽기를 두 번 하면 Next.js가 같은 요청의 첫 결과를 다시 써서 0개로 보여요. 그래서 넣기 → 읽기 한 번 순서예요.)
+  const { error: seedError } = await supabase.rpc("seed_default_frequent_items");
+  const items = seedError ? null : await loadItems(supabase);
+
+  if (!items) {
+    return <p className="text-red-600">불러오지 못했어요. 새로고침해 주세요.</p>;
+  }
+
+  return (
+    <>
+      <p className="text-gray-600">
+        <span data-testid="item-count">{items.length}</span>개
+      </p>
+      <ol className="flex flex-col divide-y rounded border">
+        {items.map((item) => (
+          <li key={item.id} className="px-4 py-3">
+            {item.name}
+          </li>
+        ))}
+      </ol>
+    </>
+  );
+}
+
+// 내 물건만 넣은 순서대로 읽어요. 다른 사람 물건은 RLS가 막아요.
+async function loadItems(supabase: Awaited<ReturnType<typeof createClient>>) {
+  const { data, error } = await supabase
+    .from("frequent_items")
+    .select("id, name")
+    .order("created_at")
+    .order("id");
+  return error ? null : (data as { id: string; name: string }[]);
+}
