@@ -8,6 +8,7 @@ const menu = [
   { href: "/items", label: "자주 사는 물건" },
   { href: "/check", label: "점검" },
   { href: "/list", label: "장보기 목록" },
+  { href: "/settings", label: "장보기 요일·시간" }, // S4
 ];
 
 export default function Home() {
