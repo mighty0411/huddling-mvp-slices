@@ -1,0 +1,81 @@
+// 장보기 목록 (/list)
+// S5: 점검 완료 후 이번 장보기 물건 이름만 보여 줘요 (docs/slices.md S5 완료 조건).
+// "가족에게 묻기"(S6), 나/가족 표시와 체크(S8), 장보기 완료(S10)는 그 슬라이스에서 붙여요.
+import { Suspense } from "react";
+import Link from "next/link";
+import { createClient } from "@/lib/supabase/server";
+
+export default function ListPage() {
+  return (
+    <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-4 p-6">
+      <h1 className="text-2xl font-semibold">장보기 목록</h1>
+      {/* 로그인 정보(쿠키)와 DB는 요청할 때만 알 수 있어서 Suspense로 감싸요 (Cache Components 규칙). */}
+      <Suspense fallback={<p className="text-gray-500">불러오는 중…</p>}>
+        <List />
+      </Suspense>
+      <Link href="/" className="text-sm text-gray-500 underline">
+        처음으로
+      </Link>
+    </main>
+  );
+}
+
+async function List() {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) {
+    return (
+      <p>
+        먼저{" "}
+        <Link href="/" className="underline">
+          처음 화면
+        </Link>
+        에서 시작해 주세요.
+      </p>
+    );
+  }
+
+  // 내 진행 중(open) 장보기와 그 물건을 함께 읽어요. 다른 사람 것은 RLS가 막아요.
+  const { data: trips, error } = await supabase
+    .from("shopping_trips")
+    .select("id, trip_items(id, name, created_at)")
+    .eq("status", "open")
+    .limit(1);
+
+  if (error) {
+    return <p className="text-red-600">불러오지 못했어요. 새로고침해 주세요.</p>;
+  }
+
+  const trip = trips[0];
+  if (!trip) {
+    return (
+      <div className="flex flex-col gap-3">
+        <p>먼저 점검을 해 주세요</p>
+        <Link href="/check" className="rounded border px-4 py-3 text-center">
+          점검하러 가기
+        </Link>
+      </div>
+    );
+  }
+
+  const items = [...(trip.trip_items as { id: string; name: string; created_at: string }[])].sort(
+    (a, b) => a.created_at.localeCompare(b.created_at) || a.id.localeCompare(b.id),
+  );
+
+  if (items.length === 0) {
+    return <p className="text-gray-600">아직 물건이 없어요</p>;
+  }
+
+  return (
+    <ol className="flex flex-col divide-y rounded border">
+      {items.map((item) => (
+        <li key={item.id} className="px-4 py-3">
+          {item.name}
+        </li>
+      ))}
+    </ol>
+  );
+}
