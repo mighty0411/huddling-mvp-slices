@@ -11,13 +11,14 @@ import ShareButton from "./share-button";
 import ItemList, { type ListItem } from "./item-list";
 import FinishButton from "./finish-button";
 import ManualForm from "./manual-form";
+import ListSkeleton from "./list-skeleton";
 
 export default function ListPage({ searchParams }: PageProps<"/list">) {
   return (
     <main className="page">
       {/* 화면 제목(h1)은 맨 위 헤더에 있어요 (app/page-header.tsx). */}
       {/* 로그인 정보(쿠키)와 DB는 요청할 때만 알 수 있어서 Suspense로 감싸요 (Cache Components 규칙). */}
-      <Suspense fallback={<p className="loading">불러오는 중…</p>}>
+      <Suspense fallback={<ListSkeleton />}>
         <List searchParams={searchParams} />
       </Suspense>
     </main>
