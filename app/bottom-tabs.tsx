@@ -1,6 +1,6 @@
 "use client";
 
-// 하단 탭 3칸 (점검 · 장보기 목록 · 설정) - docs/design.md 3번 '하단 탭'
+// 하단 탭 3칸 (점검 · 장보기 목록 · 장보기 설정) - docs/design.md 3번 '하단 탭'
 // - 장보는 사람 화면에만 보여요.
 // - 점검 화면에서 물건 고르는 중에는 숨겨요. 아래에 붙은 '점검 완료' 버튼과 겹치지 않게요.
 //   (화면에 data-hide-tabs가 있으면 아래 HIDE_WHEN_PICKING 클래스로 숨겨요.)
@@ -44,8 +44,8 @@ const tabs = [
   },
   {
     href: "/settings",
-    label: "설정",
-    // 자주 사는 물건(/items)도 설정 탭 안에 있어요.
+    label: "장보기 설정",
+    // 자주 사는 물건(/items)도 장보기 설정 탭 안에 있어요.
     match: (p: string) => p.startsWith("/settings") || p === "/items",
     icon: (
       <svg {...iconProps}>
