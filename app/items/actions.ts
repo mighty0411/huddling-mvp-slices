@@ -3,7 +3,7 @@
 import { refresh } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 
-export type AddResult = "added" | "invalid" | "error";
+export type AddResult = "added" | "invalid" | "duplicate" | "error";
 
 // 더하기: 앞뒤 빈칸을 지우고 1~30자인지 확인해서 저장해요. 새 물건은 맨 아래에 붙어요.
 export async function addFrequentItem(name: string): Promise<AddResult> {
@@ -16,6 +16,16 @@ export async function addFrequentItem(name: string): Promise<AddResult> {
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) return "error";
+
+  // 같은 이름이 이미 있으면 더하지 않아요 (2026-12-16). 앞뒤 빈칸은 이미 지웠어요.
+  // 내 물건만 읽혀요 (RLS). 그래서 다른 사람 목록에 같은 이름이 있어도 상관없어요.
+  const { data: same, error: findError } = await supabase
+    .from("frequent_items")
+    .select("id")
+    .eq("name", clean)
+    .limit(1);
+  if (findError) return "error";
+  if (same && same.length > 0) return "duplicate";
 
   // 내 이름으로만 들어가요 (RLS가 확인).
   const { error } = await supabase.from("frequent_items").insert({ owner_id: user.id, name: clean });

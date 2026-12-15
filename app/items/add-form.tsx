@@ -4,27 +4,32 @@
 import { useActionState, useState } from "react";
 import { addFrequentItem, type AddResult } from "./actions";
 
-const MESSAGES: Record<Exclude<AddResult, "added">, string> = {
+const MESSAGES: Record<Exclude<AddResult, "added" | "duplicate">, string> = {
   invalid: "1~30자로 적어 주세요",
   error: "더하지 못했어요. 다시 눌러 주세요.",
 };
 
-// 마지막 글자에 받침이 있으면 "을", 없으면 "를" (고등어를 / 김을). 한글이 아니면 "을(를)".
-function objectParticle(word: string) {
+// 마지막 글자에 받침이 있으면 앞의 것, 없으면 뒤의 것 (고등어를 / 김을, 고등어는 / 김은). 한글이 아니면 둘 다 적어요.
+function particle(word: string, withFinal: string, withoutFinal: string) {
   const code = word.charCodeAt(word.length - 1) - 0xac00;
-  if (code < 0 || code > 11171) return "을(를)";
-  return code % 28 === 0 ? "를" : "을";
+  if (code < 0 || code > 11171) return `${withFinal}(${withoutFinal})`;
+  return code % 28 === 0 ? withoutFinal : withFinal;
 }
+const objectParticle = (word: string) => particle(word, "을", "를");
+const topicParticle = (word: string) => particle(word, "은", "는");
 
 export default function AddForm() {
   const [name, setName] = useState("");
   const [addedName, setAddedName] = useState<string | null>(null);
+  const [duplicateName, setDuplicateName] = useState<string | null>(null);
 
   const [result, action, pending] = useActionState<AddResult | null>(async () => {
     const clean = name.trim();
     setAddedName(null);
+    setDuplicateName(null);
     if (clean.length < 1 || clean.length > 30) return "invalid";
     const r = await addFrequentItem(clean);
+    if (r === "duplicate") setDuplicateName(clean);
     if (r === "added") {
       setName("");
       setAddedName(clean);
@@ -68,7 +73,12 @@ export default function AddForm() {
           {addedName}{objectParticle(addedName)} 더했어요. 목록 맨 아래에 있어요.
         </p>
       )}
-      {result && result !== "added" && (
+      {result === "duplicate" && duplicateName && (
+        <p role="alert" className="msg-error">
+          {duplicateName}{topicParticle(duplicateName)} 이미 목록에 있어요.
+        </p>
+      )}
+      {result && result !== "added" && result !== "duplicate" && (
         <p role="alert" className="msg-error">
           {MESSAGES[result]}
         </p>
