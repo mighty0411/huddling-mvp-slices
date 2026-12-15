@@ -21,13 +21,18 @@ export default function FinishButton({
   );
   const [asking, setAsking] = useState(false);
   const sheetRef = useRef<HTMLDialogElement>(null);
+  const stayRef = useRef<HTMLButtonElement>(null);
   const open = asking && uncheckedCount > 0;
 
   // asking 상태에 맞춰 바텀시트를 열고 닫아요.
   useEffect(() => {
     const sheet = sheetRef.current;
     if (!sheet) return;
-    if (open && !sheet.open) sheet.showModal();
+    if (open && !sheet.open) {
+      sheet.showModal();
+      // 실수로 끝내지 않게, 처음 초점은 '계속 장보기'에 둬요.
+      stayRef.current?.focus();
+    }
     if (!open && sheet.open) sheet.close();
   }, [open]);
 
@@ -68,18 +73,19 @@ export default function FinishButton({
             끝내면 안 담은 물건은 다음 장보기로 넘어가지 않아요.
           </p>
           {state?.error && <p className="msg-error">{state.error}</p>}
-          <div className="mt-2 flex flex-col gap-3">
+          {/* 두 버튼을 한 줄에 나란히. 주 버튼(계속 장보기)은 오른쪽 */}
+          <div className="mt-2 grid grid-cols-2 gap-3">
+            <button type="submit" disabled={pending} className="btn-secondary">
+              {pending ? "끝내는 중…" : "그래도 끝내기"}
+            </button>
             <button
+              ref={stayRef}
               type="button"
-              autoFocus
               onClick={() => setAsking(false)}
               disabled={pending}
               className="btn-primary"
             >
               계속 장보기
-            </button>
-            <button type="submit" disabled={pending} className="btn-secondary">
-              {pending ? "끝내는 중…" : "그래도 끝내기"}
             </button>
           </div>
         </form>
