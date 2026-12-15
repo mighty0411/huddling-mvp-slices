@@ -5,6 +5,7 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { removeFrequentItem } from "./actions";
 import AddForm from "./add-form";
+import ItemsSkeleton from "./items-skeleton";
 
 export default function ItemsPage() {
   return (
@@ -21,7 +22,7 @@ export default function ItemsPage() {
         설정
       </Link>
       {/* 로그인 정보(쿠키)와 DB는 요청할 때만 알 수 있어서 Suspense로 감싸요 (Cache Components 규칙). */}
-      <Suspense fallback={<p className="loading">불러오는 중…</p>}>
+      <Suspense fallback={<ItemsSkeleton />}>
         <Items />
       </Suspense>
     </main>
