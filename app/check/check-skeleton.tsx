@@ -1,19 +1,32 @@
-// 점검 화면을 불러오는 동안 보여 주는 뼈대 화면 (2026-12-16 추가)
-// 실제 점검 화면과 같은 자리에 회색 면을 놓아, 다 불러와도 화면이 덜컥 움직이지 않게 해요.
+// 점검 화면을 불러오는 동안 보여 주는 뼈대 화면 (2026-12-16 추가, docs/design.md 화면 패턴 9)
+// '물건 고르는 화면'(check-form.tsx)과 같은 모양이에요: 안내 문구 → 2칸 물건 칸 → 안내 한 줄 → 점검 완료 버튼 자리.
+// 이미 점검한 날에는 요약 화면이 나와서 모양이 바뀌어요. 장보기 전 점검이 이 화면의 본래 일이라 고르는 화면에 맞췄어요 (2026-12-16 결정).
 // 천천히 옅어졌다 진해지는 움직임만 써요. '움직임 줄이기'를 켠 휴대폰에서는 멈춰 있어요.
 export default function CheckSkeleton() {
   return (
     // 하단 탭은 불러오는 동안에도 그대로 보여요 (2026-12-16 결정). 탭은 물건 고르는 화면이 나올 때만 숨어요.
     <div className="flex flex-col gap-5" role="status" aria-live="polite">
       <p className="lead">자주 사는 물건을 불러오는 중이에요…</p>
-      <ul aria-hidden className="grid grid-cols-2 gap-2 motion-safe:animate-pulse">
-        {Array.from({ length: 12 }, (_, i) => (
-          <li key={i} className="flex min-h-13 items-center gap-2 rounded-xl border border-line px-3.5">
-            <span className="size-5 shrink-0 rounded-md bg-paper-2" />
-            <span className={`h-3.5 rounded-full bg-paper-2 ${i % 3 === 0 ? "w-16" : i % 3 === 1 ? "w-12" : "w-20"}`} />
-          </li>
-        ))}
-      </ul>
+      <div aria-hidden className="flex flex-col gap-4 motion-safe:animate-pulse">
+        <ul className="grid grid-cols-2 gap-2">
+          {Array.from({ length: 12 }, (_, i) => (
+            <li key={i} className="flex min-h-13 items-center gap-2 rounded-xl border border-line bg-paper px-3.5">
+              {/* 실제 체크 칸처럼 테두리만 있는 네모 */}
+              <span className="size-5 shrink-0 rounded-md border-2 border-ink/15" />
+              <span className={`h-3.5 rounded-full bg-paper-2 ${i % 3 === 0 ? "w-16" : i % 3 === 1 ? "w-12" : "w-20"}`} />
+            </li>
+          ))}
+        </ul>
+        {/* 안내 문구 자리 (휴대폰에서 두 줄) */}
+        <div className="flex flex-col gap-2.5 py-0.5">
+          <span className="h-3.5 w-full rounded-full bg-paper-2" />
+          <span className="h-3.5 w-16 rounded-full bg-paper-2" />
+        </div>
+        {/* 점검 완료 버튼 자리 (실제처럼 화면 아래에 붙어 있어요) */}
+        <div className="sticky bottom-0 -mx-5 bg-gradient-to-t from-paper from-70% to-paper/0 px-5 pt-6 pb-4">
+          <div className="h-14 rounded-xl bg-paper-2" />
+        </div>
+      </div>
     </div>
   );
 }
