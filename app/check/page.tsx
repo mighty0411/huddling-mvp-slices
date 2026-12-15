@@ -12,11 +12,17 @@ export default function CheckPage() {
       <Suspense fallback={<p className="loading">불러오는 중…</p>}>
         <Check />
       </Suspense>
-      {/* 점검 화면은 하단 탭을 숨기니, 장보기 목록으로 바로 가는 길을 둬요. */}
-      <Link href="/list" className="back-link">
-        장보기 목록으로
-      </Link>
     </main>
+  );
+}
+
+// 점검 화면은 하단 탭을 숨기니, 장보기 목록으로 바로 가는 길을 둬요.
+// 이미 점검한 상태에서는 안내 상자의 '장보기 목록 보기' 버튼과 겹쳐서 보여 주지 않아요.
+function BackToList() {
+  return (
+    <Link href="/list" className="back-link">
+      장보기 목록으로
+    </Link>
   );
 }
 
@@ -46,7 +52,12 @@ async function Check() {
     .limit(1);
 
   if (tripError) {
-    return <p className="msg-error">불러오지 못했어요. 새로고침해 주세요.</p>;
+    return (
+      <>
+        <p className="msg-error">불러오지 못했어요. 새로고침해 주세요.</p>
+        <BackToList />
+      </>
+    );
   }
 
   if (openTrips.length > 0) {
@@ -71,13 +82,19 @@ async function Check() {
         .order("id");
 
   if (itemsError || !items) {
-    return <p className="msg-error">불러오지 못했어요. 새로고침해 주세요.</p>;
+    return (
+      <>
+        <p className="msg-error">불러오지 못했어요. 새로고침해 주세요.</p>
+        <BackToList />
+      </>
+    );
   }
 
   return (
     <>
       <p className="lead">떨어진 물건을 눌러 주세요.</p>
       <CheckForm items={items as { id: string; name: string }[]} />
+      <BackToList />
     </>
   );
 }
