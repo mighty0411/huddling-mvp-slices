@@ -2,7 +2,8 @@
 
 // 하단 탭 3칸 (점검 · 장보기 목록 · 설정) - docs/design.md 3번 '하단 탭'
 // - 장보는 사람 화면에만 보여요.
-// - 점검 화면(/check)에서는 숨겨요. 아래에 붙은 '점검 완료' 버튼과 겹치지 않게요.
+// - 점검 화면에서 물건 고르는 중에는 숨겨요. 아래에 붙은 '점검 완료' 버튼과 겹치지 않게요.
+//   (화면에 data-hide-tabs가 있으면 아래 HIDE_WHEN_PICKING 클래스로 숨겨요.)
 // - 가족 링크 화면(/f/...)에는 절대 보이지 않아요. 가족은 링크로 물건만 넣어요 (PRD 지킬 것 1).
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -56,8 +57,11 @@ const tabs = [
   },
 ];
 
+// 화면 어딘가에 data-hide-tabs가 있으면 숨겨요 (점검 화면에서 물건 고르는 중).
+const HIDE_WHEN_PICKING = "[body:has([data-hide-tabs])_&]:hidden";
+
 function isHidden(pathname: string) {
-  return pathname === "/check" || pathname.startsWith("/f/") || pathname.startsWith("/drafts");
+  return pathname.startsWith("/f/") || pathname.startsWith("/drafts");
 }
 
 export default function BottomTabs() {
@@ -67,8 +71,8 @@ export default function BottomTabs() {
   return (
     <>
       {/* 탭이 화면 아래를 덮으니, 그만큼 빈자리를 만들어 마지막 내용이 가려지지 않게 해요. */}
-      <div aria-hidden className="h-[calc(4.75rem+env(safe-area-inset-bottom))] flex-none" />
-      <nav aria-label="화면 이동" className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-paper/95 backdrop-blur-sm">
+      <div aria-hidden className={`h-[calc(4.75rem+env(safe-area-inset-bottom))] flex-none ${HIDE_WHEN_PICKING}`} />
+      <nav aria-label="화면 이동" className={`fixed inset-x-0 bottom-0 z-10 border-t border-line bg-paper/95 backdrop-blur-sm ${HIDE_WHEN_PICKING}`}>
         <ul className="mx-auto grid max-w-md grid-cols-3 px-3 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
           {tabs.map((t) => {
             const active = t.match(pathname);

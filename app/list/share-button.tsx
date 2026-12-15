@@ -10,9 +10,12 @@ const MESSAGE = "이번에 장 보러 가요. 뭐 사 올까요? 👉";
 export default function ShareButton({
   tripId,
   shareToken,
+  variant = "primary",
 }: {
   tripId: string;
   shareToken: string;
+  // 점검 화면에서는 '장보기 목록 보기'가 주 버튼이라 테두리 버튼으로 써요.
+  variant?: "primary" | "secondary";
 }) {
   const [link, setLink] = useState<string | null>(null);
   const [copied, setCopied] = useState<"" | "ok" | "fail">("");
@@ -52,7 +55,7 @@ export default function ShareButton({
       <button
         type="button"
         onClick={onAsk}
-        className="btn-primary"
+        className={variant === "primary" ? "btn-primary" : "btn-secondary"}
       >
         가족에게 묻기
       </button>

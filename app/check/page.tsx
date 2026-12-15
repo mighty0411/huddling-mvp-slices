@@ -3,21 +3,23 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import CheckForm from "./check-form";
+import ShareButton from "@/app/list/share-button";
 
 export default function CheckPage() {
   return (
     <main className="page">
       {/* 화면 제목(h1)은 맨 위 헤더에 있어요 (app/page-header.tsx). */}
       {/* 로그인 정보(쿠키)와 DB는 요청할 때만 알 수 있어서 Suspense로 감싸요 (Cache Components 규칙). */}
-      <Suspense fallback={<p className="loading">불러오는 중…</p>}>
+      {/* data-hide-tabs: 물건 고르는 중에는 하단 탭을 숨겨요 (app/globals.css). 불러오는 동안도 숨겨서 탭이 깜빡이지 않게 해요. */}
+      <Suspense fallback={<p className="loading" data-hide-tabs>불러오는 중…</p>}>
         <Check />
       </Suspense>
     </main>
   );
 }
 
-// 점검 화면은 하단 탭을 숨기니, 장보기 목록으로 바로 가는 길을 둬요.
-// 이미 점검한 상태에서는 안내 상자의 '장보기 목록 보기' 버튼과 겹쳐서 보여 주지 않아요.
+// 물건 고르는 중에는 하단 탭을 숨기니, 장보기 목록으로 바로 가는 길을 둬요.
+// 이미 점검한 상태에서는 '장보기 목록 보기' 버튼과 하단 탭이 있어서 보여 주지 않아요.
 function BackToList() {
   return (
     <Link href="/list" className="back-link">
@@ -47,28 +49,21 @@ async function Check() {
   // 진행 중인 장보기가 있으면 새로 점검하지 않아요 (한 사람당 하나).
   const { data: openTrips, error: tripError } = await supabase
     .from("shopping_trips")
-    .select("id")
+    .select("id, share_token, checked_at, shared_at, trip_items(source, checked)")
     .eq("status", "open")
     .limit(1);
 
   if (tripError) {
     return (
-      <>
+      <div className="flex flex-col gap-5" data-hide-tabs>
         <p className="msg-error">불러오지 못했어요. 새로고침해 주세요.</p>
         <BackToList />
-      </>
+      </div>
     );
   }
 
   if (openTrips.length > 0) {
-    return (
-      <div className="panel">
-        <p className="font-semibold">이번 장보기는 이미 점검했어요</p>
-        <Link href="/list" className="btn-secondary">
-          장보기 목록 보기
-        </Link>
-      </div>
-    );
+    return <AlreadyChecked trip={openTrips[0] as OpenTrip} />;
   }
 
   // 자주 사는 물건이 0개이면 기본 20개를 넣어요 (S2와 같은 함수, 1개 이상이면 아무것도 안 해요).
@@ -83,18 +78,104 @@ async function Check() {
 
   if (itemsError || !items) {
     return (
-      <>
+      <div className="flex flex-col gap-5" data-hide-tabs>
         <p className="msg-error">불러오지 못했어요. 새로고침해 주세요.</p>
         <BackToList />
-      </>
+      </div>
     );
   }
 
   return (
-    <>
+    <div className="flex flex-col gap-5" data-hide-tabs>
       <p className="lead">떨어진 물건을 눌러 주세요.</p>
       <CheckForm items={items as { id: string; name: string }[]} />
       <BackToList />
+    </div>
+  );
+}
+
+type OpenTrip = {
+  id: string;
+  share_token: string;
+  checked_at: string | null;
+  shared_at: string | null;
+  trip_items: { source: "scan" | "family" | "manual"; checked: boolean }[];
+};
+
+// 이미 점검한 상태: 이번 장보기 요약 (읽기만 해요, DB는 바꾸지 않아요).
+// S5 약속 "이번 장보기는 이미 점검했어요" + "장보기 목록 보기"는 그대로예요.
+function AlreadyChecked({ trip }: { trip: OpenTrip }) {
+  const items = trip.trip_items;
+  const count = (source: OpenTrip["trip_items"][number]["source"]) =>
+    items.filter((i) => i.source === source).length;
+  const stats = [
+    { label: "점검에서 고름", value: count("scan") },
+    { label: "가족이 넣음", value: count("family") },
+    { label: "직접 적음", value: count("manual") },
+  ];
+  const total = items.length;
+  const done = items.filter((i) => i.checked).length;
+
+  return (
+    <>
+      <section className="flex flex-col gap-1">
+        <p className="text-lg font-bold">이번 장보기는 이미 점검했어요</p>
+        {trip.checked_at && (
+          <p className="text-[0.9375rem] text-ink-3">{formatTime(trip.checked_at)}에 점검했어요</p>
+        )}
+      </section>
+
+      <ul className="grid grid-cols-3 gap-2">
+        {stats.map((s) => (
+          <li key={s.label} className="flex flex-col gap-1 rounded-[14px] bg-paper-2 px-3 py-4">
+            <span className="text-[1.625rem] leading-none font-bold tabular-nums">{s.value}</span>
+            <span className="text-[0.8125rem] font-semibold text-ink-2">{s.label}</span>
+          </li>
+        ))}
+      </ul>
+
+      <section className="flex flex-col gap-2">
+        <p className="flex items-center justify-between text-[0.8125rem] font-semibold text-ink-3">
+          <span>장바구니에 담음</span>
+          <span className="tabular-nums text-ink">
+            {done} / {total}
+          </span>
+        </p>
+        <div className="h-2 overflow-hidden rounded-full bg-paper-2" aria-hidden>
+          <div
+            className="h-full rounded-full bg-ink"
+            style={{ width: total ? `${(done / total) * 100}%` : "0%" }}
+          />
+        </div>
+      </section>
+
+      <div className="flex flex-col gap-3">
+        <Link href="/list" className="btn-primary">
+          장보기 목록 보기
+        </Link>
+        {/* 아직 가족에게 묻지 않았을 때만 보여요 (S6과 같은 버튼). */}
+        {!trip.shared_at && (
+          <ShareButton tripId={trip.id} shareToken={trip.share_token} variant="secondary" />
+        )}
+      </div>
+
+      <p className="text-[0.8125rem] text-ink-3">
+        다음 점검은 &lsquo;장보기 완료&rsquo;를 누른 뒤에 할 수 있어요.
+      </p>
     </>
   );
+}
+
+// "12월 16일 오후 3:20" (한국 시간)
+function formatTime(iso: string) {
+  const parts = new Intl.DateTimeFormat("ko-KR", {
+    timeZone: "Asia/Seoul",
+    month: "numeric",
+    day: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+  }).formatToParts(new Date(iso));
+  const get = (t: string) => parts.find((p) => p.type === t)?.value ?? "";
+  return `${get("month")}월 ${get("day")}일 ${get("dayPeriod")} ${get("hour")}:${get("minute")}`;
 }
