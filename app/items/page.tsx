@@ -11,9 +11,6 @@ export default function ItemsPage() {
       <Suspense fallback={<p className="loading">불러오는 중…</p>}>
         <Items />
       </Suspense>
-      <Link href="/" className="back-link">
-        처음으로
-      </Link>
     </main>
   );
 }

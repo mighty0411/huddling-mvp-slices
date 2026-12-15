@@ -18,9 +18,6 @@ export default function ListPage({ searchParams }: PageProps<"/list">) {
       <Suspense fallback={<p className="loading">불러오는 중…</p>}>
         <List searchParams={searchParams} />
       </Suspense>
-      <Link href="/" className="back-link">
-        처음으로
-      </Link>
     </main>
   );
 }

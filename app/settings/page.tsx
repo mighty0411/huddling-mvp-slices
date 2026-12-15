@@ -16,9 +16,17 @@ export default function SettingsPage() {
       <Suspense fallback={<p className="loading">불러오는 중…</p>}>
         <Settings />
       </Suspense>
-      <Link href="/" className="back-link">
-        처음으로
-      </Link>
+      {/* 설정 탭 안의 두 번째 메뉴: 자주 사는 물건 */}
+      <ul className="rows">
+        <li>
+          <Link href="/items" className="row justify-between font-semibold transition-colors hover:bg-paper-2">
+            자주 사는 물건
+            <svg viewBox="0 0 24 24" className="size-5 text-ink-3" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M9 6l6 6-6 6" />
+            </svg>
+          </Link>
+        </li>
+      </ul>
     </main>
   );
 }
