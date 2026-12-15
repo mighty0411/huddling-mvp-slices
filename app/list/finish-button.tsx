@@ -1,8 +1,10 @@
 "use client";
 // S10. 목록 맨 아래 "장보기 완료" 버튼
-// 2026-12-16 추가: 아직 안 담은 물건이 있으면 바로 끝내지 않고 한 번 물어봐요.
+// 2026-12-16 추가: 아직 안 담은 물건이 있으면 바로 끝내지 않고 바텀시트로 한 번 물어봐요.
 // (못 산 물건은 다음 장보기로 넘어가지 않아서, 잊지 않게요.)
-import { useActionState, useState } from "react";
+// 바텀시트는 브라우저 기본 <dialog>를 써요: 뒤를 어둡게 하고, 뒤 화면을 못 누르게 하고, Esc로 닫혀요.
+// design.md '담백한': 올라오는 움직임 없이 바로 보여요.
+import { useActionState, useEffect, useRef, useState } from "react";
 import { finishTrip, type FinishState } from "./finish-actions";
 
 export default function FinishButton({
@@ -18,37 +20,70 @@ export default function FinishButton({
     null,
   );
   const [asking, setAsking] = useState(false);
+  const sheetRef = useRef<HTMLDialogElement>(null);
+  const open = asking && uncheckedCount > 0;
 
-  // 묻는 중인데 그 사이 다 담았으면, 묻지 않고 보통 버튼으로 돌아가요.
-  if (asking && uncheckedCount > 0) {
-    return (
-      <form action={action} className="panel mt-2" aria-live="polite">
-        <p className="font-semibold">
-          아직 안 담은 물건이 {uncheckedCount}개 있어요. 그래도 끝낼까요?
-        </p>
-        <p className="text-[0.875rem] text-ink-3">끝내면 안 담은 물건은 다음 장보기로 넘어가지 않아요.</p>
-        {state?.error && <p className="msg-error">{state.error}</p>}
-        <button type="button" onClick={() => setAsking(false)} disabled={pending} className="btn-primary">
-          계속 장보기
-        </button>
-        <button type="submit" disabled={pending} className="btn-secondary">
-          {pending ? "끝내는 중…" : "그래도 끝내기"}
-        </button>
-      </form>
-    );
-  }
+  // asking 상태에 맞춰 바텀시트를 열고 닫아요.
+  useEffect(() => {
+    const sheet = sheetRef.current;
+    if (!sheet) return;
+    if (open && !sheet.open) sheet.showModal();
+    if (!open && sheet.open) sheet.close();
+  }, [open]);
 
   return (
-    <form action={action} className="mt-2 flex flex-col gap-2">
-      {state?.error && <p className="msg-error">{state.error}</p>}
-      <button
-        type={uncheckedCount > 0 ? "button" : "submit"}
-        onClick={uncheckedCount > 0 ? () => setAsking(true) : undefined}
-        disabled={pending}
-        className="btn-secondary"
+    <>
+      <form action={action} className="mt-2 flex flex-col gap-2">
+        {state?.error && !open && <p className="msg-error">{state.error}</p>}
+        <button
+          type={uncheckedCount > 0 ? "button" : "submit"}
+          onClick={uncheckedCount > 0 ? () => setAsking(true) : undefined}
+          disabled={pending}
+          className="btn-secondary"
+        >
+          {pending ? "끝내는 중…" : "장보기 완료"}
+        </button>
+      </form>
+
+      <dialog
+        ref={sheetRef}
+        aria-labelledby="finish-sheet-title"
+        // Esc나 뒤로 가기로 닫혀도 상태를 맞춰요.
+        onClose={() => setAsking(false)}
+        // 어두운 바깥(시트 밖)을 누르면 닫혀요.
+        onClick={(e) => {
+          if (e.target === e.currentTarget && !pending) setAsking(false);
+        }}
+        className="fixed inset-x-0 top-auto bottom-0 m-0 mx-auto w-full max-w-md rounded-t-2xl bg-paper p-0 text-ink backdrop:bg-ink/40"
       >
-        {pending ? "끝내는 중…" : "장보기 완료"}
-      </button>
-    </form>
+        <form
+          action={action}
+          className="flex flex-col gap-3 px-5 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))]"
+        >
+          <span aria-hidden className="mx-auto mb-2 h-1 w-10 rounded-full bg-line" />
+          <p id="finish-sheet-title" className="text-lg font-bold">
+            아직 안 담은 물건이 {uncheckedCount}개 있어요. 그래도 끝낼까요?
+          </p>
+          <p className="text-[0.9375rem] text-ink-3">
+            끝내면 안 담은 물건은 다음 장보기로 넘어가지 않아요.
+          </p>
+          {state?.error && <p className="msg-error">{state.error}</p>}
+          <div className="mt-2 flex flex-col gap-3">
+            <button
+              type="button"
+              autoFocus
+              onClick={() => setAsking(false)}
+              disabled={pending}
+              className="btn-primary"
+            >
+              계속 장보기
+            </button>
+            <button type="submit" disabled={pending} className="btn-secondary">
+              {pending ? "끝내는 중…" : "그래도 끝내기"}
+            </button>
+          </div>
+        </form>
+      </dialog>
+    </>
   );
 }
