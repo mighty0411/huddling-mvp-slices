@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<title>무드보드 · 장보기 직전 1분 점검</title>
+<style>
+  @font-face {
+    font-family: "SUIT Variable";
+    src: url("../../node_modules/@sun-typeface/suit/fonts/variable/woff2/SUIT-Variable.woff2") format("woff2");
+    font-weight: 100 900;
+  }
+  :root {
+    --cyan: #02ddff;
+    --cyan-soft: #ccf8ff;
+    --ink: #001114;
+    --ink-2: #3d5256;
+    --ink-3: #5f7276;
+    --paper: #ffffff;
+    --paper-2: #f3f7f8;
+    --line: #d6e1e3;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1600px; height: 1000px; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "SUIT Variable", sans-serif;
+    letter-spacing: -0.01em;
+    word-break: keep-all;
+    font-feature-settings: "tnum";
+    display: grid;
+    grid-template-columns: 640px 1fr;
+    gap: 56px;
+    padding: 56px 64px;
+  }
+  h1 { font-size: 40px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; }
+  h2 { font-size: 15px; font-weight: 700; color: var(--ink-3); margin-bottom: 12px; }
+  .left { display: flex; flex-direction: column; gap: 30px; }
+  .title { display: flex; flex-direction: column; gap: 12px; }
+  .title .mark { display: flex; align-items: center; gap: 10px; }
+  .dot { width: 18px; height: 18px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 0 1.5px var(--ink); }
+  .target { font-size: 16px; line-height: 1.6; color: var(--ink-2); }
+  .target b { color: var(--ink); }
+
+  .keywords { display: flex; gap: 10px; }
+  .kw { flex: 1; border: 1.5px solid var(--ink); border-radius: 14px; padding: 16px 18px; }
+  .kw strong { display: block; font-size: 26px; font-weight: 800; letter-spacing: -0.03em; }
+  .kw span { display: block; margin-top: 6px; font-size: 13.5px; line-height: 1.45; color: var(--ink-2); }
+  .kw.fill { background: var(--cyan); }
+  .kw.fill span { color: var(--ink); }
+
+  .colors { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 10px; }
+  .sw { border-radius: 14px; border: 1px solid var(--line); overflow: hidden; }
+  .chip { height: 84px; display: flex; align-items: flex-end; padding: 10px 14px; font-weight: 700; font-size: 15px; }
+  .sw .meta { padding: 10px 14px 12px; font-size: 13px; line-height: 1.45; color: var(--ink-2); }
+  .sw .meta b { display: block; color: var(--ink); font-size: 14px; }
+  .sys { margin-top: 8px; display: flex; gap: 14px; font-size: 13px; color: var(--ink-2); align-items: center; }
+  .sys i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+
+  .type { display: flex; align-items: center; gap: 22px; border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; }
+  .type .aa { font-size: 64px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+  .type .info b { display: block; font-size: 18px; font-weight: 800; }
+  .type .info span { display: block; margin-top: 4px; font-size: 13.5px; color: var(--ink-2); }
+  .weights { margin-top: 8px; display: flex; gap: 12px; font-size: 15px; }
+
+  .refs { display: flex; flex-direction: column; gap: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .ref { display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: center; padding: 11px 16px; font-size: 14px; }
+  .ref + .ref { border-top: 1px solid var(--line); }
+  .ref b { font-size: 15px; font-weight: 800; }
+  .ref span { color: var(--ink-2); line-height: 1.4; }
+
+  .right { display: flex; flex-direction: column; justify-content: center; gap: 36px; }
+  .phones { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  figure { display: flex; flex-direction: column; gap: 10px; }
+  .phone { border-radius: 22px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 2px 4px rgb(0 17 20 / 0.06), 0 18px 36px -20px rgb(0 17 20 / 0.35); background: var(--paper); }
+  .phone img { display: block; width: 100%; height: auto; }
+  figcaption { font-size: 14px; line-height: 1.4; color: var(--ink-2); }
+  figcaption b { display: block; color: var(--ink); font-size: 15px; font-weight: 800; }
+  .rules { display: flex; gap: 10px; }
+  .rule { flex: 1; background: var(--paper-2); border-radius: 12px; padding: 12px 14px; font-size: 13.5px; line-height: 1.45; color: var(--ink-2); }
+  .rule b { color: var(--ink); }
+</style>
+</head>
+<body>
+  <section class="left">
+    <div class="title">
+      <div class="mark"><span class="dot"></span><h1>장보기 직전 1분 점검</h1></div>
+      <p class="target"><b>타겟</b> 주말에 장을 몰아서 보는 가구의 장보기 담당자. 장보기 직전 휴대폰 한 손으로 1분 안에 떨어진 물건을 점검하고, 가족에게 링크 하나로 묻는다. <b>가족</b>은 가입 없이 링크로 물건만 넣는다.</p>
+    </div>
+
+    <div>
+      <h2>키워드</h2>
+      <div class="keywords">
+        <div class="kw"><strong>담백한</strong><span>흰 배경, 장식 없이 글자와 가는 선만</span></div>
+        <div class="kw fill"><strong>또렷한</strong><span>화면마다 할 일 하나, 큰 버튼도 하나</span></div>
+        <div class="kw"><strong>함께하는</strong><span>누가 넣었는지 나 / 가족으로 한눈에</span></div>
+      </div>
+    </div>
+
+    <div>
+      <h2>컬러</h2>
+      <div class="colors">
+        <div class="sw"><div class="chip" style="background:var(--cyan)">#02DDFF</div><div class="meta"><b>주색 시안</b>바탕으로만 써요. 위 글자는 잉크색</div></div>
+        <div class="sw"><div class="chip" style="background:#fff;border-bottom:1px solid var(--line)">#FFFFFF</div><div class="meta"><b>배경 흰색</b>모든 화면의 바탕</div></div>
+        <div class="sw"><div class="chip" style="background:var(--ink);color:#fff">#001114</div><div class="meta"><b>글자 검정</b>모든 글자와 포커스 테두리</div></div>
+      </div>
+      <div class="sys">오류·성공·비활성은 시스템 색
+        <span><i style="background:#c4281c"></i>오류</span>
+        <span><i style="background:#0f7a55"></i>성공</span>
+        <span><i style="background:#9aa7aa"></i>비활성</span>
+      </div>
+    </div>
+
+    <div>
+      <h2>글꼴</h2>
+      <div class="type">
+        <div class="aa">가Aa</div>
+        <div class="info">
+          <b>SUIT Variable</b>
+          <span>단정한 느낌, 한 가지 글꼴로 제목부터 숫자까지</span>
+          <div class="weights"><span style="font-weight:400">보통 400</span><span style="font-weight:600">중간 600</span><span style="font-weight:800">굵게 800</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h2>레퍼런스</h2>
+      <div class="refs">
+        <div class="ref"><b>Luma</b><span>큰 체크 버튼 하나로 끝나요 → 화면 아래 큰 "점검 완료" 버튼</span></div>
+        <div class="ref"><b>HabitKit</b><span>한 줄 표로 기록을 한눈에 비교해요 → 물건 목록을 한 줄 표로</span></div>
+        <div class="ref"><b>Vercel</b><span>흰 배경에 포인트 색을 하나만 써요 → 흰 바탕 + 시안 하나</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="right">
+    <div class="phones">
+      <figure><div class="phone"><img src="screen-check.jpg" alt="점검 화면" /></div><figcaption><b>① 점검</b>떨어진 물건만 눌러요</figcaption></figure>
+      <figure><div class="phone"><img src="screen-family.jpg" alt="가족 화면" /></div><figcaption><b>② 가족이 넣기</b>링크로, 가입 없이</figcaption></figure>
+      <figure><div class="phone"><img src="screen-list.jpg" alt="장보기 목록 화면" /></div><figcaption><b>③ 마트에서 체크</b>나 / 가족 표시</figcaption></figure>
+      <figure><div class="phone"><img src="screen-settings.jpg" alt="장보기 요일·시간 화면" /></div><figcaption><b>④ 알림 정하기</b>30분 전 캘린더 알림</figcaption></figure>
+    </div>
+    <div class="rules">
+      <div class="rule"><b>큰 버튼 하나</b><br />시안 버튼은 화면에 하나만</div>
+      <div class="rule"><b>한 줄 표</b><br />줄 높이 52px, 가는 선으로 구분</div>
+      <div class="rule"><b>시안은 바탕만</b><br />흰 배경 위 글자 대비가 낮아서</div>
+      <div class="rule"><b>한 손 조작</b><br />누르는 곳은 44px 이상</div>
+    </div>
+  </section>
+</body>
+</html>
