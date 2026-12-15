@@ -53,6 +53,11 @@ export default function CheckForm({ items }: { items: Item[] }) {
         })}
       </ul>
 
+      {/* 목록에 없는 물건 안내 (2026-12-16): 직접 적기(S9)는 점검 뒤 장보기 목록에서 해요. */}
+      <p className="text-[0.875rem] text-ink-3">
+        목록에 없는 물건은 점검 뒤 장보기 목록에서 직접 적을 수 있어요.
+      </p>
+
       {state?.error && <p className="msg-error">{state.error}</p>}
 
       <div className="sticky bottom-0 -mx-5 bg-gradient-to-t from-paper from-70% to-paper/0 px-5 pt-6 pb-4">

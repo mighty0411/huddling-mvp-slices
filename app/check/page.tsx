@@ -19,13 +19,12 @@ export default function CheckPage() {
   );
 }
 
-// 물건 고르는 중에는 하단 탭을 숨기니, 장보기 목록으로 바로 가는 길을 둬요.
-// 이미 점검한 상태에서는 '장보기 목록 보기' 버튼과 하단 탭이 있어서 보여 주지 않아요.
-function BackToList() {
+// 불러오기에 실패했을 때: 지금 화면을 처음부터 다시 불러와요 (2026-12-16, '장보기 목록으로' 대신).
+function Retry() {
   return (
-    <Link href="/list" className="back-link">
-      장보기 목록으로
-    </Link>
+    <a href="/check" className="btn-secondary">
+      다시 불러오기
+    </a>
   );
 }
 
@@ -60,9 +59,9 @@ async function Check() {
 
   if (tripError) {
     return (
-      <div className="flex flex-col gap-5" data-hide-tabs>
-        <p className="msg-error">불러오지 못했어요. 새로고침해 주세요.</p>
-        <BackToList />
+      <div className="flex flex-col gap-5">
+        <p className="msg-error">불러오지 못했어요.</p>
+        <Retry />
       </div>
     );
   }
@@ -82,9 +81,9 @@ async function Check() {
 
   if (itemsError || !items) {
     return (
-      <div className="flex flex-col gap-5" data-hide-tabs>
-        <p className="msg-error">불러오지 못했어요. 새로고침해 주세요.</p>
-        <BackToList />
+      <div className="flex flex-col gap-5">
+        <p className="msg-error">불러오지 못했어요.</p>
+        <Retry />
       </div>
     );
   }
@@ -93,7 +92,6 @@ async function Check() {
     <div className="flex flex-col gap-5" data-hide-tabs>
       <p className="lead">떨어진 물건을 눌러 주세요.</p>
       <CheckForm items={items as { id: string; name: string }[]} />
-      <BackToList />
     </div>
   );
 }
