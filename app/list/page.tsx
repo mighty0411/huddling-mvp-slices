@@ -92,7 +92,7 @@ async function List({ searchParams }: { searchParams: PageProps<"/list">["search
         />
       )}
       <ManualForm tripId={trip.id} />
-      <FinishButton tripId={trip.id} />
+      <FinishButton tripId={trip.id} uncheckedCount={items.filter((it) => !it.checked).length} />
     </>
   );
 }
