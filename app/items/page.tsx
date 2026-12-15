@@ -1,7 +1,10 @@
 // S2. 장보는 사람이 기본 자주 사는 물건 20개를 받는다 (docs/slices.md)
+// S3. 물건마다 "빼기" 버튼, 맨 아래 입력 칸 + "더하기" 버튼 (D9: 추가·삭제만)
 import { Suspense } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
+import { removeFrequentItem } from "./actions";
+import AddForm from "./add-form";
 
 export default function ItemsPage() {
   return (
@@ -63,15 +66,29 @@ async function Items() {
             <span data-testid="item-count">{items.length}</span>개
           </span>
         </p>
-        <ol className="rows">
-          {items.map((item, i) => (
-            <li key={item.id} className="row">
-              <span className="w-6 shrink-0 text-sm text-ink-3">{i + 1}</span>
-              <span className="min-w-0 flex-1 break-words">{item.name}</span>
-            </li>
-          ))}
-        </ol>
+        {items.length === 0 ? (
+          <p className="panel lead">자주 사는 물건을 더해 주세요</p>
+        ) : (
+          <ol className="rows">
+            {items.map((item, i) => (
+              <li key={item.id} className="row py-2">
+                <span className="w-6 shrink-0 text-sm text-ink-3">{i + 1}</span>
+                <span className="min-w-0 flex-1 break-words">{item.name}</span>
+                <form action={removeFrequentItem.bind(null, item.id)}>
+                  <button
+                    type="submit"
+                    aria-label={`${item.name} 빼기`}
+                    className="min-h-11 rounded-lg px-3 text-sm font-semibold text-ink-2 transition-colors hover:bg-paper-2 hover:text-ink"
+                  >
+                    빼기
+                  </button>
+                </form>
+              </li>
+            ))}
+          </ol>
+        )}
       </div>
+      <AddForm />
     </>
   );
 }
