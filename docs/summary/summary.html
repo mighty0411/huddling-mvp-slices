@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<title>핵심 요약 · 장보기 직전 1분 점검</title>
+<style>
+  @font-face {
+    font-family: "SUIT Variable";
+    src: url("../../node_modules/@sun-typeface/suit/fonts/variable/woff2/SUIT-Variable.woff2") format("woff2");
+    font-weight: 100 900;
+  }
+  :root { --cyan:#02ddff; --cyan-soft:#ccf8ff; --ink:#001114; --ink-2:#3d5256; --ink-3:#5f7276; --paper-2:#f3f7f8; --line:#d6e1e3; --success:#0f7a55; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1600px; height: 900px; overflow: hidden; }
+  body { background:#fff; color:var(--ink); font-family:"SUIT Variable",sans-serif; letter-spacing:-0.01em; word-break:keep-all; font-feature-settings:"tnum"; }
+  .page { display:none; position:relative; width:1600px; height:900px; padding:110px 72px 70px; flex-direction:column; justify-content:center; gap:40px; }
+  .page.on { display:flex; }
+  .top { position:absolute; top:56px; left:72px; right:72px; display:flex; justify-content:space-between; align-items:center; font-size:15px; font-weight:700; color:var(--ink-2); }
+  .mark { display:flex; align-items:center; gap:10px; }
+  .dot { width:14px; height:14px; border-radius:50%; background:var(--cyan); box-shadow:0 0 0 1.5px var(--ink); }
+  .num { color:var(--ink-3); }
+  h1 { font-size:52px; font-weight:800; letter-spacing:-0.035em; line-height:1.2; }
+  .lead { font-size:20px; line-height:1.6; color:var(--ink-2); max-width:1100px; }
+  .card { background:var(--paper-2); border-radius:14px; padding:30px 32px; display:flex; flex-direction:column; gap:12px; }
+  .card h3 { font-size:16px; font-weight:700; color:var(--ink-3); }
+  .card p, .card li { font-size:21px; line-height:1.55; }
+  .card ul { padding-left:20px; display:flex; flex-direction:column; gap:6px; }
+  .row2 { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .row3 { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .big { font-size:27px !important; font-weight:800; line-height:1.4 !important; }
+  .tag { display:inline-flex; align-self:flex-start; background:var(--cyan); border-radius:8px; padding:3px 10px; font-size:14px; font-weight:800; }
+  .soft { background:var(--cyan-soft); }
+  .note { font-size:16px; color:var(--ink-3); }
+  .phones { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; }
+  figure { display:flex; gap:18px; align-items:flex-start; }
+  .phone { width:230px; flex:none; border-radius:16px; overflow:hidden; border:1px solid var(--line); box-shadow:0 2px 4px rgb(0 17 20/.06),0 18px 32px -20px rgb(0 17 20/.35); }
+  .phone img { display:block; width:100%; height:auto; }
+  figcaption { display:flex; flex-direction:column; gap:10px; padding-top:6px; }
+  figcaption b { font-size:24px; font-weight:800; line-height:1.3; }
+  figcaption span { font-size:18px; line-height:1.55; color:var(--ink-2); }
+  table { width:100%; border-collapse:separate; border-spacing:0 6px; }
+  td { background:var(--paper-2); padding:24px 26px; font-size:21px; }
+  td:first-child { border-radius:14px 0 0 14px; font-weight:700; }
+  td:last-child { border-radius:0 14px 14px 0; color:var(--ink-2); }
+  td.goal { font-weight:800; white-space:nowrap; }
+  .ok { color:var(--success); font-weight:800; }
+</style>
+</head>
+<body>
+
+<!-- 1. 문제와 타겟 -->
+<section class="page" id="p1">
+  <div class="top"><span class="mark"><span class="dot"></span>장보기 직전 1분 점검</span><span class="num">1 / 4 · 문제와 타겟</span></div>
+  <div style="display:flex;flex-direction:column;gap:16px">
+    <h1>장보기 직전 1분,<br />떨어진 물건을 훑고 가족에게 묻고<br />한 목록으로 장을 봐요.</h1>
+  </div>
+  <div class="row2">
+    <div class="card">
+      <h3>문제</h3>
+      <p class="big">떠오른 물건을 적지 않고 기억에 맡겼다가, 마트에서 떠올리지 못해 빠뜨려요.</p>
+      <p>설문 5명 중 매장에서 빠뜨린 3명 가운데 2명은 아예 적지 않았어요. 목요일에 우유가 떨어진 걸 보고도 적지 않아, 일요일에 편의점에 다시 갔어요.</p>
+    </div>
+    <div class="card">
+      <h3>타겟</h3>
+      <p class="big">집에서 주로 장을 보는 사람</p>
+      <ul>
+        <li>주말에 마트에서 장을 몰아서 봐요 <span class="note">(가정)</span></li>
+        <li>장보기 전에 가족에게 "뭐 사 올까?"를 물어요</li>
+        <li>휴대폰 메모장에 구분 없이 적어요 (설문 5명 모두)</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note">근거: 설문 5명 · 인터뷰 1명(2사례) · 카톡 추가 확인 1명 — docs/02_interview.md, docs/03_domain-story.md</p>
+</section>
+
+<!-- 2. 핵심 흐름 -->
+<section class="page" id="p2">
+  <div class="top"><span class="mark"><span class="dot"></span>장보기 직전 1분 점검</span><span class="num">2 / 4 · 핵심 흐름</span></div>
+  <h1>세 단계면 끝나요</h1>
+  <div class="phones">
+    <figure>
+      <div class="phone"><img src="../slices-board/s5-check.jpg" alt="점검 화면" /></div>
+      <figcaption><span class="tag">1 · 훑기</span><b>자주 사는 물건 20개를 훑고, 떨어진 것만 눌러요</b><span>기본 목록이 처음부터 들어 있어요. 1분 안에 '점검 완료'.</span></figcaption>
+    </figure>
+    <figure>
+      <div class="phone"><img src="../slices-board/s7-family.jpg" alt="가족 화면" /></div>
+      <figcaption><span class="tag">2 · 가족에게 묻기</span><b>카톡 링크 하나로 가족이 물건을 더해요</b><span>가족은 앱 설치·가입 없이 물건 이름만 적어요.</span></figcaption>
+    </figure>
+    <figure>
+      <div class="phone"><img src="../slices-board/s8-list.jpg" alt="장보기 목록" /></div>
+      <figcaption><span class="tag">3 · 장보기</span><b>합쳐진 목록을 보며 사고 체크해요</b><span>누가 넣었는지 나 / 가족으로 보여요. 끝나면 링크가 닫혀요.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 3. 만든 것 -->
+<section class="page" id="p3">
+  <div class="top"><span class="mark"><span class="dot"></span>장보기 직전 1분 점검</span><span class="num">3 / 4 · 만든 것</span></div>
+  <h1>MVP 필수 슬라이스 7개를 모두 만들고 배포했어요</h1>
+  <div class="row2">
+    <div class="card">
+      <h3>완료한 슬라이스</h3>
+      <ul>
+        <li><b>S1</b> 들어오면 자동 로그인 (가입 화면 없음)</li>
+        <li><b>S2</b> 자주 사는 물건 20개 받기</li>
+        <li><b>S5</b> 훑고 점검 완료</li>
+        <li><b>S6</b> 가족에게 링크 보내기</li>
+        <li><b>S7</b> 가족이 링크로 물건 더하기</li>
+        <li><b>S8</b> 합친 목록 보며 체크</li>
+        <li><b>S10</b> 장보기 끝내고 링크 닫기</li>
+      </ul>
+      <p class="note">더 만든 것: S4 장보기 요일·시간 + 캘린더 알림 · 나중: S3, S9</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <div class="card">
+        <h3>지킬 것</h3>
+        <ul>
+          <li><span class="ok">O</span> 가족은 설치·가입 없이 링크만으로 더해요</li>
+          <li><span class="ok">O</span> 점검 완료까지 1분 안 (20개 기준)</li>
+          <li><span class="ok">O</span> 가족 화면은 물건 이름만 받아요</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>만든 방법</h3>
+        <p>Next.js · Supabase(익명 로그인, 내 데이터만 보이는 보안 규칙 RLS) · Vercel 배포</p>
+        <p class="note">huddling-mvp-slices.vercel.app</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. 지표와 다음 -->
+<section class="page" id="p4">
+  <div class="top"><span class="mark"><span class="dot"></span>장보기 직전 1분 점검</span><span class="num">4 / 4 · 지표와 다음 할 일</span></div>
+  <h1>테스터 10명, 2주 동안 확인해요</h1>
+  <table>
+    <tr><td>⭐ 2주 동안 점검을 2번 이상 끝낸 사람</td><td class="goal">10명 중 5명 이상</td><td>장보기 직전에 실제로 점검하는지</td></tr>
+    <tr><td>훑기로 물건을 1개 이상 더한 점검</td><td class="goal">50% 이상</td><td>훑기가 빠뜨릴 뻔한 물건을 찾는지</td></tr>
+    <tr><td>가족 링크를 보낸 점검 중 가족이 답한 비율</td><td class="goal">30% 이상</td><td>가족이 링크에 답해 주는지</td></tr>
+  </table>
+  <div class="row2">
+    <div class="card">
+      <h3>홍보 채널 (가정)</h3>
+      <ul>
+        <li>지인·가족 카톡방: 첫 테스터 10명</li>
+        <li>네이버 살림·맘 카페 글</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>다음 할 일</h3>
+      <ul>
+        <li>테스터 10명에게 링크 보내기</li>
+        <li>2주 뒤 "빠뜨린 물건이 있었나요?" 묻기</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note">목표 숫자(5명, 50%, 30%)는 근거가 없는 가정이에요 — docs/04_prd.md 5번</p>
+</section>
+
+<script>
+  const n = (location.hash.replace("#p", "") || "1");
+  document.getElementById("p" + n).classList.add("on");
+</script>
+</body>
+</html>

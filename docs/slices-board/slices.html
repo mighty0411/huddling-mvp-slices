@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<title>MVP 필수 슬라이스 · 장보기 직전 1분 점검</title>
+<style>
+  @font-face {
+    font-family: "SUIT Variable";
+    src: url("../../node_modules/@sun-typeface/suit/fonts/variable/woff2/SUIT-Variable.woff2") format("woff2");
+    font-weight: 100 900;
+  }
+  :root { --cyan:#02ddff; --cyan-soft:#ccf8ff; --ink:#001114; --ink-2:#3d5256; --ink-3:#5f7276; --paper-2:#f3f7f8; --line:#d6e1e3; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1600px; height: 780px; }
+  body {
+    background: #fff; color: var(--ink);
+    font-family: "SUIT Variable", sans-serif; letter-spacing: -0.01em; word-break: keep-all;
+    font-feature-settings: "tnum";
+    padding: 52px 56px; display: flex; flex-direction: column; gap: 34px;
+  }
+  header { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; }
+  .t { display: flex; flex-direction: column; gap: 10px; }
+  .mark { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; color: var(--ink-2); }
+  .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 0 1.5px var(--ink); }
+  h1 { font-size: 38px; font-weight: 800; letter-spacing: -0.03em; }
+  .flow { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; }
+  .flow span { background: var(--paper-2); border-radius: 10px; padding: 8px 12px; }
+  .flow i { font-style: normal; color: var(--ink-3); }
+  .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 20px; }
+  figure { display: flex; flex-direction: column; gap: 14px; }
+  .phone { position: relative; border-radius: 18px; overflow: hidden; border: 1px solid var(--line);
+    box-shadow: 0 2px 4px rgb(0 17 20 / .06), 0 18px 32px -20px rgb(0 17 20 / .35); }
+  .phone img { display: block; width: 100%; height: auto; }
+  .ring { position: absolute; left: 4%; right: 4%; border-radius: 10px; box-shadow: 0 0 0 3px var(--ink), 0 0 0 6px var(--cyan); }
+  .id { display: inline-flex; align-self: flex-start; background: var(--cyan); border-radius: 8px; padding: 3px 9px; font-size: 14px; font-weight: 800; }
+  figcaption { display: flex; flex-direction: column; gap: 6px; }
+  figcaption b { font-size: 15.5px; font-weight: 800; line-height: 1.35; }
+  figcaption span { font-size: 13.5px; line-height: 1.45; color: var(--ink-2); }
+  figcaption code { font-family: inherit; font-size: 13px; font-weight: 700; color: var(--ink-3); }
+</style>
+</head>
+<body>
+  <header>
+    <div class="t">
+      <div class="mark"><span class="dot"></span>장보기 직전 1분 점검</div>
+      <h1>MVP 필수 슬라이스 7개</h1>
+    </div>
+    <div class="flow">
+      <span>로그인</span><i>→</i><span>훑기</span><i>→</i><span>가족에게 묻기</span><i>→</i><span>합친 목록으로 장보기</span><i>→</i><span>끝내기</span>
+    </div>
+  </header>
+
+  <div class="grid">
+    <figure>
+      <div class="phone"><img src="s1-home.jpg" alt="처음 화면" /></div>
+      <figcaption><span class="id">S1</span><b>들어오면 자동 로그인</b><span>가입 화면 없이 익명 로그인</span><code>/</code></figcaption>
+    </figure>
+    <figure>
+      <div class="phone"><img src="s2-items.jpg" alt="자주 사는 물건" /></div>
+      <figcaption><span class="id">S2</span><b>자주 사는 물건 20개 받기</b><span>처음부터 기본 목록이 들어 있어요</span><code>/items</code></figcaption>
+    </figure>
+    <figure>
+      <div class="phone"><img src="s5-check.jpg" alt="점검" /></div>
+      <figcaption><span class="id">S5</span><b>훑고 점검 완료</b><span>떨어진 물건만 눌러 목록에 더해요</span><code>/check</code></figcaption>
+    </figure>
+    <figure>
+      <div class="phone"><img src="s6-share.jpg" alt="가족에게 묻기" /></div>
+      <figcaption><span class="id">S6</span><b>가족에게 링크 보내기</b><span>"뭐 사 올까?" 링크를 복사해 카톡으로</span><code>/list</code></figcaption>
+    </figure>
+    <figure>
+      <div class="phone"><img src="s7-family.jpg" alt="가족 화면" /></div>
+      <figcaption><span class="id">S7</span><b>가족이 물건 더하기</b><span>로그인 없이 이름만 적어요</span><code>/f/[token]</code></figcaption>
+    </figure>
+    <figure>
+      <div class="phone"><img src="s8-list.jpg" alt="장보기 목록" /></div>
+      <figcaption><span class="id">S8</span><b>합친 목록 보며 체크</b><span>나 / 가족이 넣은 물건을 한 목록에서</span><code>/list</code></figcaption>
+    </figure>
+    <figure>
+      <div class="phone"><img src="s8-list.jpg" alt="장보기 완료 버튼" /><span class="ring" style="top:51.6%;height:6.2%"></span></div>
+      <figcaption><span class="id">S10</span><b>장보기 끝내기</b><span>'장보기 완료'를 누르면 가족 링크가 닫혀요</span><code>/list</code></figcaption>
+    </figure>
+  </div>
+</body>
+</html>
