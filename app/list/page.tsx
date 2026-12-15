@@ -2,6 +2,7 @@
 // S5: 점검 완료 후 이번 장보기 물건 이름만 보여 줘요 (docs/slices.md S5 완료 조건).
 // S6: 진행 중인 장보기가 있으면 맨 위에 "가족에게 묻기" 버튼.
 // S8: 물건마다 "나" / "가족" 표시 + 체크 칸.
+// S9: 목록 아래 입력 칸 1개로 가끔 사는 물건을 직접 적어요 ("직접" 표시).
 // S10: 맨 아래 "장보기 완료" 버튼. 끝낸 직후(?done=1)에는 "수고했어요!" 안내.
 import { Suspense } from "react";
 import Link from "next/link";
@@ -9,6 +10,7 @@ import { createClient } from "@/lib/supabase/server";
 import ShareButton from "./share-button";
 import ItemList, { type ListItem } from "./item-list";
 import FinishButton from "./finish-button";
+import ManualForm from "./manual-form";
 
 export default function ListPage({ searchParams }: PageProps<"/list">) {
   return (
@@ -89,6 +91,7 @@ async function List({ searchParams }: { searchParams: PageProps<"/list">["search
           items={items.map(({ id, name, source, checked }) => ({ id, name, source, checked }))}
         />
       )}
+      <ManualForm tripId={trip.id} />
       <FinishButton tripId={trip.id} />
     </>
   );

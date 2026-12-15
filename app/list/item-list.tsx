@@ -42,6 +42,8 @@ export default function ItemList({ items }: { items: ListItem[] }) {
       <ol className="rows">
         {optimistic.map((item) => {
           const family = item.source === "family";
+          // S9: 직접 적은 물건은 "직접"으로 보여 줘요.
+          const label = family ? "가족" : item.source === "manual" ? "직접" : "나";
           return (
             <li key={item.id}>
               <label className="row cursor-pointer transition-colors hover:bg-paper-2">
@@ -61,7 +63,7 @@ export default function ItemList({ items }: { items: ListItem[] }) {
                 <span
                   className={`tag ${family ? "tag-family" : "tag-me"}`}
                 >
-                  {family ? "가족" : "나"}
+                  {label}
                 </span>
               </label>
             </li>

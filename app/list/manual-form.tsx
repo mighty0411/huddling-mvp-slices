@@ -1,0 +1,48 @@
+"use client";
+// S9. 장보기 목록 아래쪽 입력 칸 1개 + "적기" 버튼 (D11)
+import { useActionState, useState } from "react";
+import { addManualItem, type ManualResult } from "./manual-actions";
+
+const MESSAGES: Record<Exclude<ManualResult, "added">, string> = {
+  invalid: "1~30자로 적어 주세요",
+  error: "적지 못했어요. 다시 눌러 주세요.",
+};
+
+export default function ManualForm({ tripId }: { tripId: string }) {
+  const [name, setName] = useState("");
+
+  const [result, action, pending] = useActionState<ManualResult | null>(async () => {
+    const clean = name.trim();
+    if (clean.length < 1 || clean.length > 30) return "invalid";
+    const r = await addManualItem(tripId, clean);
+    if (r === "added") setName("");
+    return r;
+  }, null);
+
+  return (
+    <form action={action} className="flex flex-col gap-2">
+      <label htmlFor="manual-name" className="row-head">
+        가끔 사는 물건 직접 적기
+      </label>
+      <div className="flex gap-2">
+        <input
+          id="manual-name"
+          name="name"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          placeholder="생일초"
+          autoComplete="off"
+          className="field min-w-0 flex-1"
+        />
+        <button type="submit" disabled={pending} className="btn-secondary w-auto shrink-0 px-5">
+          {pending ? "적는 중…" : "적기"}
+        </button>
+      </div>
+      {result && result !== "added" && (
+        <p role="alert" className="msg-error">
+          {MESSAGES[result]}
+        </p>
+      )}
+    </form>
+  );
+}
