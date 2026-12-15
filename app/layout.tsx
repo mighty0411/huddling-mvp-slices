@@ -1,5 +1,16 @@
 import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
+
+// 글꼴: SUIT Variable (SIL 오픈 폰트 라이선스, 무료)
+// 바깥 서버(CDN)에서 받지 않고, 설치한 패키지 파일을 우리 사이트에서 직접 보내요.
+const suit = localFont({
+  src: "../node_modules/@sun-typeface/suit/fonts/variable/woff2/SUIT-Variable.woff2",
+  weight: "100 900",
+  display: "swap",
+  variable: "--font-suit",
+  fallback: ["-apple-system", "BlinkMacSystemFont", "Apple SD Gothic Neo", "Noto Sans KR", "sans-serif"],
+});
 
 export const metadata: Metadata = {
   title: "장보기 직전 1분 점검",
@@ -12,15 +23,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ko" className="h-full antialiased">
-      <head>
-        {/* 글꼴: SUIT Variable (SIL 오픈 폰트 라이선스, 무료) */}
-        <link rel="preconnect" href="https://cdn.jsdelivr.net" crossOrigin="" />
-        <link
-          rel="stylesheet"
-          href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css"
-        />
-      </head>
+    <html lang="ko" className={`${suit.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         <header className="border-b border-line">
           <div className="mx-auto flex h-13 w-full max-w-md items-center gap-2 px-5">

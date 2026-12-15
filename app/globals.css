@@ -16,7 +16,7 @@
   --color-success: #0f7a55; /* 시스템 성공 */
   --color-disabled: #9aa7aa; /* 시스템 비활성 글자 */
   --color-disabled-bg: #eaeff0; /* 시스템 비활성 바탕 */
-  --font-sans: "SUIT Variable", "SUIT", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+  --font-sans: var(--font-suit), -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
     "Noto Sans KR", sans-serif;
 }
 
