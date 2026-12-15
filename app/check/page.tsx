@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import CheckForm from "./check-form";
+import CheckSkeleton from "./check-skeleton";
 import ShareButton from "@/app/list/share-button";
 
 export default function CheckPage() {
@@ -10,8 +11,8 @@ export default function CheckPage() {
     <main className="page">
       {/* 화면 제목(h1)은 맨 위 헤더에 있어요 (app/page-header.tsx). */}
       {/* 로그인 정보(쿠키)와 DB는 요청할 때만 알 수 있어서 Suspense로 감싸요 (Cache Components 규칙). */}
-      {/* data-hide-tabs: 물건 고르는 중에는 하단 탭을 숨겨요 (app/globals.css). 불러오는 동안도 숨겨서 탭이 깜빡이지 않게 해요. */}
-      <Suspense fallback={<p className="loading" data-hide-tabs>불러오는 중…</p>}>
+      {/* 불러오는 동안은 점검 화면 모양의 뼈대를 보여 줘요 (check-skeleton.tsx). */}
+      <Suspense fallback={<CheckSkeleton />}>
         <Check />
       </Suspense>
     </main>
@@ -47,11 +48,15 @@ async function Check() {
   }
 
   // 진행 중인 장보기가 있으면 새로 점검하지 않아요 (한 사람당 하나).
-  const { data: openTrips, error: tripError } = await supabase
-    .from("shopping_trips")
-    .select("id, share_token, checked_at, shared_at, trip_items(source, checked)")
-    .eq("status", "open")
-    .limit(1);
+  // 기다리는 시간을 줄이려고, 진행 중 장보기 읽기와 기본 물건 넣기(처음 한 번만 실제로 넣어요)를 동시에 해요.
+  const [{ data: openTrips, error: tripError }, { error: seedError }] = await Promise.all([
+    supabase
+      .from("shopping_trips")
+      .select("id, share_token, checked_at, shared_at, trip_items(source, checked)")
+      .eq("status", "open")
+      .limit(1),
+    supabase.rpc("seed_default_frequent_items"),
+  ]);
 
   if (tripError) {
     return (
@@ -66,8 +71,7 @@ async function Check() {
     return <AlreadyChecked trip={openTrips[0] as OpenTrip} />;
   }
 
-  // 자주 사는 물건이 0개이면 기본 20개를 넣어요 (S2와 같은 함수, 1개 이상이면 아무것도 안 해요).
-  const { error: seedError } = await supabase.rpc("seed_default_frequent_items");
+  // 기본 20개는 위에서 함께 넣었어요 (S2·S3 함수: 처음 한 번만 넣고, 그 뒤로는 아무것도 안 해요).
   const { data: items, error: itemsError } = seedError
     ? { data: null, error: seedError }
     : await supabase
