@@ -69,12 +69,17 @@ async function Items() {
                 <span className="w-6 shrink-0 text-sm text-ink-3">{i + 1}</span>
                 <span className="min-w-0 flex-1 break-words">{item.name}</span>
                 <form action={removeFrequentItem.bind(null, item.id)}>
+                  {/* 빼기: 원 안에 − 아이콘 (2026-12-16). 화면 읽기 프로그램에는 "우유 빼기"로 읽혀요. 누르는 자리는 44px. */}
                   <button
                     type="submit"
                     aria-label={`${item.name} 빼기`}
-                    className="min-h-11 rounded-lg px-3 text-sm font-semibold text-ink-2 transition-colors hover:bg-paper-2 hover:text-ink"
+                    title="빼기"
+                    className="-mr-2 grid size-11 place-content-center rounded-full text-ink-3 transition-colors hover:bg-paper-2 hover:text-ink"
                   >
-                    빼기
+                    <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
+                      <circle cx="12" cy="12" r="9" />
+                      <path d="M8 12h8" />
+                    </svg>
                   </button>
                 </form>
               </li>

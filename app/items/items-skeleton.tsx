@@ -23,7 +23,7 @@ export default function ItemsSkeleton() {
             <li key={i} className="row py-2">
               <span className="h-3.5 w-4 shrink-0 rounded-full bg-paper-2" />
               <span className={`h-3.5 rounded-full bg-paper-2 ${i % 3 === 0 ? "w-20" : i % 3 === 1 ? "w-14" : "w-24"}`} />
-              <span className="ml-auto h-3.5 w-8 rounded-full bg-paper-2" />
+              <span className="mr-[0.625rem] ml-auto size-5 rounded-full border-[1.8px] border-ink/15" />
             </li>
           ))}
         </ol>
