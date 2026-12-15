@@ -7,6 +7,7 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import SettingsForm from "./settings-form";
 import { scheduleSentence } from "./schedule";
+import SettingsSkeleton from "./settings-skeleton";
 
 export default function SettingsPage() {
   return (
@@ -14,7 +15,7 @@ export default function SettingsPage() {
       {/* 화면 제목(h1) '설정'은 맨 위 헤더에 있어요 (app/page-header.tsx). */}
       <h2 className="text-lg font-bold">장보기 요일·시간</h2>
       {/* 로그인 정보(쿠키)와 DB는 요청할 때만 알 수 있어서 Suspense로 감싸요 (Cache Components 규칙). */}
-      <Suspense fallback={<p className="loading">불러오는 중…</p>}>
+      <Suspense fallback={<SettingsSkeleton />}>
         <Settings />
       </Suspense>
       {/* 설정 탭 안의 두 번째 메뉴: 자주 사는 물건 */}
