@@ -17,10 +17,15 @@ export default function CheckSkeleton() {
             </li>
           ))}
         </ul>
-        {/* 안내 문구 자리 (휴대폰에서 두 줄) */}
-        <div className="flex flex-col gap-2.5 py-0.5">
-          <span className="h-3.5 w-full rounded-full bg-paper-2" />
-          <span className="h-3.5 w-16 rounded-full bg-paper-2" />
+        {/* 안내 문구(휴대폰에서 두 줄) + '자주 사는 물건 고치기' 링크 자리 */}
+        <div className="flex flex-col gap-1">
+          <div className="flex flex-col gap-2.5 py-0.5">
+            <span className="h-3.5 w-full rounded-full bg-paper-2" />
+            <span className="h-3.5 w-16 rounded-full bg-paper-2" />
+          </div>
+          <div className="flex h-9 items-center">
+            <span className="h-3.5 w-32 rounded-full bg-paper-2" />
+          </div>
         </div>
         {/* 점검 완료 버튼 자리 (실제처럼 화면 아래에 붙어 있어요) */}
         <div className="sticky bottom-0 -mx-5 bg-gradient-to-t from-paper from-70% to-paper/0 px-5 pt-6 pb-4">
