@@ -1,0 +1,33 @@
+"use client";
+
+// 맨 위 헤더 - docs/design.md 4번 화면 패턴 '헤더'
+// - 장보는 사람 화면(점검, 장보기 목록, 설정, 자주 사는 물건): 지금 화면 이름을 보여 줘요. 이 글자가 화면 제목(h1)이에요.
+// - 처음 화면(/)과 가족 링크 화면(/f/...): 처음 보는 사람도 무슨 서비스인지 알 수 있게 서비스 이름을 보여 줘요.
+import { usePathname } from "next/navigation";
+
+const titles: Record<string, string> = {
+  "/check": "점검",
+  "/list": "장보기 목록",
+  "/settings": "설정",
+  "/items": "자주 사는 물건",
+};
+
+export function Brand() {
+  return (
+    <div className="flex items-center gap-2">
+      <span aria-hidden className="size-3 rounded-full bg-cyan ring-1 ring-ink/80" />
+      <span className="text-[0.9375rem] font-bold tracking-[-0.02em]">장보기 직전 1분 점검</span>
+    </div>
+  );
+}
+
+export default function PageHeader() {
+  const pathname = usePathname();
+  const title = titles[pathname];
+
+  return title ? (
+    <h1 className="text-[1.375rem] leading-tight font-bold tracking-[-0.02em]">{title}</h1>
+  ) : (
+    <Brand />
+  );
+}

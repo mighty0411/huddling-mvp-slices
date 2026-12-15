@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import localFont from "next/font/local";
 import "./globals.css";
 import BottomTabs from "./bottom-tabs";
+import PageHeader, { Brand } from "./page-header";
 
 // 글꼴: SUIT Variable (SIL 오픈 폰트 라이선스, 무료)
 // 바깥 서버(CDN)에서 받지 않고, 설치한 패키지 파일을 우리 사이트에서 직접 보내요.
@@ -28,9 +29,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="ko" className={`${suit.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         <header className="border-b border-line">
-          <div className="mx-auto flex h-13 w-full max-w-md items-center gap-2 px-5">
-            <span aria-hidden className="size-3 rounded-full bg-cyan ring-1 ring-ink/80" />
-            <span className="text-[0.9375rem] font-bold tracking-[-0.02em]">장보기 직전 1분 점검</span>
+          <div className="mx-auto flex h-14 w-full max-w-md items-center px-5">
+            {/* 지금 화면 이름을 보여 줘요. 주소를 읽어야 해서 Suspense로 감싸요 (Cache Components 규칙). */}
+            <Suspense fallback={<Brand />}>
+              <PageHeader />
+            </Suspense>
           </div>
         </header>
         {children}
