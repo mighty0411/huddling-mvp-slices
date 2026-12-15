@@ -7,6 +7,16 @@ export default function ItemsPage() {
   return (
     <main className="page">
       {/* 화면 제목(h1)은 맨 위 헤더에 있어요 (app/page-header.tsx). */}
+      {/* 설정 안쪽 화면이라, 맨 위에 설정으로 돌아가는 길을 둬요 (docs/design.md 화면 패턴 8). */}
+      <Link
+        href="/settings"
+        className="-my-1 inline-flex min-h-11 items-center gap-1 self-start text-sm font-semibold text-ink-3 transition-colors hover:text-ink"
+      >
+        <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          <path d="M15 6l-6 6 6 6" />
+        </svg>
+        설정
+      </Link>
       {/* 로그인 정보(쿠키)와 DB는 요청할 때만 알 수 있어서 Suspense로 감싸요 (Cache Components 규칙). */}
       <Suspense fallback={<p className="loading">불러오는 중…</p>}>
         <Items />
