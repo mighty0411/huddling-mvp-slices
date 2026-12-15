@@ -64,7 +64,7 @@ export default function CheckForm({ items }: { items: Item[] }) {
           href="/items"
           className="-my-1 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-ink-2 underline underline-offset-4 transition-colors hover:text-ink"
         >
-          자주 사는 물건 고치기
+          자주 사는 물건 수정
           <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
             <path d="M9 6l6 6-6 6" />
           </svg>

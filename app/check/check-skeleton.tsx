@@ -17,7 +17,7 @@ export default function CheckSkeleton() {
             </li>
           ))}
         </ul>
-        {/* 안내 문구(휴대폰에서 두 줄) + '자주 사는 물건 고치기' 링크 자리 */}
+        {/* 안내 문구(휴대폰에서 두 줄) + '자주 사는 물건 수정' 링크 자리 */}
         <div className="flex flex-col gap-1">
           <div className="flex flex-col gap-2.5 py-0.5">
             <span className="h-3.5 w-full rounded-full bg-paper-2" />

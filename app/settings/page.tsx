@@ -17,7 +17,7 @@ export default function SettingsPage() {
       <ul className="rows">
         <li>
           <Link href="/items" className="row justify-between font-semibold transition-colors hover:bg-paper-2">
-            자주 사는 물건
+            자주 사는 물건 수정
             <svg viewBox="0 0 24 24" className="size-5 text-ink-3" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <path d="M9 6l6 6-6 6" />
             </svg>
