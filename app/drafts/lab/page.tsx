@@ -11,6 +11,7 @@
 // 7. 보조 버튼: 테두리
 // 8. 담음 표시: 체크 + 줄 긋기 (자리는 그대로)
 // 9. 결과 알림: 아래 토스트
+// 더 고친 곳: '처음으로' 링크 대신 하단 탭 3칸 (점검 · 장보기 목록 · 설정)
 
 type Row = { name: string; who: "나" | "가족"; done: boolean };
 
@@ -50,12 +51,86 @@ function Badge({ who }: { who: Row["who"] }) {
   );
 }
 
+type Tab = { label: string; icon: React.ReactNode; active?: boolean };
+
+const iconProps = {
+  viewBox: "0 0 24 24",
+  className: "size-6",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 2,
+  strokeLinecap: "round" as const,
+  strokeLinejoin: "round" as const,
+  "aria-hidden": true,
+};
+
+const tabs: Tab[] = [
+  {
+    label: "점검",
+    icon: (
+      <svg {...iconProps}>
+        <rect x="4" y="4" width="16" height="16" rx="4" />
+        <path d="M8.5 12.5l2.5 2.5 4.5-5.5" />
+      </svg>
+    ),
+  },
+  {
+    label: "장보기 목록",
+    active: true,
+    icon: (
+      <svg {...iconProps}>
+        <path d="M9 6h11M9 12h11M9 18h11" />
+        <path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01" strokeWidth={3} />
+      </svg>
+    ),
+  },
+  {
+    label: "설정",
+    icon: (
+      <svg {...iconProps}>
+        <path d="M4 7h10M18 7h2M4 17h2M10 17h10" />
+        <circle cx="16" cy="7" r="2" />
+        <circle cx="8" cy="17" r="2" />
+      </svg>
+    ),
+  },
+];
+
+// 하단 탭: 장보는 사람 화면에만 (가족 링크 화면 /f/... 에는 넣지 않아요)
+// 점검 화면에서는 숨기고 '점검 완료' 버튼만 둬요.
+function BottomTabs() {
+  return (
+    <nav aria-label="메뉴" className="fixed inset-x-0 bottom-0 border-t border-line bg-paper/95 backdrop-blur-sm">
+      <ul className="mx-auto grid max-w-md grid-cols-3 px-3 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
+        {tabs.map((t) => (
+          <li key={t.label}>
+            <a
+              href="#"
+              aria-current={t.active ? "page" : undefined}
+              className={
+                t.active
+                  ? "flex min-h-14 flex-col items-center justify-center gap-1 text-[0.75rem] font-bold text-ink"
+                  : "flex min-h-14 flex-col items-center justify-center gap-1 text-[0.75rem] font-medium text-ink-3"
+              }
+            >
+              <span className={t.active ? "grid h-8 w-14 place-items-center rounded-full bg-cyan" : "grid h-8 w-14 place-items-center"}>
+                {t.icon}
+              </span>
+              {t.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
 export default function LabPage() {
   const doneCount = rows.filter((r) => r.done).length;
   const familyCount = rows.filter((r) => r.who === "가족").length;
 
   return (
-    <main className="mx-auto flex w-full max-w-md flex-col gap-8 px-5 pt-8 pb-32">
+    <main className="mx-auto flex w-full max-w-md flex-col gap-8 px-5 pt-8 pb-44">
       {/* 화면: 장보기 목록 현황 */}
       <div className="flex flex-col gap-2">
         <p className="text-[0.8125rem] font-semibold text-ink-3">시안 · 장보기 목록 현황</p>
@@ -89,25 +164,22 @@ export default function LabPage() {
         </ul>
       </section>
 
-      <div className="flex flex-col gap-4">
-        <button className="h-12 rounded-[14px] border border-ink bg-paper text-[0.9375rem] font-semibold text-ink">
-          장보기 완료
-        </button>
-        <a href="#" className="self-start text-[0.9375rem] text-ink-2 underline underline-offset-4">
-          처음으로
-        </a>
-      </div>
+      <button className="h-12 rounded-[14px] border border-ink bg-paper text-[0.9375rem] font-semibold text-ink">
+        장보기 완료
+      </button>
 
-      {/* 결과 알림: 아래 토스트 (시안이라 계속 보이게 둠) */}
+      {/* 결과 알림: 아래 토스트, 하단 탭 바로 위 (시안이라 계속 보이게 둠) */}
       <div
         role="status"
-        className="fixed inset-x-0 bottom-5 mx-auto flex w-[calc(100%-40px)] max-w-[calc(28rem-40px)] items-center gap-2 rounded-[14px] bg-ink px-4 py-3.5 text-[0.9375rem] text-paper shadow-[0_12px_28px_-12px_rgb(0_17_20/0.5)]"
+        className="fixed inset-x-0 bottom-[5.75rem] mx-auto flex w-[calc(100%-40px)] max-w-[calc(28rem-40px)] items-center gap-2 rounded-[14px] bg-ink px-4 py-3.5 text-[0.9375rem] text-paper shadow-[0_12px_28px_-12px_rgb(0_17_20/0.5)]"
       >
         <svg viewBox="0 0 16 16" className="size-4 flex-none" fill="none" stroke="#02ddff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
           <path d="M3.5 8.5l3 3 6-7" />
         </svg>
         링크를 복사했어요
       </div>
+
+      <BottomTabs />
     </main>
   );
 }
