@@ -7,21 +7,23 @@ import { WEEKDAYS, WEEKDAY_ORDER } from "./schedule";
 export default function SettingsForm({
   weekday,
   shopTime,
+  primary = true,
 }: {
   weekday: number | null;
   shopTime: string | null;
+  primary?: boolean;
 }) {
   const [state, action, pending] = useActionState<SaveState, FormData>(saveSettings, null);
 
   return (
-    <form action={action} className="flex flex-col gap-3">
-      <label className="flex flex-col gap-1">
-        <span className="text-sm text-gray-600">요일</span>
+    <form action={action} className="flex flex-col gap-4">
+      <label className="field-label">
+        <span>요일</span>
         <select
           name="weekday"
           required
           defaultValue={weekday ?? ""}
-          className="rounded border px-3 py-2"
+          className="field"
         >
           <option value="" disabled>
             요일 고르기
@@ -33,23 +35,23 @@ export default function SettingsForm({
           ))}
         </select>
       </label>
-      <label className="flex flex-col gap-1">
-        <span className="text-sm text-gray-600">시간</span>
+      <label className="field-label">
+        <span>시간</span>
         <input
           type="time"
           name="shop_time"
           required
           step={60}
           defaultValue={shopTime?.slice(0, 5) ?? ""}
-          className="rounded border px-3 py-2"
+          className="field"
         />
       </label>
-      {state && "error" in state && <p className="text-red-600">{state.error}</p>}
-      {state && "ok" in state && <p className="text-green-700">저장했어요</p>}
+      {state && "error" in state && <p className="msg-error">{state.error}</p>}
+      {state && "ok" in state && <p className="msg-success">저장했어요</p>}
       <button
         type="submit"
         disabled={pending}
-        className="rounded bg-black px-4 py-3 font-semibold text-white"
+        className={primary ? "btn-primary" : "btn-secondary"}
       >
         {pending ? "저장하는 중…" : "저장"}
       </button>

@@ -10,12 +10,12 @@ export default function FinishButton({ tripId }: { tripId: string }) {
   );
 
   return (
-    <form action={action} className="flex flex-col gap-2">
-      {state?.error && <p className="text-red-600">{state.error}</p>}
+    <form action={action} className="mt-2 flex flex-col gap-2">
+      {state?.error && <p className="msg-error">{state.error}</p>}
       <button
         type="submit"
         disabled={pending}
-        className="rounded border border-black px-4 py-3 font-semibold"
+        className="btn-secondary"
       >
         {pending ? "끝내는 중…" : "장보기 완료"}
       </button>

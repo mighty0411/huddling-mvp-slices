@@ -5,13 +5,13 @@ import { createClient } from "@/lib/supabase/server";
 
 export default function ItemsPage() {
   return (
-    <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-4 p-6">
-      <h1 className="text-2xl font-semibold">자주 사는 물건</h1>
+    <main className="page">
+      <h1 className="page-title">자주 사는 물건</h1>
       {/* 로그인 정보(쿠키)와 DB는 요청할 때만 알 수 있어서 Suspense로 감싸요 (Cache Components 규칙). */}
-      <Suspense fallback={<p className="text-gray-500">불러오는 중…</p>}>
+      <Suspense fallback={<p className="loading">불러오는 중…</p>}>
         <Items />
       </Suspense>
-      <Link href="/" className="text-sm text-gray-500 underline">
+      <Link href="/" className="back-link">
         처음으로
       </Link>
     </main>
@@ -44,21 +44,27 @@ async function Items() {
   const items = seedError ? null : await loadItems(supabase);
 
   if (!items) {
-    return <p className="text-red-600">불러오지 못했어요. 새로고침해 주세요.</p>;
+    return <p className="msg-error">불러오지 못했어요. 새로고침해 주세요.</p>;
   }
 
   return (
     <>
-      <p className="text-gray-600">
-        <span data-testid="item-count">{items.length}</span>개
-      </p>
-      <ol className="flex flex-col divide-y rounded border">
-        {items.map((item) => (
-          <li key={item.id} className="px-4 py-3">
-            {item.name}
-          </li>
-        ))}
-      </ol>
+      <div className="flex flex-col gap-2">
+        <p className="row-head">
+          <span>이름</span>
+          <span>
+            <span data-testid="item-count">{items.length}</span>개
+          </span>
+        </p>
+        <ol className="rows">
+          {items.map((item, i) => (
+            <li key={item.id} className="row">
+              <span className="w-6 shrink-0 text-sm text-ink-3">{i + 1}</span>
+              <span className="min-w-0 flex-1 break-words">{item.name}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
     </>
   );
 }

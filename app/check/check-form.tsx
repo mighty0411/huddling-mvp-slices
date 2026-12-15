@@ -19,7 +19,7 @@ export default function CheckForm({ items }: { items: Item[] }) {
   }
 
   return (
-    <form action={action} className="flex flex-col gap-3">
+    <form action={action} className="flex flex-col gap-4">
       <ul className="grid grid-cols-2 gap-2">
         {items.map((item) => {
           const on = picked.has(item.id);
@@ -29,12 +29,23 @@ export default function CheckForm({ items }: { items: Item[] }) {
                 type="button"
                 aria-pressed={on}
                 onClick={() => toggle(item.id)}
-                className={`w-full rounded border px-3 py-3 text-left ${
-                  on ? "border-black bg-black text-white" : "bg-white"
+                className={`flex min-h-13 w-full items-center gap-2 rounded-xl border px-3.5 text-left font-medium transition-colors ${
+                  on ? "border-ink bg-cyan text-ink" : "border-line bg-paper hover:bg-paper-2"
                 }`}
               >
-                {on ? "✓ " : ""}
-                {item.name}
+                <span
+                  aria-hidden
+                  className={`grid size-5 shrink-0 place-content-center rounded-md border-2 ${
+                    on ? "border-ink bg-ink" : "border-ink/40"
+                  }`}
+                >
+                  {on && (
+                    <svg viewBox="0 0 16 16" className="size-3.5" fill="none" stroke="#02DDFF" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M3 8.5l3.2 3.2L13 4.8" />
+                    </svg>
+                  )}
+                </span>
+                <span className="min-w-0 break-words">{item.name}</span>
               </button>
               {on && <input type="hidden" name="item" value={item.id} />}
             </li>
@@ -42,15 +53,13 @@ export default function CheckForm({ items }: { items: Item[] }) {
         })}
       </ul>
 
-      {state?.error && <p className="text-red-600">{state.error}</p>}
+      {state?.error && <p className="msg-error">{state.error}</p>}
 
-      <button
-        type="submit"
-        disabled={pending}
-        className="sticky bottom-4 rounded bg-black px-4 py-4 font-semibold text-white"
-      >
-        {pending ? "저장하는 중…" : `점검 완료 (${picked.size}개 고름)`}
-      </button>
+      <div className="sticky bottom-0 -mx-5 bg-gradient-to-t from-paper from-70% to-paper/0 px-5 pt-6 pb-4">
+        <button type="submit" disabled={pending} className="btn-primary">
+          {pending ? "저장하는 중…" : `점검 완료 (${picked.size}개 고름)`}
+        </button>
+      </div>
     </form>
   );
 }

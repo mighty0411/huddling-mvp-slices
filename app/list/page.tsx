@@ -12,13 +12,13 @@ import FinishButton from "./finish-button";
 
 export default function ListPage({ searchParams }: PageProps<"/list">) {
   return (
-    <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-4 p-6">
-      <h1 className="text-2xl font-semibold">장보기 목록</h1>
+    <main className="page">
+      <h1 className="page-title">장보기 목록</h1>
       {/* 로그인 정보(쿠키)와 DB는 요청할 때만 알 수 있어서 Suspense로 감싸요 (Cache Components 규칙). */}
-      <Suspense fallback={<p className="text-gray-500">불러오는 중…</p>}>
+      <Suspense fallback={<p className="loading">불러오는 중…</p>}>
         <List searchParams={searchParams} />
       </Suspense>
-      <Link href="/" className="text-sm text-gray-500 underline">
+      <Link href="/" className="back-link">
         처음으로
       </Link>
     </main>
@@ -51,7 +51,7 @@ async function List({ searchParams }: { searchParams: PageProps<"/list">["search
     .limit(1);
 
   if (error) {
-    return <p className="text-red-600">불러오지 못했어요. 새로고침해 주세요.</p>;
+    return <p className="msg-error">불러오지 못했어요. 새로고침해 주세요.</p>;
   }
 
   const trip = trips[0];
@@ -60,18 +60,18 @@ async function List({ searchParams }: { searchParams: PageProps<"/list">["search
     const { done } = await searchParams;
     if (done === "1") {
       return (
-        <div className="flex flex-col gap-3">
-          <p>수고했어요! 다음 장보기 때 점검해요</p>
-          <Link href="/check" className="rounded border px-4 py-3 text-center">
+        <div className="panel">
+          <p className="text-lg font-bold">수고했어요! 다음 장보기 때 점검해요</p>
+          <Link href="/check" className="btn-secondary">
             점검하러 가기
           </Link>
         </div>
       );
     }
     return (
-      <div className="flex flex-col gap-3">
-        <p>먼저 점검을 해 주세요</p>
-        <Link href="/check" className="rounded border px-4 py-3 text-center">
+      <div className="panel">
+        <p className="font-semibold">먼저 점검을 해 주세요</p>
+        <Link href="/check" className="btn-primary">
           점검하러 가기
         </Link>
       </div>
@@ -86,7 +86,7 @@ async function List({ searchParams }: { searchParams: PageProps<"/list">["search
     <>
       <ShareButton tripId={trip.id} shareToken={trip.share_token} />
       {items.length === 0 ? (
-        <p className="text-gray-600">아직 물건이 없어요</p>
+        <p className="panel lead">아직 물건이 없어요. 가족에게 물어보거나 다음 점검 때 골라 보세요.</p>
       ) : (
         <ItemList
           items={items.map(({ id, name, source, checked }) => ({ id, name, source, checked }))}

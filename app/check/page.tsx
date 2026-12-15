@@ -6,13 +6,13 @@ import CheckForm from "./check-form";
 
 export default function CheckPage() {
   return (
-    <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-4 p-6">
-      <h1 className="text-2xl font-semibold">점검</h1>
+    <main className="page">
+      <h1 className="page-title">점검</h1>
       {/* 로그인 정보(쿠키)와 DB는 요청할 때만 알 수 있어서 Suspense로 감싸요 (Cache Components 규칙). */}
-      <Suspense fallback={<p className="text-gray-500">불러오는 중…</p>}>
+      <Suspense fallback={<p className="loading">불러오는 중…</p>}>
         <Check />
       </Suspense>
-      <Link href="/" className="text-sm text-gray-500 underline">
+      <Link href="/" className="back-link">
         처음으로
       </Link>
     </main>
@@ -45,14 +45,14 @@ async function Check() {
     .limit(1);
 
   if (tripError) {
-    return <p className="text-red-600">불러오지 못했어요. 새로고침해 주세요.</p>;
+    return <p className="msg-error">불러오지 못했어요. 새로고침해 주세요.</p>;
   }
 
   if (openTrips.length > 0) {
     return (
-      <div className="flex flex-col gap-3">
-        <p>이번 장보기는 이미 점검했어요</p>
-        <Link href="/list" className="rounded border px-4 py-3 text-center">
+      <div className="panel">
+        <p className="font-semibold">이번 장보기는 이미 점검했어요</p>
+        <Link href="/list" className="btn-secondary">
           장보기 목록 보기
         </Link>
       </div>
@@ -70,12 +70,12 @@ async function Check() {
         .order("id");
 
   if (itemsError || !items) {
-    return <p className="text-red-600">불러오지 못했어요. 새로고침해 주세요.</p>;
+    return <p className="msg-error">불러오지 못했어요. 새로고침해 주세요.</p>;
   }
 
   return (
     <>
-      <p className="text-gray-600">떨어진 물건을 눌러 주세요.</p>
+      <p className="lead">떨어진 물건을 눌러 주세요.</p>
       <CheckForm items={items as { id: string; name: string }[]} />
     </>
   );

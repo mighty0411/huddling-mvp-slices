@@ -40,12 +40,12 @@ export default function StartSession() {
 
   if (status === "error") {
     return (
-      <div className="space-y-3 text-center">
-        <p className="text-red-600">다시 시도해 주세요</p>
+      <div className="panel w-full text-center">
+        <p className="msg-error">다시 시도해 주세요</p>
         <button
           type="button"
           onClick={start}
-          className="rounded bg-black px-4 py-2 text-white"
+          className="btn-primary"
         >
           다시 시도
         </button>
@@ -53,5 +53,5 @@ export default function StartSession() {
     );
   }
 
-  return <p className="text-center text-gray-500">준비하고 있어요…</p>;
+  return <p className="loading text-center">준비하고 있어요…</p>;
 }

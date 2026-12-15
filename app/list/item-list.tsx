@@ -32,30 +32,34 @@ export default function ItemList({ items }: { items: ListItem[] }) {
 
   return (
     <div className="flex flex-col gap-2">
-      {failed && <p className="text-red-600">저장하지 못했어요. 다시 눌러 주세요.</p>}
-      <ol className="flex flex-col divide-y rounded border">
+      <p className="row-head">
+        <span>
+          {optimistic.filter((it) => it.checked).length} / {optimistic.length} 담음
+        </span>
+        <span>넣은 사람</span>
+      </p>
+      {failed && <p className="msg-error">저장하지 못했어요. 다시 눌러 주세요.</p>}
+      <ol className="rows">
         {optimistic.map((item) => {
           const family = item.source === "family";
           return (
             <li key={item.id}>
-              <label className="flex cursor-pointer items-center gap-3 px-4 py-3">
+              <label className="row cursor-pointer transition-colors hover:bg-paper-2">
                 <input
                   type="checkbox"
                   checked={item.checked}
                   onChange={() => toggle(item)}
-                  className="h-5 w-5 shrink-0"
+                  className="check-box"
                 />
                 <span
                   className={`min-w-0 flex-1 break-words ${
-                    item.checked ? "text-gray-400 line-through" : ""
+                    item.checked ? "text-ink-3 line-through decoration-ink-3" : "font-medium"
                   }`}
                 >
                   {item.name}
                 </span>
                 <span
-                  className={`shrink-0 rounded px-2 py-0.5 text-xs ${
-                    family ? "bg-amber-100 text-amber-900" : "bg-gray-100 text-gray-700"
-                  }`}
+                  className={`tag ${family ? "tag-family" : "tag-me"}`}
                 >
                   {family ? "가족" : "나"}
                 </span>

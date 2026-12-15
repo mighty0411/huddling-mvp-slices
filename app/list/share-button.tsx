@@ -52,22 +52,22 @@ export default function ShareButton({
       <button
         type="button"
         onClick={onAsk}
-        className="rounded bg-black px-4 py-3 font-semibold text-white"
+        className="btn-primary"
       >
         가족에게 묻기
       </button>
 
       {link && (
-        <div className="flex flex-col gap-2 rounded border p-3">
-          <p data-testid="share-link" className="break-all text-sm select-all">
+        <div className="panel">
+          <p data-testid="share-link" className="break-all text-sm text-ink-2 select-all">
             {link}
           </p>
-          <button type="button" onClick={onCopy} className="rounded border px-4 py-2">
+          <button type="button" onClick={onCopy} className="btn-secondary">
             링크 복사
           </button>
-          {copied === "ok" && <p className="text-sm text-green-700">복사했어요</p>}
+          {copied === "ok" && <p className="msg-success">복사했어요</p>}
           {copied === "fail" && (
-            <p className="text-sm text-red-600">복사하지 못했어요. 위 링크를 길게 눌러 복사해 주세요.</p>
+            <p className="msg-error">복사하지 못했어요. 위 링크를 길게 눌러 복사해 주세요.</p>
           )}
         </div>
       )}

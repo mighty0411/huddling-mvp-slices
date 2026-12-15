@@ -29,33 +29,39 @@ export default function FamilyForm({ token }: { token: string }) {
 
   return (
     <div className="flex flex-col gap-4">
-      <form action={action} className="flex flex-col gap-2">
+      <form action={action} className="flex flex-col gap-3">
         <input
           name="name"
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder="참기름"
           autoComplete="off"
-          className="rounded border px-3 py-3"
+          aria-label="물건 이름"
+          maxLength={30}
+          className="field"
         />
         <button
           type="submit"
           disabled={pending}
-          className="rounded bg-black px-4 py-3 font-semibold text-white"
+          className="btn-primary"
         >
           {pending ? "넣는 중…" : "더하기"}
         </button>
-        {result === "added" && <p className="text-green-700">넣었어요</p>}
-        {result && result !== "added" && <p className="text-red-600">{MESSAGES[result]}</p>}
+        {result === "added" && <p className="msg-success">넣었어요</p>}
+        {result && result !== "added" && <p className="msg-error">{MESSAGES[result]}</p>}
       </form>
 
       {added.length > 0 && (
         <div className="flex flex-col gap-2">
-          <p className="text-sm text-gray-600">방금 넣은 물건</p>
-          <ul data-testid="just-added" className="flex flex-col divide-y rounded border">
+          <p className="row-head">
+            <span>방금 넣은 물건</span>
+            <span>{added.length}개</span>
+          </p>
+          <ul data-testid="just-added" className="rows">
             {added.map((item, i) => (
-              <li key={i} className="px-4 py-2">
-                {item}
+              <li key={i} className="row">
+                <span className="min-w-0 flex-1 break-words">{item}</span>
+                <span className="tag tag-family">가족</span>
               </li>
             ))}
           </ul>
