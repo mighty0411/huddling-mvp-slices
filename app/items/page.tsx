@@ -1,5 +1,5 @@
 // S2. 장보는 사람이 기본 자주 사는 물건 20개를 받는다 (docs/slices.md)
-// S3. 물건마다 "빼기" 버튼, 맨 아래 입력 칸 + "더하기" 버튼 (D9: 추가·삭제만)
+// S3. 물건마다 "빼기" 버튼, 맨 위 입력 칸 + "더하기" 버튼 (D9: 추가·삭제만)
 import { Suspense } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
@@ -60,6 +60,8 @@ async function Items() {
 
   return (
     <>
+      {/* 더하기 칸은 목록 위에 둬요. 20개 아래에 있으면 찾기 힘들었어요 (2026-12-16). 새 물건은 그래도 목록 맨 아래에 붙어요. */}
+      <AddForm />
       <div className="flex flex-col gap-2">
         <p className="row-head">
           <span>이름</span>
@@ -89,7 +91,6 @@ async function Items() {
           </ol>
         )}
       </div>
-      <AddForm />
     </>
   );
 }

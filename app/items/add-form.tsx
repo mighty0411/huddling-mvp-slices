@@ -1,5 +1,6 @@
 "use client";
-// S3. 자주 사는 물건 목록 맨 아래 입력 칸 + "더하기" 버튼
+// S3. 자주 사는 물건 목록 맨 위 입력 칸 + "더하기" 버튼
+// 새 물건은 목록 맨 아래에 붙어서 화면 위에서는 안 보일 수 있어요. 그래서 더한 뒤 "OO을 더했어요" 안내를 보여 줘요 (2026-12-16).
 import { useActionState, useState } from "react";
 import { addFrequentItem, type AddResult } from "./actions";
 
@@ -8,14 +9,26 @@ const MESSAGES: Record<Exclude<AddResult, "added">, string> = {
   error: "더하지 못했어요. 다시 눌러 주세요.",
 };
 
+// 마지막 글자에 받침이 있으면 "을", 없으면 "를" (고등어를 / 김을). 한글이 아니면 "을(를)".
+function objectParticle(word: string) {
+  const code = word.charCodeAt(word.length - 1) - 0xac00;
+  if (code < 0 || code > 11171) return "을(를)";
+  return code % 28 === 0 ? "를" : "을";
+}
+
 export default function AddForm() {
   const [name, setName] = useState("");
+  const [addedName, setAddedName] = useState<string | null>(null);
 
   const [result, action, pending] = useActionState<AddResult | null>(async () => {
     const clean = name.trim();
+    setAddedName(null);
     if (clean.length < 1 || clean.length > 30) return "invalid";
     const r = await addFrequentItem(clean);
-    if (r === "added") setName("");
+    if (r === "added") {
+      setName("");
+      setAddedName(clean);
+    }
     return r;
   }, null);
 
@@ -29,15 +42,32 @@ export default function AddForm() {
           id="frequent-name"
           name="name"
           value={name}
-          onChange={(e) => setName(e.target.value)}
+          onChange={(e) => {
+            setName(e.target.value);
+            setAddedName(null);
+          }}
           placeholder="고등어"
           autoComplete="off"
           className="field min-w-0 flex-1"
         />
         <button type="submit" disabled={pending} className="btn-secondary w-auto shrink-0 px-5">
-          {pending ? "더하는 중…" : "더하기"}
+          {pending ? (
+            "더하는 중…"
+          ) : (
+            <>
+              <svg viewBox="0 0 24 24" className="size-4.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden>
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+              더하기
+            </>
+          )}
         </button>
       </div>
+      {result === "added" && addedName && (
+        <p role="status" className="msg-success">
+          {addedName}{objectParticle(addedName)} 더했어요. 목록 맨 아래에 있어요.
+        </p>
+      )}
       {result && result !== "added" && (
         <p role="alert" className="msg-error">
           {MESSAGES[result]}
