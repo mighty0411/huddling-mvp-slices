@@ -22,7 +22,7 @@ export default function ManualForm({ tripId }: { tripId: string }) {
   return (
     <form action={action} className="flex flex-col gap-2">
       <label htmlFor="manual-name" className="row-head">
-        가끔 사는 물건 직접 적기
+        물건 추가하기
       </label>
       <div className="flex gap-2">
         <input
