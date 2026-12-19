@@ -6,7 +6,10 @@ export default function CheckSkeleton() {
   return (
     // 하단 탭은 불러오는 동안에도 그대로 보여요 (2026-12-16 결정). 탭은 물건 고르는 화면이 나올 때만 숨어요.
     <div className="flex flex-col gap-5" role="status" aria-live="polite">
-      <p className="lead">자주 사는 물건을 불러오는 중이에요…</p>
+      <div className="flex min-h-11 items-center justify-between gap-3">
+        <p className="lead">자주 사는 물건을 불러오는 중이에요…</p>
+        <span aria-hidden className="h-3.5 w-28 shrink-0 rounded-full bg-paper-2 motion-safe:animate-pulse" />
+      </div>
       <div aria-hidden className="flex flex-col gap-4 motion-safe:animate-pulse">
         <ul className="grid grid-cols-2 gap-2">
           {Array.from({ length: 12 }, (_, i) => (
@@ -17,15 +20,10 @@ export default function CheckSkeleton() {
             </li>
           ))}
         </ul>
-        {/* 안내 문구(휴대폰에서 두 줄) + '자주 사는 물건 수정' 링크 자리 */}
-        <div className="flex flex-col gap-1">
-          <div className="flex flex-col gap-2.5 py-0.5">
-            <span className="h-3.5 w-full rounded-full bg-paper-2" />
-            <span className="h-3.5 w-16 rounded-full bg-paper-2" />
-          </div>
-          <div className="flex h-9 items-center">
-            <span className="h-3.5 w-32 rounded-full bg-paper-2" />
-          </div>
+        {/* 안내 문구(휴대폰에서 두 줄). '자주 사는 물건 수정' 링크 자리는 맨 위로 옮겼어요 (2026-12-20) */}
+        <div className="flex flex-col gap-2.5 py-0.5">
+          <span className="h-3.5 w-full rounded-full bg-paper-2" />
+          <span className="h-3.5 w-16 rounded-full bg-paper-2" />
         </div>
         {/* 점검 완료 버튼 자리 (실제처럼 화면 아래에 붙어 있어요) */}
         <div className="sticky bottom-0 -mx-5 bg-gradient-to-t from-paper from-70% to-paper/0 px-5 pt-6 pb-4">

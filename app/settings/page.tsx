@@ -16,7 +16,14 @@ export default function SettingsPage() {
       <ul className="rows">
         <li>
           <Link href="/items" className="row justify-between font-semibold transition-colors hover:bg-paper-2">
-            자주 사는 물건 수정
+            {/* 연필 아이콘 = 고치는 곳 (점검 화면의 같은 링크와 맞춤, 2026-12-20) */}
+            <span className="flex items-center gap-2">
+              <svg viewBox="0 0 24 24" className="size-5 text-ink-2" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <path d="M4 20h4L18.5 9.5a2.12 2.12 0 0 0-3-3L5 17v3z" />
+                <path d="M13.5 6.5l3 3" />
+              </svg>
+              자주 사는 물건 수정
+            </span>
             <svg viewBox="0 0 24 24" className="size-5 text-ink-3" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <path d="M9 6l6 6-6 6" />
             </svg>

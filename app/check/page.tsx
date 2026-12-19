@@ -90,7 +90,20 @@ async function Check() {
 
   return (
     <div className="flex flex-col gap-5" data-hide-tabs>
-      <p className="lead">떨어진 물건을 눌러 주세요.</p>
+      {/* 안내 한 줄 + 오른쪽에 '자주 사는 물건 수정' (2026-12-20: 물건 칸 아래에서 위로 옮김. 훑기 전에 보여야 해서) */}
+      <div className="flex items-center justify-between gap-3">
+        <p className="lead">떨어진 물건을 눌러 주세요.</p>
+        <Link
+          href="/items"
+          className="-my-1 inline-flex min-h-11 shrink-0 items-center gap-1 text-sm font-semibold text-ink-2 underline underline-offset-4 transition-colors hover:text-ink"
+        >
+          <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <path d="M4 20h4L18.5 9.5a2.12 2.12 0 0 0-3-3L5 17v3z" />
+            <path d="M13.5 6.5l3 3" />
+          </svg>
+          자주 사는 물건 수정
+        </Link>
+      </div>
       <CheckForm items={items as { id: string; name: string }[]} />
     </div>
   );

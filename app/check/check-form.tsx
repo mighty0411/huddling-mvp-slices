@@ -1,7 +1,6 @@
 "use client";
 // S5. 훑기 화면: 누르면 고르고, 다시 누르면 풀어요. 처음엔 모두 선택 안 된 상태예요 (D10).
 import { useActionState, useState } from "react";
-import Link from "next/link";
 import { completeCheck } from "./actions";
 
 type Item = { id: string; name: string };
@@ -55,20 +54,11 @@ export default function CheckForm({ items }: { items: Item[] }) {
       </ul>
 
       {/* 목록에 없는 물건 안내 (2026-12-16): 직접 적기(S9)는 점검 뒤 장보기 목록에서 해요. */}
+      {/* '자주 사는 물건 수정' 링크는 2026-12-20 화면 위쪽(안내 문구 옆)으로 옮겼어요 (check/page.tsx). */}
       <div className="flex flex-col items-start gap-1">
         <p className="text-[0.875rem] text-ink-3">
           목록에 없는 물건은 점검 뒤 장보기 목록에서 직접 적을 수 있어요.
         </p>
-        {/* 자주 사는 물건으로 바로 가는 길 (2026-12-16). 점검에 나오는 물건을 고치고 싶은 순간이 여기예요. */}
-        <Link
-          href="/items"
-          className="-my-1 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-ink-2 underline underline-offset-4 transition-colors hover:text-ink"
-        >
-          자주 사는 물건 수정
-          <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-            <path d="M9 6l6 6-6 6" />
-          </svg>
-        </Link>
       </div>
 
       {state?.error && <p className="msg-error">{state.error}</p>}
