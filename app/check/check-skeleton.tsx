@@ -10,9 +10,9 @@ export default function CheckSkeleton() {
       <div aria-hidden className="flex flex-col gap-4 motion-safe:animate-pulse">
         <ul className="grid grid-cols-2 gap-2">
           {Array.from({ length: 12 }, (_, i) => (
-            <li key={i} className="flex min-h-13 items-center gap-2 rounded-xl border border-line bg-paper px-3.5">
+            <li key={i} className="flex min-h-13 items-center gap-2.5 rounded-xl border border-line bg-paper px-3.5">
               {/* 실제 체크 칸처럼 테두리만 있는 네모 */}
-              <span className="size-5 shrink-0 rounded-md border-2 border-ink/15" />
+              <span className="size-7 shrink-0 rounded-lg border-2 border-ink/15" />
               <span className={`h-3.5 rounded-full bg-paper-2 ${i % 3 === 0 ? "w-16" : i % 3 === 1 ? "w-12" : "w-20"}`} />
             </li>
           ))}

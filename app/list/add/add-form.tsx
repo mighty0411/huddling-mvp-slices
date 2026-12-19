@@ -34,7 +34,7 @@ export default function AddForm({ items, inList }: { items: Item[]; inList: stri
                 disabled={have}
                 aria-pressed={on}
                 onClick={() => toggle(item.id)}
-                className={`flex min-h-13 w-full items-center gap-2 rounded-xl border px-3.5 text-left font-medium transition-colors ${
+                className={`flex min-h-13 w-full items-center gap-2.5 rounded-xl border px-3.5 text-left font-medium transition-colors ${
                   have
                     ? "cursor-not-allowed border-line bg-paper-2 text-ink-3"
                     : on
@@ -44,12 +44,12 @@ export default function AddForm({ items, inList }: { items: Item[]; inList: stri
               >
                 <span
                   aria-hidden
-                  className={`grid size-5 shrink-0 place-content-center rounded-md border-2 ${
+                  className={`grid size-7 shrink-0 place-content-center rounded-lg border-2 ${
                     have ? "border-ink/20 bg-ink/20" : on ? "border-ink bg-ink" : "border-ink/40"
                   }`}
                 >
                   {(on || have) && (
-                    <svg viewBox="0 0 16 16" className="size-3.5" fill="none" stroke={have ? "#FFFFFF" : "#02DDFF"} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+                    <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke={have ? "#FFFFFF" : "#02DDFF"} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M3 8.5l3.2 3.2L13 4.8" />
                     </svg>
                   )}
