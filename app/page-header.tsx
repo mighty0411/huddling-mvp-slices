@@ -8,6 +8,7 @@ import { usePathname } from "next/navigation";
 const titles: Record<string, string> = {
   "/check": "점검",
   "/list": "장보기 목록",
+  "/list/add": "자주 사는 물건에서 고르기",
   "/settings": "장보기 설정",
   "/items": "자주 사는 물건",
 };

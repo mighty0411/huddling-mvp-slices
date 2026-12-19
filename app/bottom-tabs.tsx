@@ -34,7 +34,7 @@ const tabs = [
   {
     href: "/list",
     label: "장보기 목록",
-    match: (p: string) => p === "/list",
+    match: (p: string) => p === "/list" || p.startsWith("/list/"),
     icon: (
       <svg {...iconProps}>
         <path d="M9 6h11M9 12h11M9 18h11" />
@@ -69,7 +69,8 @@ function isHidden(pathname: string) {
 export default function BottomTabs() {
   const pathname = usePathname();
   if (isHidden(pathname)) return null;
-  const hideWhenPicking = pathname === "/check" ? HIDE_WHEN_PICKING : "";
+  // 물건 고르는 화면(점검, 장보기 중 더 고르기)에서만 봐요.
+  const hideWhenPicking = pathname === "/check" || pathname === "/list/add" ? HIDE_WHEN_PICKING : "";
 
   return (
     <>

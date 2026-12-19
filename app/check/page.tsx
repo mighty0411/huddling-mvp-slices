@@ -51,7 +51,7 @@ async function Check() {
   const [{ data: openTrips, error: tripError }, { error: seedError }] = await Promise.all([
     supabase
       .from("shopping_trips")
-      .select("id, share_token, checked_at, shared_at, trip_items(source, checked)")
+      .select("id, share_token, checked_at, shared_at, trip_items(source, checked, removed)")
       .eq("status", "open")
       .limit(1),
     supabase.rpc("seed_default_frequent_items"),
@@ -101,13 +101,14 @@ type OpenTrip = {
   share_token: string;
   checked_at: string | null;
   shared_at: string | null;
-  trip_items: { source: "scan" | "family" | "manual"; checked: boolean }[];
+  trip_items: { source: "scan" | "family" | "manual"; checked: boolean; removed: boolean }[];
 };
 
 // 이미 점검한 상태: 이번 장보기 요약 (읽기만 해요, DB는 바꾸지 않아요).
 // S5 약속 "이번 장보기는 이미 점검했어요" + "장보기 목록 보기"는 그대로예요.
 function AlreadyChecked({ trip }: { trip: OpenTrip }) {
-  const items = trip.trip_items;
+  // S11: 장보기 목록에서 뺀 물건은 세지 않아요.
+  const items = trip.trip_items.filter((i) => !i.removed);
   const count = (source: OpenTrip["trip_items"][number]["source"]) =>
     items.filter((i) => i.source === source).length;
   const stats = [

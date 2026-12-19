@@ -1,8 +1,10 @@
 "use client";
 // S8. 합쳐진 장보기 목록: 물건마다 "나" / "가족" 표시 + 체크 칸 (D12)
+// S11 (2026-12-20). 물건마다 빼기(원 안 −). 뺀 뒤 5초 동안 아래 안내의 '되돌리기'로 살려요.
 // 누르자마자 화면을 바꾸고, 저장에 실패하면 원래대로 되돌려요.
-import { useOptimistic, useTransition, useState } from "react";
+import { useEffect, useOptimistic, useTransition, useState } from "react";
 import { setChecked } from "./check-actions";
+import { setRemoved } from "./remove-actions";
 
 export type ListItem = {
   id: string;
@@ -11,65 +13,131 @@ export type ListItem = {
   checked: boolean;
 };
 
+type Change = { type: "check"; id: string; checked: boolean } | { type: "remove"; id: string };
+
 export default function ItemList({ items }: { items: ListItem[] }) {
-  const [optimistic, setOptimistic] = useOptimistic(
-    items,
-    (state, change: { id: string; checked: boolean }) =>
-      state.map((it) => (it.id === change.id ? { ...it, checked: change.checked } : it)),
+  const [optimistic, apply] = useOptimistic(items, (state, change: Change) =>
+    change.type === "check"
+      ? state.map((it) => (it.id === change.id ? { ...it, checked: change.checked } : it))
+      : state.filter((it) => it.id !== change.id),
   );
   const [, startTransition] = useTransition();
-  const [failed, setFailed] = useState(false);
+  const [failed, setFailed] = useState<string | null>(null);
+  // 방금 뺀 물건 (되돌리기 안내에 보여 줘요)
+  const [removed, setRemovedItem] = useState<ListItem | null>(null);
+
+  // 되돌리기 안내는 5초 뒤 사라져요 (**가정**: 더 짧으면 누르기 어려워요).
+  useEffect(() => {
+    if (!removed) return;
+    const t = setTimeout(() => setRemovedItem(null), 5000);
+    return () => clearTimeout(t);
+  }, [removed]);
 
   function toggle(item: ListItem) {
     const next = !item.checked;
-    setFailed(false);
+    setFailed(null);
     startTransition(async () => {
-      setOptimistic({ id: item.id, checked: next });
+      apply({ type: "check", id: item.id, checked: next });
       const { ok } = await setChecked(item.id, next);
-      if (!ok) setFailed(true);
+      if (!ok) setFailed("저장하지 못했어요. 다시 눌러 주세요.");
+    });
+  }
+
+  function remove(item: ListItem) {
+    setFailed(null);
+    setRemovedItem(item);
+    startTransition(async () => {
+      apply({ type: "remove", id: item.id });
+      const { ok } = await setRemoved(item.id, true);
+      if (!ok) {
+        setRemovedItem(null);
+        setFailed("빼지 못했어요. 다시 눌러 주세요.");
+      }
+    });
+  }
+
+  function undo() {
+    if (!removed) return;
+    const item = removed;
+    setRemovedItem(null);
+    startTransition(async () => {
+      const { ok } = await setRemoved(item.id, false);
+      if (!ok) setFailed("되돌리지 못했어요. 다시 눌러 주세요.");
     });
   }
 
   return (
     <div className="flex flex-col gap-2">
-      <p className="row-head">
-        <span>
-          {optimistic.filter((it) => it.checked).length} / {optimistic.length} 담음
-        </span>
-        <span>넣은 사람</span>
-      </p>
-      {failed && <p className="msg-error">저장하지 못했어요. 다시 눌러 주세요.</p>}
-      <ol className="rows">
-        {optimistic.map((item) => {
-          const family = item.source === "family";
-          // S9: 직접 적은 물건은 "직접"으로 보여 줘요.
-          const label = family ? "가족" : item.source === "manual" ? "직접" : "나";
-          return (
-            <li key={item.id}>
-              <label className="row cursor-pointer transition-colors hover:bg-paper-2">
-                <input
-                  type="checkbox"
-                  checked={item.checked}
-                  onChange={() => toggle(item)}
-                  className="check-box"
-                />
-                <span
-                  className={`min-w-0 flex-1 break-words ${
-                    item.checked ? "text-ink-3 line-through decoration-ink-3" : "font-medium"
-                  }`}
-                >
-                  {item.name}
-                </span>
-                <span
-                  className={`tag ${family ? "tag-family" : "tag-me"}`}
-                >
-                  {label}
-                </span>
-              </label>
-            </li>
-          );
-        })}
-      </ol>
+      {optimistic.length > 0 && (
+        <p className="row-head">
+          <span>
+            {optimistic.filter((it) => it.checked).length} / {optimistic.length} 담음
+          </span>
+          <span>넣은 사람</span>
+        </p>
+      )}
+      {failed && <p className="msg-error">{failed}</p>}
+      {optimistic.length === 0 ? (
+        <p className="panel lead">아직 물건이 없어요. 아래에서 더하거나 가족에게 물어보세요.</p>
+      ) : (
+        <ol className="rows">
+          {optimistic.map((item) => {
+            const family = item.source === "family";
+            // S9: 직접 적은 물건은 "직접"으로 보여 줘요.
+            const label = family ? "가족" : item.source === "manual" ? "직접" : "나";
+            return (
+              <li key={item.id}>
+                <div className="row py-1.5 pr-1.5">
+                  <label className="flex min-w-0 flex-1 cursor-pointer items-center gap-3 py-1.5">
+                    <input
+                      type="checkbox"
+                      checked={item.checked}
+                      onChange={() => toggle(item)}
+                      className="check-box"
+                    />
+                    <span
+                      className={`min-w-0 flex-1 break-words ${
+                        item.checked ? "text-ink-3 line-through decoration-ink-3" : "font-medium"
+                      }`}
+                    >
+                      {item.name}
+                    </span>
+                    <span className={`tag ${family ? "tag-family" : "tag-me"}`}>{label}</span>
+                  </label>
+                  <button
+                    type="button"
+                    aria-label={`${item.name} 빼기`}
+                    title="빼기"
+                    onClick={() => remove(item)}
+                    className="grid size-11 shrink-0 place-content-center rounded-full text-ink-3 transition-colors hover:bg-paper-2 hover:text-ink"
+                  >
+                    <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
+                      <circle cx="12" cy="12" r="9" />
+                      <path d="M8 12h8" />
+                    </svg>
+                  </button>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      )}
+      {removed && (
+        // 하단 탭 위에 떠요 (탭 높이 4.75rem + 여백)
+        <div
+          role="status"
+          className="fixed inset-x-5 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-20 mx-auto flex max-w-md items-center justify-between gap-3 rounded-[14px] bg-ink py-2 pr-2 pl-4 text-[0.9375rem] text-white"
+        >
+          <span className="min-w-0 break-words">{removed.name} 뺐어요</span>
+          <button
+            type="button"
+            onClick={undo}
+            className="min-h-11 shrink-0 rounded-lg px-3 font-semibold text-white underline underline-offset-4"
+          >
+            되돌리기
+          </button>
+        </div>
+      )}
     </div>
   );
 }

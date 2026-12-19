@@ -4,6 +4,7 @@
 // S8: 물건마다 "나" / "가족" 표시 + 체크 칸.
 // S9: 목록 아래 입력 칸 1개로 가끔 사는 물건을 직접 적어요 ("직접" 표시).
 // S10: 맨 아래 "장보기 완료" 버튼. 끝낸 직후(?done=1)에는 "수고했어요!" 안내.
+// 2026-12-20: 목록 아래 "자주 사는 물건에서 고르기"(/list/add, 더한 뒤 ?added=N 안내), S11: 물건마다 빼기(⊖) + 되돌리기.
 import { Suspense } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
@@ -46,7 +47,7 @@ async function List({ searchParams }: { searchParams: PageProps<"/list">["search
   // 내 진행 중(open) 장보기와 그 물건을 함께 읽어요. 다른 사람 것은 RLS가 막아요.
   const { data: trips, error } = await supabase
     .from("shopping_trips")
-    .select("id, share_token, trip_items(id, name, source, checked, created_at)")
+    .select("id, share_token, trip_items(id, name, source, checked, removed, created_at)")
     .eq("status", "open")
     .limit(1);
 
@@ -54,10 +55,10 @@ async function List({ searchParams }: { searchParams: PageProps<"/list">["search
     return <p className="msg-error">불러오지 못했어요. 새로고침해 주세요.</p>;
   }
 
+  const { done, added } = await searchParams;
   const trip = trips[0];
   if (!trip) {
     // S10: 방금 장보기를 끝냈으면 인사와 다음 점검 링크를 보여 줘요.
-    const { done } = await searchParams;
     if (done === "1") {
       return (
         <div className="panel">
@@ -78,20 +79,30 @@ async function List({ searchParams }: { searchParams: PageProps<"/list">["search
     );
   }
 
-  const items = [...(trip.trip_items as (ListItem & { created_at: string })[])].sort(
+  // S11: 뺀 물건(removed)은 보여 주지 않아요.
+  const items = (trip.trip_items as (ListItem & { created_at: string; removed: boolean })[])
+    .filter((it) => !it.removed)
+    .sort(
     (a, b) => a.created_at.localeCompare(b.created_at) || a.id.localeCompare(b.id),
   );
 
   return (
     <>
       <ShareButton tripId={trip.id} shareToken={trip.share_token} />
-      {items.length === 0 ? (
-        <p className="panel lead">아직 물건이 없어요. 가족에게 물어보거나 다음 점검 때 골라 보세요.</p>
-      ) : (
-        <ItemList
-          items={items.map(({ id, name, source, checked }) => ({ id, name, source, checked }))}
-        />
+      {typeof added === "string" && /^\d+$/.test(added) && (
+        <p role="status" className="msg-success">
+          {added === "0" ? "고른 물건은 이미 목록에 있어요." : `${added}개를 목록에 더했어요.`}
+        </p>
       )}
+      {/* 비었을 때 안내도 ItemList가 보여 줘요 (마지막 물건을 빼도 '되돌리기'가 남게). */}
+      <ItemList items={items.map(({ id, name, source, checked }) => ({ id, name, source, checked }))} />
+      {/* 장보기 중에 자주 사는 물건에서 여러 개 더 고르기 (2026-12-20) */}
+      <Link href="/list/add" className="btn-secondary gap-1.5">
+        <svg viewBox="0 0 24 24" className="size-4.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+          <path d="M12 5v14M5 12h14" />
+        </svg>
+        자주 사는 물건에서 고르기
+      </Link>
       <ManualForm tripId={trip.id} />
       <FinishButton tripId={trip.id} uncheckedCount={items.filter((it) => !it.checked).length} />
     </>
