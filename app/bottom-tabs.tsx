@@ -57,7 +57,9 @@ const tabs = [
   },
 ];
 
-// 화면 어딘가에 data-hide-tabs가 있으면 숨겨요 (점검 화면에서 물건 고르는 중).
+// 점검 화면에서 물건 고르는 중(data-hide-tabs가 있을 때)에만 숨겨요.
+// 2026-12-20 고침: Next.js는 다른 탭으로 옮겨 가도 앞 화면(점검)을 안 보이게 남겨 둬요.
+// 그래서 '화면 어딘가에 있으면'만 보면 장보기 목록에서도 탭이 사라졌어요. 이제 지금 주소가 /check일 때만 봐요.
 const HIDE_WHEN_PICKING = "[body:has([data-hide-tabs])_&]:hidden";
 
 function isHidden(pathname: string) {
@@ -67,12 +69,13 @@ function isHidden(pathname: string) {
 export default function BottomTabs() {
   const pathname = usePathname();
   if (isHidden(pathname)) return null;
+  const hideWhenPicking = pathname === "/check" ? HIDE_WHEN_PICKING : "";
 
   return (
     <>
       {/* 탭이 화면 아래를 덮으니, 그만큼 빈자리를 만들어 마지막 내용이 가려지지 않게 해요. */}
-      <div aria-hidden className={`h-[calc(4.75rem+env(safe-area-inset-bottom))] flex-none ${HIDE_WHEN_PICKING}`} />
-      <nav aria-label="화면 이동" className={`fixed inset-x-0 bottom-0 z-10 border-t border-line bg-paper/95 backdrop-blur-sm ${HIDE_WHEN_PICKING}`}>
+      <div aria-hidden className={`h-[calc(4.75rem+env(safe-area-inset-bottom))] flex-none ${hideWhenPicking}`} />
+      <nav aria-label="화면 이동" className={`fixed inset-x-0 bottom-0 z-10 border-t border-line bg-paper/95 backdrop-blur-sm ${hideWhenPicking}`}>
         <ul className="mx-auto grid max-w-md grid-cols-3 px-3 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
           {tabs.map((t) => {
             const active = t.match(pathname);
