@@ -54,8 +54,11 @@ export default function AddForm({ items, inList }: { items: Item[]; inList: stri
                     </svg>
                   )}
                 </span>
-                <span className="min-w-0 flex-1 break-words">{item.name}</span>
-                {have && <span className="shrink-0 text-xs text-ink-3">목록에 있음</span>}
+                {/* 칸이 좁아서 '목록에 있음'은 이름 아래 줄에 둬요 (이름이 중간에 끊기지 않게) */}
+                <span className="flex min-w-0 flex-1 flex-col py-1.5">
+                  <span className="break-words">{item.name}</span>
+                  {have && <span className="text-xs font-normal">목록에 있음</span>}
+                </span>
               </button>
               {on && <input type="hidden" name="item" value={item.id} />}
             </li>
