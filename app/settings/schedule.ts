@@ -1,20 +1,83 @@
-// S4. 요일·시간을 글로 바꾸는 작은 도구 (화면과 캘린더 파일이 같이 써요)
+// S4. 장보기 날·점검 알림 시간을 글로 바꾸는 작은 도구 (화면, 저장, 캘린더 파일이 같이 써요)
+// 날짜는 시간대 때문에 헷갈리지 않게 늘 "2026-12-26" 같은 글자로 주고받아요.
 
 // 0 = 일요일 … 6 = 토요일 (자바스크립트 getDay()와 같은 순서)
 export const WEEKDAYS = ["일요일", "월요일", "화요일", "수요일", "목요일", "금요일", "토요일"];
+export const WEEKDAY_SHORT = ["일", "월", "화", "수", "목", "금", "토"];
 
-// 화면에는 월요일부터 보여 줘요 (slices.md: 월~일)
-export const WEEKDAY_ORDER = [1, 2, 3, 4, 5, 6, 0];
+// 집에서 나가는 시간: 06:00 ~ 23:30, 30분 단위 (2026-12-20). 알림은 이 시간 30분 전이에요.
+export const ALERT_TIMES = Array.from({ length: 36 }, (_, i) => {
+  const mins = 6 * 60 + i * 30;
+  return `${String(Math.floor(mins / 60)).padStart(2, "0")}:${mins % 60 === 0 ? "00" : "30"}`;
+});
 
-// "10:00:00" 또는 "10:00" → "오전 10시", "14:30" → "오후 2시 30분"
-export function timeLabel(shopTime: string): string {
-  const [h, m] = shopTime.split(":").map(Number);
+// "10:00:00" 또는 "10:00" → "오전 10시", "12:30" → "낮 12시 30분", "14:00" → "오후 2시"
+export function timeLabel(time: string): string {
+  const [h, m] = time.split(":").map(Number);
+  const tail = m ? ` ${m}분` : "";
+  if (h === 12) return `낮 12시${tail}`;
   const ampm = h < 12 ? "오전" : "오후";
   const hour12 = h % 12 === 0 ? 12 : h % 12;
-  return `${ampm} ${hour12}시${m ? ` ${m}분` : ""}`;
+  return `${ampm} ${hour12}시${tail}`;
 }
 
-// "토요일 오전 10시에 장을 봐요"
-export function scheduleSentence(weekday: number, shopTime: string): string {
-  return `${WEEKDAYS[weekday]} ${timeLabel(shopTime)}에 장을 봐요`;
+// 점검 알림은 나가는 시간 몇 분 전 (D14)
+export const ALERT_BEFORE_MIN = 30;
+
+// "14:00" → "13:30" (나가는 시간 → 점검 알림 시간)
+export function alertTimeOf(time: string): string {
+  const [h, m] = time.split(":").map(Number);
+  const mins = (h * 60 + m - ALERT_BEFORE_MIN + 24 * 60) % (24 * 60);
+  return `${String(Math.floor(mins / 60)).padStart(2, "0")}:${String(mins % 60).padStart(2, "0")}`;
+}
+
+// "매주 토요일 오후 2시"
+export function scheduleSentence(weekday: number, time: string): string {
+  return `매주 ${WEEKDAYS[weekday]} ${timeLabel(time)}`;
+}
+
+// --- 날짜 도구 ("YYYY-MM-DD") ---
+
+// 오늘 한국 날짜 (서버가 어느 나라에 있어도 같아요)
+export function todayInSeoul(): string {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Seoul",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(new Date());
+}
+
+export function isYmd(s: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+  const [y, m, d] = s.split("-").map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+}
+
+// 글자 날짜 → 계산용 날짜 (시간대 영향 없게 UTC 자정으로)
+function toUtc(ymd: string): Date {
+  const [y, m, d] = ymd.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d));
+}
+
+export function weekdayOf(ymd: string): number {
+  return toUtc(ymd).getUTCDay();
+}
+
+export function addDaysYmd(ymd: string, n: number): string {
+  const dt = toUtc(ymd);
+  dt.setUTCDate(dt.getUTCDate() + n);
+  return dt.toISOString().slice(0, 10);
+}
+
+// from 날짜부터 보아 가장 가까운 그 요일 날짜 (from 포함)
+export function nextWeekdayFrom(from: string, weekday: number): string {
+  return addDaysYmd(from, (weekday - weekdayOf(from) + 7) % 7);
+}
+
+// "2026-12-26" → { month: 12, day: 26 }
+export function monthDay(ymd: string) {
+  const [, m, d] = ymd.split("-").map(Number);
+  return { month: m, day: d };
 }

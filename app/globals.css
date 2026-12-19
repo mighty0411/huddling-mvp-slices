@@ -168,4 +168,20 @@
     @apply border-ink bg-cyan;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23001114' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8.5l3.2 3.2L13 4.8'/%3E%3C/svg%3E");
   }
+
+  /* 바텀시트: 아래에서 올라오는 창 (<dialog class="sheet">). 움직임 줄이기 설정이면 바로 나타나요 */
+  dialog.sheet[open] {
+    animation: sheet-up 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    dialog.sheet[open] {
+      animation: none;
+    }
+  }
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
 }

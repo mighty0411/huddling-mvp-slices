@@ -1,60 +1,351 @@
 "use client";
-// S4. 요일·시간 고르기 + "저장" 버튼
-import { useActionState } from "react";
+// S4. 장보기 날·점검 알림 시간 (2026-12-20 바꿈, docs/slices.md S4)
+// - 처음 온 사람: ① 장보는 날 고르기 → ② 집에서 나가는 시간 → 저장 → ③ 캘린더에 추가
+// - 이미 정한 사람: '장보는 날' 카드 + 바꾸기, 아래에 캘린더에 추가
+// ① 1주일 줄은 언제나 일~토 순서. 다른 날짜는 아래에서 올라오는 창(바텀시트) 달력에서 골라요.
+//    고른 날부터 매주 같은 요일에 알림이 와요 (D15: 주 1번).
+// ② 집에서 나가는 시간은 30분 단위. 나가기 30분 전에 점검 알림이 와요 (D14).
+//    점검은 집에서 냉장고를 보며 하는 일이라, 마트 도착이 아니라 '집에서 나가는 때'를 기준으로 해요.
+import { useActionState, useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { saveSettings, type SaveState } from "./actions";
-import { WEEKDAYS, WEEKDAY_ORDER } from "./schedule";
+import {
+  ALERT_TIMES,
+  alertTimeOf,
+  WEEKDAYS,
+  WEEKDAY_SHORT,
+  addDaysYmd,
+  monthDay,
+  nextWeekdayFrom,
+  scheduleSentence,
+  timeLabel,
+  weekdayOf,
+} from "./schedule";
 
-export default function SettingsForm({
-  weekday,
-  shopTime,
-  primary = true,
-}: {
-  weekday: number | null;
-  shopTime: string | null;
-  primary?: boolean;
-}) {
-  const [state, action, pending] = useActionState<SaveState, FormData>(saveSettings, null);
+type Saved = { weekday: number; time: string; startDate: string | null } | null;
+
+export default function SettingsSection({ saved, today }: { saved: Saved; today: string }) {
+  const [changing, setChanging] = useState(false);
+
+  if (!saved) {
+    return (
+      <>
+        <p className="lead">장보는 날과 나가는 시간을 정하면, 나가기 30분 전에 휴대폰 캘린더가 점검을 알려 줘요.</p>
+        <ScheduleForm today={today} saved={null} />
+        <StepTitle n={3}>캘린더에 추가</StepTitle>
+        <p className="-mt-2 text-sm text-ink-3">저장하면 여기서 할 수 있어요.</p>
+      </>
+    );
+  }
+
+  if (changing) {
+    return (
+      <>
+        <ScheduleForm today={today} saved={saved} onSaved={() => setChanging(false)} />
+        <button
+          type="button"
+          onClick={() => setChanging(false)}
+          className="min-h-11 text-sm font-semibold text-ink-2 underline underline-offset-4"
+        >
+          그대로 두기
+        </button>
+      </>
+    );
+  }
+
+  const sentence = scheduleSentence(saved.weekday, saved.time);
+  return (
+    <>
+      <section className="panel">
+        <p className="text-sm font-semibold text-ink-3">장보러 나가는 때</p>
+        <p className="text-xl font-bold tracking-[-0.02em]" data-testid="schedule">
+          {sentence}
+        </p>
+        <p className="-mt-1.5 text-sm text-ink-2">{timeLabel(alertTimeOf(saved.time))}에 점검 알림</p>
+        <button type="button" onClick={() => setChanging(true)} className="btn-secondary">
+          바꾸기
+        </button>
+      </section>
+
+      {/* 이미 정한 사람 화면에는 ①② 단계가 없어서 번호 없이 제목만 둬요 */}
+      <h2 className="text-[1.0625rem] font-bold">캘린더에 추가</h2>
+      <p className="-mt-2 text-[0.9375rem] text-ink-2">
+        누르면 휴대폰 캘린더가 열려요. 매주 {WEEKDAYS[saved.weekday]} {timeLabel(alertTimeOf(saved.time))}에 점검을 알려 줘요.
+      </p>
+      {/* 누르면 캘린더 파일(.ics)을 받아요. 휴대폰에서는 "캘린더에 추가" 창이 떠요. */}
+      <a href="/settings/calendar" className="btn-primary">
+        캘린더에 추가
+      </a>
+      <p className="text-sm text-ink-3">날을 바꿨다면 다시 추가하고, 캘린더에 남은 예전 일정은 지워 주세요.</p>
+      <p className="text-sm text-ink-2">
+        정한 날이 아니어도 언제든{" "}
+        <Link href="/check" className="underline">
+          점검
+        </Link>
+        할 수 있어요.
+      </p>
+    </>
+  );
+}
+
+function ScheduleForm({ today, saved, onSaved }: { today: string; saved: Saved; onSaved?: () => void }) {
+  // 바꿀 때는 저장된 날로 시작해요. 그 날이 지났으면 가장 가까운 같은 요일로요.
+  const initialDate = saved
+    ? saved.startDate && saved.startDate >= today
+      ? saved.startDate
+      : nextWeekdayFrom(today, saved.weekday)
+    : null;
+  const savedTime = saved?.time.slice(0, 5) ?? "";
+  const [date, setDate] = useState<string | null>(initialDate);
+  const [time, setTime] = useState(savedTime);
+  const [sheet, setSheet] = useState(false);
+
+  const [state, action, pending] = useActionState<SaveState, FormData>(async (prev, formData) => {
+    const result = await saveSettings(prev, formData);
+    if (result && "ok" in result) onSaved?.();
+    return result;
+  }, null);
+
+  // 1주일 줄: 언제나 일요일~토요일. 고른 날이 있으면 그 날이 들어 있는 주, 없으면 이번 주.
+  const base = date ?? today;
+  const weekStart = addDaysYmd(base, -weekdayOf(base));
+  const week = Array.from({ length: 7 }, (_, i) => addDaysYmd(weekStart, i));
+  const ready = date !== null && time !== "";
+  // 예전에 30분 단위가 아닌 시각(예: 10:15)을 저장했다면 그 시각도 고를 수 있게 남겨요.
+  const times = savedTime && !ALERT_TIMES.includes(savedTime) ? [...ALERT_TIMES, savedTime].sort() : ALERT_TIMES;
 
   return (
-    <form action={action} className="flex flex-col gap-4">
-      <label className="field-label">
-        <span>요일</span>
+    <form action={action} className="flex flex-col gap-6">
+      <input type="hidden" name="start_date" value={date ?? ""} />
+
+      <section className="flex flex-col gap-3">
+        <div className="flex items-center justify-between">
+          <StepTitle n={1}>장보는 날 고르기</StepTitle>
+          {/* 가끔 쓰는 버튼이라 제목 옆에 작게 둬요 */}
+          <button
+            type="button"
+            aria-haspopup="dialog"
+            onClick={() => setSheet(true)}
+            className="-mr-2 inline-flex min-h-11 items-center gap-1 rounded-lg px-2 text-sm font-semibold text-ink-2 transition-colors hover:bg-paper-2 hover:text-ink"
+          >
+            <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <rect x="3.5" y="5" width="17" height="15" rx="2.5" />
+              <path d="M3.5 10h17M8 3v4M16 3v4" />
+            </svg>
+            다른 날짜
+          </button>
+        </div>
+        <div className="grid grid-cols-7 gap-1.5">
+          {week.map((d) => (
+            <DayCell key={d} ymd={d} big on={d === date} today={d === today} past={d < today} onPick={setDate} />
+          ))}
+        </div>
+        <p className="text-sm text-ink-3">고른 날의 요일로 매주 반복해요.</p>
+      </section>
+
+      <section className="flex flex-col gap-3">
+        <StepTitle n={2}>집에서 나가는 시간</StepTitle>
         <select
-          name="weekday"
+          name="shop_time"
           required
-          defaultValue={weekday ?? ""}
+          value={time}
+          onChange={(e) => setTime(e.target.value)}
+          aria-label="집에서 나가는 시간"
           className="field"
         >
           <option value="" disabled>
-            요일 고르기
+            시간 고르기
           </option>
-          {WEEKDAY_ORDER.map((d) => (
-            <option key={d} value={d}>
-              {WEEKDAYS[d]}
+          {times.map((t) => (
+            <option key={t} value={t}>
+              {timeLabel(t)}
             </option>
           ))}
         </select>
-      </label>
-      <label className="field-label">
-        <span>시간</span>
-        <input
-          type="time"
-          name="shop_time"
-          required
-          step={60}
-          defaultValue={shopTime?.slice(0, 5) ?? ""}
-          className="field"
-        />
-      </label>
+        <p className="text-sm text-ink-3">나가기 30분 전에 점검을 알려 드려요.</p>
+      </section>
+
+      {/* 고르는 동안 문장이 바로 바뀌어요 */}
+      <p className="rounded-xl bg-paper-2 px-4 py-3 text-[0.9375rem]" aria-live="polite">
+        {ready ? (
+          <>
+            <b className="font-bold">{scheduleSentence(weekdayOf(date), time)}</b>에 나가요.{" "}
+            <span className="text-ink-2">
+              {timeLabel(alertTimeOf(time))}에 점검을 알려 드려요. 첫 알림은 {monthDay(date).month}월 {monthDay(date).day}일이에요.
+            </span>
+          </>
+        ) : (
+          <span className="text-ink-3">날과 시간을 고르면 여기에 보여요.</span>
+        )}
+      </p>
+
       {state && "error" in state && <p className="msg-error">{state.error}</p>}
-      {state && "ok" in state && <p className="msg-success">저장했어요</p>}
-      <button
-        type="submit"
-        disabled={pending}
-        className={primary ? "btn-primary" : "btn-secondary"}
-      >
+      <button type="submit" disabled={!ready || pending} className="btn-primary">
         {pending ? "저장하는 중…" : "저장"}
       </button>
+
+      <DateSheet
+        open={sheet}
+        onClose={() => setSheet(false)}
+        selected={date}
+        today={today}
+        onPick={(d) => {
+          setDate(d);
+          setSheet(false);
+        }}
+      />
     </form>
+  );
+}
+
+function StepTitle({ n, children }: { n: number; children: React.ReactNode }) {
+  return (
+    <h2 className="flex items-center gap-2 text-[1.0625rem] font-bold">
+      <span aria-hidden className="grid size-6 place-content-center rounded-full border-2 border-ink text-xs font-bold">
+        {n}
+      </span>
+      {children}
+    </h2>
+  );
+}
+
+function DayCell({
+  ymd,
+  on,
+  today,
+  past = false,
+  onPick,
+  big = false,
+}: {
+  ymd: string;
+  on: boolean;
+  today: boolean;
+  past?: boolean;
+  onPick: (d: string) => void;
+  big?: boolean;
+}) {
+  const wd = weekdayOf(ymd);
+  const { month, day } = monthDay(ymd);
+  return (
+    <button
+      type="button"
+      aria-pressed={on}
+      disabled={past}
+      aria-label={`${month}월 ${day}일 ${WEEKDAYS[wd]}${today ? " (오늘)" : ""}`}
+      onClick={() => onPick(ymd)}
+      className={`flex flex-col items-center justify-center rounded-xl border transition-colors ${big ? "min-h-16 gap-0.5" : "min-h-11"} ${
+        on ? "border-ink bg-cyan text-ink" : today ? "border-ink/40 bg-paper" : "border-transparent bg-paper hover:bg-paper-2"
+      } disabled:cursor-not-allowed disabled:text-ink-3/50 disabled:hover:bg-paper`}
+    >
+      {big && <span className={`text-xs ${on ? "font-semibold" : "text-ink-3"}`}>{today ? "오늘" : WEEKDAY_SHORT[wd]}</span>}
+      <span className={`${big ? "text-lg" : "text-[0.9375rem]"} font-semibold`}>{day}</span>
+    </button>
+  );
+}
+
+// 한 달 달력 (일요일 시작, 위 1주일 줄과 같은 순서)
+function MonthCalendar({ selected, today, onPick }: { selected: string | null; today: string; onPick: (d: string) => void }) {
+  const firstOf = (ymd: string) => `${ymd.slice(0, 8)}01`;
+  const [view, setView] = useState(() => firstOf(selected ?? today)); // 보고 있는 달의 1일
+  const thisMonth = firstOf(today);
+  const moveMonth = (n: number) => {
+    const [y, m] = view.split("-").map(Number);
+    const dt = new Date(Date.UTC(y, m - 1 + n, 1));
+    setView(dt.toISOString().slice(0, 10));
+  };
+  const start = addDaysYmd(view, -weekdayOf(view));
+  const cells = Array.from({ length: 42 }, (_, i) => addDaysYmd(start, i));
+  const inView = (d: string) => d.slice(0, 7) === view.slice(0, 7);
+  const rows = inView(cells[35]) ? 6 : 5;
+  const { month } = monthDay(view);
+  const arrow =
+    "grid size-11 place-content-center rounded-full text-ink-2 transition-colors hover:bg-paper-2 disabled:text-ink-3/40 disabled:hover:bg-transparent";
+  return (
+    <div className="flex flex-col gap-2">
+      <div className="flex items-center justify-between">
+        <button type="button" aria-label="이전 달" disabled={view <= thisMonth} onClick={() => moveMonth(-1)} className={arrow}>
+          <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <path d="M15 6l-6 6 6 6" />
+          </svg>
+        </button>
+        <p className="font-bold" aria-live="polite">
+          {view.slice(0, 4)}년 {month}월
+        </p>
+        <button type="button" aria-label="다음 달" onClick={() => moveMonth(1)} className={arrow}>
+          <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <path d="M9 6l6 6-6 6" />
+          </svg>
+        </button>
+      </div>
+      <div className="grid grid-cols-7 gap-1 text-center text-xs text-ink-3">
+        {WEEKDAY_SHORT.map((w) => (
+          <span key={w}>{w}</span>
+        ))}
+      </div>
+      <div className="grid grid-cols-7 gap-1">
+        {cells.slice(0, rows * 7).map((d) =>
+          inView(d) ? (
+            <DayCell key={d} ymd={d} on={d === selected} today={d === today} past={d < today} onPick={onPick} />
+          ) : (
+            <span key={d} aria-hidden />
+          ),
+        )}
+      </div>
+    </div>
+  );
+}
+
+// 아래에서 올라오는 창. <dialog>라서 뒤 화면은 눌리지 않고, Esc나 바깥을 누르면 닫혀요. (docs/design.md 바텀시트)
+function DateSheet({
+  open,
+  onClose,
+  selected,
+  today,
+  onPick,
+}: {
+  open: boolean;
+  onClose: () => void;
+  selected: string | null;
+  today: string;
+  onPick: (d: string) => void;
+}) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const d = ref.current;
+    if (!d) return;
+    if (open && !d.open) d.showModal();
+    if (!open && d.open) d.close();
+  }, [open]);
+  return (
+    <dialog
+      ref={ref}
+      onClose={onClose}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+      aria-labelledby="date-sheet-title"
+      className="sheet mx-auto mt-auto mb-0 w-full max-w-md rounded-t-2xl bg-paper p-0 text-ink backdrop:bg-ink/40"
+    >
+      <div className="flex flex-col gap-3 px-5 pt-2 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+        <span aria-hidden className="mx-auto h-1 w-10 rounded-full bg-line" />
+        <div className="flex items-center justify-between">
+          <h2 id="date-sheet-title" className="text-[1.0625rem] font-bold">
+            다른 날짜 고르기
+          </h2>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="닫기"
+            className="-mr-2 grid size-11 place-content-center rounded-full text-ink-2 transition-colors hover:bg-paper-2"
+          >
+            <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
+        {open && <MonthCalendar selected={selected} today={today} onPick={onPick} />}
+        <p className="text-sm text-ink-3">고른 날부터 매주 같은 요일에 알려 드려요.</p>
+      </div>
+    </dialog>
   );
 }

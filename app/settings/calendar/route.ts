@@ -1,10 +1,10 @@
 // S4. "캘린더에 추가"를 누르면 오는 주소 (/settings/calendar)
-// 내 장보기 요일·시간으로 캘린더 파일(.ics)을 만들어 줘요.
-// - 매주 반복, 정한 요일·시간에 시작 (한국 시각)
-// - 30분 전 알림
+// 내 장보는 날·나가는 시간으로 캘린더 파일(.ics)을 만들어 줘요.
+// - 고른 첫 날짜부터 매주 같은 요일, 나가는 시각에 시작 (한국 시각)
+// - 30분 전 알림 (D14)
 // - 일정 메모에 점검 화면 주소(/check)
 import { createClient } from "@/lib/supabase/server";
-import { WEEKDAYS } from "../schedule";
+import { WEEKDAYS, nextWeekdayFrom, todayInSeoul } from "../schedule";
 
 const BYDAY = ["SU", "MO", "TU", "WE", "TH", "FR", "SA"];
 
@@ -23,7 +23,7 @@ export async function GET(request: Request) {
   // 내 설정만 읽어요 (RLS). 다른 사람 설정으로는 파일을 만들 수 없어요.
   const { data: setting } = await supabase
     .from("shopper_settings")
-    .select("weekday, shop_time")
+    .select("weekday, shop_time, start_date")
     .maybeSingle();
   if (!setting) {
     return new Response("먼저 장보기 요일과 시간을 저장해 주세요.", {
@@ -37,6 +37,7 @@ export async function GET(request: Request) {
     uid: `shopping-${user.id}@huddling-mvp-slices`,
     weekday: setting.weekday,
     shopTime: setting.shop_time,
+    startDate: setting.start_date,
     checkUrl,
   });
 
@@ -53,15 +54,20 @@ function buildIcs({
   uid,
   weekday,
   shopTime,
+  startDate,
   checkUrl,
 }: {
   uid: string;
   weekday: number;
   shopTime: string;
+  startDate: string | null;
   checkUrl: string;
 }) {
   const [h, m] = shopTime.split(":");
-  const start = nextDateInSeoul(weekday); // YYYYMMDD
+  // 첫 알림 날: 고른 날이 아직 안 지났으면 그 날, 아니면(또는 예전 설정이라 비어 있으면) 가장 가까운 그 요일
+  const today = todayInSeoul();
+  const first = startDate && startDate >= today ? startDate : nextWeekdayFrom(today, weekday);
+  const start = first.replace(/-/g, ""); // YYYYMMDD
   const now = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
 
   const lines = [
@@ -87,31 +93,17 @@ function buildIcs({
     "DURATION:PT1H",
     `RRULE:FREQ=WEEKLY;BYDAY=${BYDAY[weekday]}`,
     `SUMMARY:${esc(`장보기 (${WEEKDAYS[weekday]})`)}`,
-    `DESCRIPTION:${esc(`장보기 전 1분 점검할 시간이에요.\n점검하기: ${checkUrl}`)}`,
+    `DESCRIPTION:${esc(`장보기 전에 1분 점검할 시간이에요.\n점검하기: ${checkUrl}`)}`,
     `URL:${checkUrl}`,
     "BEGIN:VALARM",
     "ACTION:DISPLAY",
     `DESCRIPTION:${esc("장보기 전 점검할 시간이에요")}`,
-    "TRIGGER:-PT30M",
+    "TRIGGER:-PT30M", // 나가기 30분 전
     "END:VALARM",
     "END:VEVENT",
     "END:VCALENDAR",
   ];
   return lines.map(fold).join("\r\n") + "\r\n";
-}
-
-// 오늘(한국 날짜)부터 보아 가장 가까운 그 요일 날짜 (오늘 포함)
-function nextDateInSeoul(weekday: number) {
-  const parts = new Intl.DateTimeFormat("en-CA", {
-    timeZone: "Asia/Seoul",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).format(new Date()); // "2026-12-15"
-  const today = new Date(`${parts}T00:00:00Z`);
-  const add = (weekday - today.getUTCDay() + 7) % 7;
-  today.setUTCDate(today.getUTCDate() + add);
-  return today.toISOString().slice(0, 10).replace(/-/g, "");
 }
 
 // 캘린더 글자 규칙: 쉼표·세미콜론·역슬래시·줄바꿈은 앞에 \를 붙여요

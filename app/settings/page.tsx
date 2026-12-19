@@ -1,12 +1,11 @@
-// 장보기 요일·시간 (/settings) - S4 (docs/slices.md)
-// 처음: 요일·시간 고르기 + 저장
-// 저장됨: "토요일 오전 10시에 장을 봐요" + "캘린더에 추가"
-// 바꾸기: 아래에서 다시 골라 저장
+// 장보기 설정 (/settings) - S4 (docs/slices.md)
+// 처음: ① 장보는 날 고르기 → ② 집에서 나가는 시간 → 저장 → ③ 캘린더에 추가
+// 저장됨: "매주 토요일 오후 2시 · 오후 1시 30분에 점검 알림" 카드 + 바꾸기 + 캘린더에 추가
 import { Suspense } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
-import SettingsForm from "./settings-form";
-import { scheduleSentence } from "./schedule";
+import SettingsSection from "./settings-form";
+import { todayInSeoul } from "./schedule";
 import SettingsSkeleton from "./settings-skeleton";
 
 export default function SettingsPage() {
@@ -24,7 +23,6 @@ export default function SettingsPage() {
           </Link>
         </li>
       </ul>
-      <h2 className="text-lg font-bold">장보기 요일·시간</h2>
       {/* 로그인 정보(쿠키)와 DB는 요청할 때만 알 수 있어서 Suspense로 감싸요 (Cache Components 규칙). */}
       <Suspense fallback={<SettingsSkeleton />}>
         <Settings />
@@ -54,48 +52,18 @@ async function Settings() {
   // 내 설정만 읽어요. 다른 사람 것은 RLS가 막아요.
   const { data: setting, error } = await supabase
     .from("shopper_settings")
-    .select("weekday, shop_time")
+    .select("weekday, shop_time, start_date")
     .maybeSingle();
 
   if (error) {
     return <p className="msg-error">불러오지 못했어요. 새로고침해 주세요.</p>;
   }
 
-  if (!setting) {
-    return (
-      <>
-        <p className="lead">장보기 요일과 시간을 정하면, 30분 전에 캘린더가 점검을 알려 줘요.</p>
-        <SettingsForm weekday={null} shopTime={null} />
-      </>
-    );
-  }
-
+  // 오늘 날짜는 한국 날짜로 서버에서 정해서 넘겨요 (화면과 서버가 같은 날을 보게).
   return (
-    <>
-      <section className="panel">
-        <p className="text-xl font-bold tracking-[-0.02em]" data-testid="schedule">
-          {scheduleSentence(setting.weekday, setting.shop_time)}
-        </p>
-        {/* 누르면 캘린더 파일(.ics)을 받아요. 휴대폰에서는 "캘린더에 추가" 창이 떠요. */}
-        <a
-          href="/settings/calendar"
-          className="btn-primary"
-        >
-          캘린더에 추가
-        </a>
-        <p className="text-sm text-ink-2">
-          요일·시간을 바꿨다면 캘린더에 다시 추가하고, 예전 일정은 지워 주세요.
-        </p>
-      </section>
-      <p className="text-sm text-ink-2">
-        정한 날이 아니어도 언제든{" "}
-        <Link href="/check" className="underline">
-          점검
-        </Link>
-        할 수 있어요.
-      </p>
-      <h2 className="mt-2 text-lg font-bold">바꾸기</h2>
-      <SettingsForm weekday={setting.weekday} shopTime={setting.shop_time} primary={false} />
-    </>
+    <SettingsSection
+      today={todayInSeoul()}
+      saved={setting ? { weekday: setting.weekday, time: setting.shop_time, startDate: setting.start_date } : null}
+    />
   );
 }
