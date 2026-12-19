@@ -27,8 +27,8 @@ export default function StartSession() {
       }
     }
 
-    // 서버가 새 로그인 쿠키로 화면을 다시 그려요.
-    router.refresh();
+    // 로그인이 끝나면 바로 점검 화면으로 가요 (2026-12-20). 뒤로 가기로 이 화면에 돌아오지 않게 replace.
+    router.replace("/check");
   }, [router]);
 
   useEffect(() => {

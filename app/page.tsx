@@ -1,23 +1,16 @@
 // S1. 장보는 사람이 처음 들어와 자동으로 로그인된다 (docs/slices.md)
+// 첫 주소(/)는 '현관문'이에요 (2026-12-20): 로그인만 하고 바로 점검 화면(/check)으로 보내요.
+// 예전의 "로그인됨 + 사용자 id + 메뉴" 화면은 없앴어요. 메뉴는 하단 탭이 해요.
 import { Suspense } from "react";
-import Link from "next/link";
+import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import StartSession from "./start-session";
-
-// 점검은 큰 버튼 하나로, 나머지는 한 줄 메뉴로 보여 줘요.
-const menu = [
-  { href: "/list", label: "장보기 목록" },
-  { href: "/items", label: "자주 사는 물건" },
-  { href: "/settings", label: "장보기 요일·시간" }, // S4
-];
 
 export default function Home() {
   return (
     <main className="page">
       {/* 로그인 정보(쿠키)는 요청할 때만 알 수 있어서 Suspense로 감싸요 (Cache Components 규칙). */}
-      <Suspense
-        fallback={<p className="loading">준비하고 있어요…</p>}
-      >
+      <Suspense fallback={<p className="loading text-center">준비하고 있어요…</p>}>
         <Session />
       </Suspense>
     </main>
@@ -30,38 +23,9 @@ async function Session() {
     data: { user },
   } = await supabase.auth.getUser();
 
-  // 로그인 정보가 없으면 화면에서 익명 로그인을 해요.
+  // 로그인 정보가 없으면 화면에서 익명 로그인을 해요. 끝나면 StartSession이 점검으로 보내요.
   if (!user) return <StartSession />;
 
-  return (
-    <>
-      <h1 className="page-title">로그인됨</h1>
-      <p className="-mt-3 text-sm text-ink-3">
-        사용자 id:{" "}
-        <span data-testid="user-id" className="font-mono">
-          {user.id.slice(0, 8)}
-        </span>
-      </p>
-      <nav aria-label="메뉴" className="flex flex-col gap-3">
-        <Link href="/check" className="btn-primary">
-          점검
-        </Link>
-        <ul className="rows">
-          {menu.map((item) => (
-            <li key={item.href}>
-              <Link
-                href={item.href}
-                className="row justify-between font-semibold transition-colors hover:bg-paper-2"
-              >
-                {item.label}
-                <svg aria-hidden viewBox="0 0 16 16" className="size-4 text-ink-3" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M6 3.5 10.5 8 6 12.5" />
-                </svg>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
-    </>
-  );
+  // 이미 로그인한 사람은 바로 점검 화면으로 (이미 점검했으면 그 화면이 요약을 보여 줘요).
+  redirect("/check");
 }
