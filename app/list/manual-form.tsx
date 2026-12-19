@@ -1,5 +1,5 @@
 "use client";
-// S9. 장보기 목록 아래쪽 입력 칸 1개 + "적기" 버튼 (D11)
+// S9. 장보기 목록 아래쪽 입력 칸 1개 + "더하기" 버튼 (D11). 물건 넣는 버튼은 모두 "+ 더하기" (docs/design.md 화면 패턴 10)
 import { useActionState, useState } from "react";
 import { addManualItem, type ManualResult } from "./manual-actions";
 
@@ -35,7 +35,16 @@ export default function ManualForm({ tripId }: { tripId: string }) {
           className="field min-w-0 flex-1"
         />
         <button type="submit" disabled={pending} className="btn-secondary w-auto shrink-0 px-5">
-          {pending ? "적는 중…" : "적기"}
+          {pending ? (
+            "더하는 중…"
+          ) : (
+            <>
+              <svg viewBox="0 0 24 24" className="size-4.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden>
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+              더하기
+            </>
+          )}
         </button>
       </div>
       {result && result !== "added" && (
