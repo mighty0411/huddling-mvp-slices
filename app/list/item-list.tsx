@@ -1,6 +1,6 @@
 "use client";
 // S8. 합쳐진 장보기 목록: 물건마다 "나" / "가족" 표시 + 체크 칸 (D12)
-// S11 (2026-12-20). 물건마다 빼기(원 안 −). 뺀 뒤 5초 동안 아래 안내의 '되돌리기'로 살려요.
+// S11 (2026-12-20). 물건마다 빼기(원 안 −). 뺀 뒤 5초 동안 아래 안내의 '취소'로 살려요.
 // 누르자마자 화면을 바꾸고, 저장에 실패하면 원래대로 되돌려요.
 import { useEffect, useOptimistic, useTransition, useState } from "react";
 import { setChecked } from "./check-actions";
@@ -123,10 +123,10 @@ export default function ItemList({ items }: { items: ListItem[] }) {
         </ol>
       )}
       {removed && (
-        // 하단 탭 위에 떠요 (탭 높이 4.75rem + 여백)
+        // 하단 탭 위에 떠요 (탭 높이 4.75rem + 여백). 화면 양옆 간격은 16px (2026-12-20)
         <div
           role="status"
-          className="fixed inset-x-5 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-20 mx-auto flex max-w-md items-center justify-between gap-3 rounded-[14px] bg-ink py-2 pr-2 pl-4 text-[0.9375rem] text-white"
+          className="fixed inset-x-4 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-20 mx-auto flex max-w-md items-center justify-between gap-3 rounded-[14px] bg-ink py-2 pr-2 pl-4 text-[0.9375rem] text-white"
         >
           <span className="min-w-0 break-words">{removed.name} 뺐어요</span>
           <button
@@ -134,7 +134,8 @@ export default function ItemList({ items }: { items: ListItem[] }) {
             onClick={undo}
             className="min-h-11 shrink-0 rounded-lg px-3 font-semibold text-white underline underline-offset-4"
           >
-            되돌리기
+            {/* 2026-12-20: '되돌리기' → '취소' (더 짧고 익숙한 말) */}
+            취소
           </button>
         </div>
       )}
