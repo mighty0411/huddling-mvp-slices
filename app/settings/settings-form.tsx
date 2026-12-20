@@ -410,12 +410,17 @@ function DayCell({
       disabled={past}
       aria-label={`${month}월 ${day}일 ${WEEKDAYS[wd]}${today ? " (오늘)" : ""}`}
       onClick={() => onPick(ymd)}
-      className={`flex flex-col items-center justify-center rounded-xl border transition-colors ${big ? "min-h-16 gap-0.5" : "min-h-11"} ${
-        on ? "border-brand bg-brand text-paper" : today ? "border-ink/40 bg-paper" : "border-line bg-paper hover:bg-paper-2"
-      } disabled:cursor-not-allowed disabled:text-ink-3/50 disabled:hover:bg-paper`}
+      // 2026-12-21 무드보드(심플 달력): 칸 테두리 없음. 고른 날은 숫자 둘레 주색 동그라미, 오늘은 주색 글자.
+      className={`group flex flex-col items-center justify-center ${big ? "min-h-16 gap-0.5" : "min-h-11"} disabled:cursor-not-allowed disabled:text-ink-3/50`}
     >
-      {big && <span className={`text-xs ${on ? "font-semibold" : "text-ink-3"}`}>{today ? "오늘" : WEEKDAY_SHORT[wd]}</span>}
-      <span className={`${big ? "text-lg" : "text-[0.9375rem]"} font-semibold`}>{day}</span>
+      {big && <span className={`text-xs ${on ? "font-semibold text-ink" : today ? "font-semibold text-brand" : "text-ink-3"}`}>{today ? "오늘" : WEEKDAY_SHORT[wd]}</span>}
+      <span
+        className={`grid ${big ? "size-10 text-lg" : "size-9 text-[0.9375rem]"} place-content-center rounded-full font-semibold transition-colors ${
+          on ? "bg-brand text-paper" : today ? "text-brand group-enabled:group-hover:bg-paper-2" : "group-enabled:group-hover:bg-paper-2"
+        }`}
+      >
+        {day}
+      </span>
     </button>
   );
 }
