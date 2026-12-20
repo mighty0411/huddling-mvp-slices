@@ -98,7 +98,7 @@ export default function ShareButton({
             <button
               type="button"
               onClick={onAsk}
-              className="inline-flex min-h-12 shrink-0 items-center gap-1.5 rounded-xl border border-ink bg-paper pr-4 pl-3 text-sm font-semibold text-ink transition-colors hover:bg-paper-2"
+              className="inline-flex min-h-12 shrink-0 items-center gap-1.5 rounded-xl border border-ink bg-paper pr-4 pl-2.5 text-sm font-semibold text-ink transition-colors hover:bg-paper-2"
             >
               <ProfileIcon />
               가족에게 묻기
@@ -119,7 +119,7 @@ export default function ShareButton({
               onClick={onAsk}
               className="btn-primary"
             >
-              <ProfileIcon />
+              <ProfileIcon onCyan />
               가족에게 묻기
             </button>
           </>
@@ -161,13 +161,18 @@ function copyOldWay(text: string): boolean {
   return ok;
 }
 
-// 버튼 안 프로필 아이콘 (원 안에 사람). 글자 색을 따라가요. (2026-12-20)
-function ProfileIcon() {
+// 버튼 안 프로필 이미지 (2026-12-20): 원 모양 바탕 + 꽉 찬 사람 모양. 사진 기능이 없어서 그림으로 대신해요.
+// onCyan: 시안 버튼 안에서는 흰 원, 흰 버튼 안에서는 시안 원 (시안은 바탕에만, 사람은 ink)
+function ProfileIcon({ onCyan = false }: { onCyan?: boolean }) {
   return (
-    <svg viewBox="0 0 24 24" className="size-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <circle cx="12" cy="12" r="9.5" />
-      <circle cx="12" cy="10" r="3" />
-      <path d="M6.5 18.5a6.5 6.5 0 0 1 11 0" />
-    </svg>
+    <span
+      aria-hidden
+      className={`grid size-7 shrink-0 place-items-end overflow-hidden rounded-full ${onCyan ? "bg-paper" : "bg-cyan"}`}
+    >
+      <svg viewBox="0 0 28 28" className="size-7 text-ink" fill="currentColor">
+        <circle cx="14" cy="11" r="5" />
+        <path d="M4.5 28c0-5.8 4.3-9.5 9.5-9.5s9.5 3.7 9.5 9.5z" />
+      </svg>
+    </span>
   );
 }
