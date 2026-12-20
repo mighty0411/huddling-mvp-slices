@@ -226,15 +226,18 @@ function ScheduleForm({
             aria-expanded={monthOpen}
             aria-controls="day-picker"
             onClick={() => setMonthOpen((o) => !o)}
-            className="-mr-2 inline-flex min-h-11 items-center gap-1 rounded-lg px-2 text-sm font-semibold text-ink-2 transition-colors hover:bg-paper-2 hover:text-ink"
+            className={`inline-flex min-h-11 items-center gap-1 text-sm font-semibold transition-colors ${
+              monthOpen ? "" : "-mr-2 rounded-lg px-2 text-ink-2 hover:bg-paper-2 hover:text-ink"
+            }`}
           >
             {monthOpen ? (
-              <>
-                <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                  <path d="M6 15l6-6 6 6" />
+              // 달력의 ‹ › 화살표와 헷갈리지 않게, 닫기는 테두리 있는 알약 모양 + ✕ (2026-12-20)
+              <span className="inline-flex h-8 items-center gap-1 rounded-full border border-line bg-paper pr-3 pl-2.5 text-ink hover:bg-paper-2">
+                <svg viewBox="0 0 24 24" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden>
+                  <path d="M6 6l12 12M18 6L6 18" />
                 </svg>
-                1주일만 보기
-              </>
+                달력 닫기
+              </span>
             ) : (
               <>
                 <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
