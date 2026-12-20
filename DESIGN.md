@@ -1,6 +1,6 @@
 # Design
 
-장보기 직전 1분 점검의 화면 규칙이에요. 실제 코드는 `app/globals.css`의 `@theme`과 `@layer components`에 있어요.
+챙겨와(장보기 직전 1분 점검)의 화면 규칙이에요. 실제 코드는 `app/globals.css`의 `@theme`과 `@layer components`에 있어요.
 
 ## 키워드
 

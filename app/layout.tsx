@@ -16,7 +16,7 @@ const suit = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "장보기 직전 1분 점검",
+  title: "챙겨와 · 장보기 직전 1분 점검",
   description: "떨어진 물건을 훑고, 가족에게 묻고, 한 목록으로 장을 봐요.",
 };
 
