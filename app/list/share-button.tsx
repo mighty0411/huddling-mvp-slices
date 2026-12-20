@@ -93,8 +93,12 @@ export default function ShareButton({
     return (
       <section aria-label="가족에게 묻기" className="flex flex-col gap-3 rounded-xl bg-paper-2 p-4">
         {shared ? (
-          // 2026-12-20: 버튼을 왼쪽에, 버튼 안에 프로필 아이콘 (사용자 요청)
-          <div className="flex items-center gap-3">
+          // 글은 왼쪽, 버튼은 오른쪽. 버튼 안 왼쪽에 프로필 이미지 (2026-12-20)
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex min-w-0 flex-col gap-0.5">
+              <p className="font-semibold">가족에게 물어봤어요</p>
+              <p className="text-sm text-ink-2">가족이 적으면 &lsquo;가족&rsquo;으로 보여요.</p>
+            </div>
             <button
               type="button"
               onClick={onAsk}
@@ -103,10 +107,6 @@ export default function ShareButton({
               <ProfileIcon />
               가족에게 묻기
             </button>
-            <div className="flex min-w-0 flex-col gap-0.5">
-              <p className="font-semibold">가족에게 물어봤어요</p>
-              <p className="text-sm text-ink-2">가족이 적으면 &lsquo;가족&rsquo;으로 보여요.</p>
-            </div>
           </div>
         ) : (
           <>
