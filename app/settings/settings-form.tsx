@@ -341,9 +341,9 @@ function CalendarStatus({ state }: { state: "none" | "added" | "changed" }) {
 // 아직 날을 안 정한 처음 화면은 아래 ①②③ 단계와 번호가 겹치지 않게 번호 없이 써요 (n 생략).
 export function CardTitle({ n, children }: { n?: number; children: React.ReactNode }) {
   return (
-    <h2 className="flex items-center gap-2 text-sm font-semibold text-ink-2">
+    <h2 className="flex items-center gap-2 text-base font-semibold text-ink-2">
       {n && (
-        <span aria-hidden className="grid size-5 place-content-center rounded-full bg-ink text-[0.6875rem] font-bold text-white">
+        <span aria-hidden className="grid size-6 place-content-center rounded-full bg-brand text-[0.8125rem] font-bold text-white">
           {n}
         </span>
       )}
@@ -352,8 +352,8 @@ export function CardTitle({ n, children }: { n?: number; children: React.ReactNo
   );
 }
 
-// 카드 제목 아래 내용은 번호 동그라미(20px) + 간격(8px) = 28px 들여서 제목 글자와 같은 줄에서 시작해요 (2026-12-20).
-const CARD_INDENT = "pl-7";
+// 카드 제목 아래 내용은 번호 동그라미(24px, 2026-12-21 주색으로 키움) + 간격(8px) = 32px 들여서 제목 글자와 같은 줄에서 시작해요 (2026-12-20).
+const CARD_INDENT = "pl-8";
 
 // 카드 오른쪽 '바꾸기' 아이콘 버튼 (2026-12-20: 큰 버튼이 카드를 너무 크게 만들어서). 48px = 가이드의 보조 버튼 높이.
 export const EDIT_ICON_BUTTON =
