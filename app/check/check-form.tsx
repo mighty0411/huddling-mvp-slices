@@ -31,7 +31,7 @@ export default function CheckForm({ items }: { items: Item[] }) {
                 aria-pressed={on}
                 onClick={() => toggle(item.id)}
                 // 2026-12-21 무드보드(세탁 카드): 칸은 늘 흰 카드. 고르면 주색 테두리(2px)로만 표시해요.
-                className={`flex min-h-13 w-full items-center gap-2 rounded-xl border px-3 text-left font-medium transition-colors ${
+                className={`flex min-h-14 w-full items-center gap-2 rounded-xl border px-3 text-left font-medium transition-colors ${
                   on ? "border-brand bg-paper text-ink ring-1 ring-brand" : "border-line bg-paper hover:bg-paper-2"
                 }`}
               >

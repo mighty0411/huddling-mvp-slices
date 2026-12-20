@@ -37,7 +37,7 @@ export default function AddForm({ items, inList }: { items: Item[]; inList: stri
                 aria-pressed={on}
                 onClick={() => toggle(item.id)}
                 // 2026-12-21: 점검 칸과 같은 모양 (흰 카드, 고르면 주색 테두리, 동그라미 체크, 물건 그림)
-                className={`flex min-h-13 w-full items-center gap-2 rounded-xl border px-3 text-left font-medium transition-colors ${
+                className={`flex min-h-14 w-full items-center gap-2 rounded-xl border px-3 text-left font-medium transition-colors ${
                   have
                     ? "cursor-not-allowed border-line bg-paper-2 text-ink-3"
                     : on
