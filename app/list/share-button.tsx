@@ -99,7 +99,7 @@ export default function ShareButton({
           className="group -m-4 flex items-center justify-between gap-3 rounded-xl p-4 text-left ring-ink transition-shadow hover:ring-1"
         >
           <span className="flex min-w-0 flex-col gap-0.5">
-            <span className="font-semibold">{shared ? "가족에게 물어봤어요" : "가족에게 물어보기"}</span>
+            <span className="font-semibold">{shared ? "가족에게 물어봤어요" : "가족에게 물어보세요"}</span>
             <span className="text-sm text-ink-2">
               {shared ? "가족이 적으면 ‘가족’으로 보여요. 누르면 링크를 다시 복사해요." : "링크를 보내면 가족이 필요한 걸 직접 적어요."}
             </span>
