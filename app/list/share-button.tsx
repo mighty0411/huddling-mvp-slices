@@ -161,18 +161,30 @@ function copyOldWay(text: string): boolean {
   return ok;
 }
 
-// 버튼 안 프로필 이미지 (2026-12-20): 원 모양 바탕 + 꽉 찬 사람 모양. 사진 기능이 없어서 그림으로 대신해요.
-// onCyan: 주색 버튼 안에서는 흰 원 + 주색 사람, 흰 버튼 안에서는 주색 원 + 흰 사람 (2026-12-21 주색 변경)
+// 버튼 안 참여자 그림 (2026-12-21 무드보드): 사람 동그라미 2개를 겹치고, 오른쪽 아래에 작은 + 표시를 붙여
+// "가족을 불러 함께 적는다"는 뜻을 보여요. 사진 기능이 없어서 그림으로 대신해요.
+// onCyan: 주색 버튼 안에서는 흰 원 + 주색 사람, 흰 버튼 안에서는 주색 원 + 흰 사람
 function ProfileIcon({ onCyan = false }: { onCyan?: boolean }) {
-  return (
-    <span
-      aria-hidden
-      className={`grid size-7 shrink-0 place-items-end overflow-hidden rounded-full ${onCyan ? "bg-paper" : "bg-brand"}`}
-    >
+  const ring = onCyan ? "ring-brand" : "ring-paper";
+  const face = (extra: string) => (
+    <span className={`grid size-7 place-items-end overflow-hidden rounded-full ring-2 ${ring} ${onCyan ? "bg-paper" : "bg-brand"} ${extra}`}>
       <svg viewBox="0 0 28 28" className={`size-7 ${onCyan ? "text-brand" : "text-paper"}`} fill="currentColor">
         <circle cx="14" cy="11" r="5" />
         <path d="M4.5 28c0-5.8 4.3-9.5 9.5-9.5s9.5 3.7 9.5 9.5z" />
       </svg>
+    </span>
+  );
+  return (
+    <span aria-hidden className="relative flex shrink-0 items-center">
+      {face("opacity-70")}
+      {face("-ml-2.5")}
+      <span
+        className={`absolute -right-1 -bottom-1 grid size-3.5 place-content-center rounded-full ring-2 ${ring} bg-ink text-paper`}
+      >
+        <svg viewBox="0 0 10 10" className="size-2" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+          <path d="M5 2v6M2 5h6" />
+        </svg>
+      </span>
     </span>
   );
 }
