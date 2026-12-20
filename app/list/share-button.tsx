@@ -15,8 +15,6 @@ export default function ShareButton({
   shareToken,
   variant = "primary",
   shared = false,
-  cardButton = "primary",
-  toastAbove = "bar",
 }: {
   tripId: string;
   shareToken: string;
@@ -25,10 +23,6 @@ export default function ShareButton({
   // 점검 화면에서는 '장보기 목록 보기'가 주 버튼이라 테두리 버튼으로 써요.
   // 장보기 목록은 "card": 회색 카드 안에 묶어서 목록과 나눠 보여요.
   variant?: "primary" | "secondary" | "card";
-  // 카드 안 '가족에게 묻기' 버튼 모양. 점검 요약은 '장보기 목록 보기'가 시안이라 테두리 버튼으로 써요 (2026-12-20).
-  cardButton?: "primary" | "secondary";
-  // 복사 토스트 높이. 장보기 목록은 아래 '장보기 완료' 줄 위, 점검 화면은 하단 탭 바로 위 (2026-12-20).
-  toastAbove?: "bar" | "tabs";
 }) {
   // 복사 결과. 실패했을 때만 주소(link)를 보여 줘서 직접 복사하게 해요.
   const [copied, setCopied] = useState<"" | "ok" | "fail">("");
@@ -81,11 +75,8 @@ export default function ShareButton({
     copied === "ok" ? (
       <p
         role="status"
-        className={`fixed inset-x-4 z-20 mx-auto max-w-md rounded-[14px] bg-ink px-4 py-3 text-[0.9375rem] text-white ${
-          toastAbove === "bar"
-            ? "bottom-[calc(8.5rem+max(0.5rem,env(safe-area-inset-bottom)))]"
-            : "bottom-[calc(4.9375rem+max(0.5rem,env(safe-area-inset-bottom)))]"
-        }`}
+        // 아래 '장보기 완료' 줄 바로 위 (빼기 '취소' 토스트와 같은 자리)
+        className="fixed inset-x-4 bottom-[calc(8.5rem+max(0.5rem,env(safe-area-inset-bottom)))] z-20 mx-auto max-w-md rounded-[14px] bg-ink px-4 py-3 text-[0.9375rem] text-white"
       >
         링크를 복사했어요. 카톡에 붙여 넣어 보내세요.
       </p>
@@ -124,7 +115,7 @@ export default function ShareButton({
             <button
               type="button"
               onClick={onAsk}
-              className={cardButton === "primary" ? "btn-primary" : "btn-secondary"}
+              className="btn-primary"
             >
               가족에게 묻기
             </button>

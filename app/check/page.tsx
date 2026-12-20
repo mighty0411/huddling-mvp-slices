@@ -5,7 +5,6 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import CheckForm from "./check-form";
 import CheckSkeleton from "./check-skeleton";
-import ShareButton from "@/app/list/share-button";
 
 export default function CheckPage() {
   return (
@@ -52,7 +51,7 @@ async function Check() {
   const [{ data: openTrips, error: tripError }, { error: seedError }] = await Promise.all([
     supabase
       .from("shopping_trips")
-      .select("id, share_token, checked_at, shared_at, trip_items(source, checked, removed)")
+      .select("id, checked_at, trip_items(source, checked, removed)")
       .eq("status", "open")
       .limit(1),
     supabase.rpc("seed_default_frequent_items"),
@@ -112,14 +111,13 @@ async function Check() {
 
 type OpenTrip = {
   id: string;
-  share_token: string;
   checked_at: string | null;
-  shared_at: string | null;
   trip_items: { source: "scan" | "family" | "manual"; checked: boolean; removed: boolean }[];
 };
 
 // 이미 점검한 상태: 이번 장보기 요약 (읽기만 해요, DB는 바꾸지 않아요).
 // S5 약속 "이번 장보기는 이미 점검했어요" + "장보기 목록 보기"는 그대로예요.
+// 가족에게 묻기는 장보기 목록에만 둬요 (2026-12-20: 두 곳에 있으면 어디서 눌러야 할지 헷갈려서).
 function AlreadyChecked({ trip }: { trip: OpenTrip }) {
   // S11: 장보기 목록에서 뺀 물건은 세지 않아요.
   const items = trip.trip_items.filter((i) => !i.removed);
@@ -171,16 +169,6 @@ function AlreadyChecked({ trip }: { trip: OpenTrip }) {
           장보기 목록 보기
         </Link>
       </div>
-
-      {/* 장보기 목록과 같은 회색 카드 (2026-12-20). 보내기 전: 설명 + 테두리 버튼, 보낸 뒤: '물어봤어요 · 가족에게 묻기' 한 줄 */}
-      <ShareButton
-        tripId={trip.id}
-        shareToken={trip.share_token}
-        shared={!!trip.shared_at}
-        variant="card"
-        cardButton="secondary"
-        toastAbove="tabs"
-      />
 
       <p className="text-[0.8125rem] text-ink-3">
         다음 점검은 &lsquo;장보기 완료&rsquo;를 누른 뒤에 할 수 있어요.
