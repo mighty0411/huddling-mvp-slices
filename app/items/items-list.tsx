@@ -1,7 +1,7 @@
 "use client";
 // S3. 자주 사는 물건 목록 (2026-12-20: 최신순 + 빼기 '취소')
 // - 새로 더한 물건이 맨 위에 보여요. 번호는 두지 않아요 (순위처럼 보여서).
-// - 빼기(원 안 −)를 누르면 바로 사라지고, 하단 탭 위에 "OO 뺐어요 · 취소"가 5초 떠요.
+// - 빼기(원 안 −)를 누르면 바로 사라지고, 하단 탭 위에 "OO 뺐어요 · 취소"가 3초 떠요.
 //   장보기 목록(app/list/item-list.tsx)과 같은 모양·같은 동작이에요 (docs/design.md 화면 패턴 12).
 // - 취소는 지운 물건을 같은 id·이름·만든 시각으로 다시 넣어서 원래 자리로 돌아와요.
 import { useEffect, useOptimistic, useState, useTransition } from "react";
@@ -19,10 +19,10 @@ export default function ItemsList({ items }: { items: FrequentItem[] }) {
   // 방금 뺀 물건 (취소 안내에 보여 줘요)
   const [removed, setRemoved] = useState<RemovedItem | null>(null);
 
-  // 취소 안내는 5초 뒤 사라져요 (장보기 목록과 같아요).
+  // 취소 안내는 3초 뒤 사라져요 (장보기 목록과 같아요, 2026-12-20: 5초 → 3초).
   useEffect(() => {
     if (!removed) return;
-    const t = setTimeout(() => setRemoved(null), 5000);
+    const t = setTimeout(() => setRemoved(null), 3000);
     return () => clearTimeout(t);
   }, [removed]);
 

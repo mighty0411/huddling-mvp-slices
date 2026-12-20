@@ -36,7 +36,7 @@ export async function addFrequentItem(name: string): Promise<AddResult> {
 }
 
 // 빼기: 그 물건을 지워요. 내 물건만 지워져요 (RLS가 확인).
-// 2026-12-20: 지운 물건(id·이름·만든 시각)을 돌려줘요. 화면이 5초 동안 기억했다가 '취소'를 누르면 그대로 다시 넣어요.
+// 2026-12-20: 지운 물건(id·이름·만든 시각)을 돌려줘요. 화면이 3초 동안 기억했다가 '취소'를 누르면 그대로 다시 넣어요.
 export type RemovedItem = { id: string; name: string; created_at: string };
 
 export async function removeFrequentItem(

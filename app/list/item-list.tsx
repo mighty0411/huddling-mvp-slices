@@ -1,6 +1,6 @@
 "use client";
 // S8. 합쳐진 장보기 목록: 물건마다 "나" / "가족" 표시 + 체크 칸 (D12)
-// S11 (2026-12-20). 물건마다 빼기(원 안 −). 뺀 뒤 5초 동안 아래 안내의 '취소'로 살려요.
+// S11 (2026-12-20). 물건마다 빼기(원 안 −). 뺀 뒤 3초 동안 아래 안내의 '취소'로 살려요.
 // 누르자마자 화면을 바꾸고, 저장에 실패하면 원래대로 되돌려요.
 import { useEffect, useOptimistic, useTransition, useState } from "react";
 import { setChecked } from "./check-actions";
@@ -26,10 +26,10 @@ export default function ItemList({ items }: { items: ListItem[] }) {
   // 방금 뺀 물건 (되돌리기 안내에 보여 줘요)
   const [removed, setRemovedItem] = useState<ListItem | null>(null);
 
-  // 되돌리기 안내는 5초 뒤 사라져요 (**가정**: 더 짧으면 누르기 어려워요).
+  // 취소 안내는 3초 뒤 사라져요 (2026-12-20: 5초 → 3초. **가정**: 3초면 누를 수 있어요).
   useEffect(() => {
     if (!removed) return;
-    const t = setTimeout(() => setRemovedItem(null), 5000);
+    const t = setTimeout(() => setRemovedItem(null), 3000);
     return () => clearTimeout(t);
   }, [removed]);
 
