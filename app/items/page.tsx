@@ -1,6 +1,7 @@
 // S2. 장보는 사람이 기본 자주 사는 물건 20개를 받는다 (docs/slices.md)
 // S3. 물건마다 "빼기" 버튼, 맨 위 입력 칸 + "더하기" 버튼 (D9: 추가·삭제만). 2026-12-20: 최신순 + 빼기 취소 (items-list.tsx)
 import { Suspense } from "react";
+import { PAGE_HINTS } from "@/app/page-hints";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import AddForm from "./add-form";
@@ -10,7 +11,8 @@ import ItemsSkeleton from "./items-skeleton";
 export default function ItemsPage() {
   return (
     <main className="page">
-      {/* 화면 제목(h1)은 맨 위 헤더에 있어요 (app/page-header.tsx). */}
+      {/* 화면 제목(h1)은 맨 위 헤더에 있어요 (app/page-header.tsx). 그 아래 내용 맨 위에 할 일 한 줄. */}
+      <p className="page-hint">{PAGE_HINTS.items}</p>
       {/* 설정으로 돌아가는 링크는 두지 않아요. 하단 탭(설정·점검)이 늘 보여서 같은 일을 해요 (2026-12-16, docs/design.md 화면 패턴 8). */}
       {/* 로그인 정보(쿠키)와 DB는 요청할 때만 알 수 있어서 Suspense로 감싸요 (Cache Components 규칙). */}
       <Suspense fallback={<ItemsSkeleton />}>

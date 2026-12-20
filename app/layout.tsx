@@ -29,7 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="ko" className={`${suit.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         <header className="border-b border-line">
-          <div className="mx-auto flex min-h-14 w-full max-w-md items-center px-5 py-2.5">
+          <div className="mx-auto flex h-14 w-full max-w-md items-center px-5">
             {/* 지금 화면 이름을 보여 줘요. 주소를 읽어야 해서 Suspense로 감싸요 (Cache Components 규칙). */}
             <Suspense fallback={<Brand />}>
               <PageHeader />

@@ -1,6 +1,7 @@
 // 장보기 중에 '자주 사는 물건에서 고르기' (/list/add, 2026-12-20)
 // 점검 화면과 같은 고르기 칸이에요. 이미 목록에 있는 물건은 흐리게 '목록에 있음'.
 import { Suspense } from "react";
+import { PAGE_HINTS } from "@/app/page-hints";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import AddForm from "./add-form";
@@ -9,8 +10,9 @@ import CheckSkeleton from "@/app/check/check-skeleton";
 export default function AddPage() {
   return (
     <main className="page">
+      <p className="page-hint">{PAGE_HINTS.listAdd}</p>
       {/* 로그인 정보(쿠키)와 DB는 요청할 때만 알 수 있어서 Suspense로 감싸요 (Cache Components 규칙). */}
-      <Suspense fallback={<CheckSkeleton />}>
+      <Suspense fallback={<CheckSkeleton showHint={false} />}>
         <Add />
       </Suspense>
     </main>
@@ -69,7 +71,6 @@ async function Add() {
 
   return (
     <div className="flex flex-col gap-5" data-hide-tabs>
-      {/* 할 일 안내("이번 장보기에 더 살 것을 골라요.")는 헤더에 있어요 (2026-12-20). */}
       <AddForm items={items as { id: string; name: string }[]} inList={inList} />
     </div>
   );

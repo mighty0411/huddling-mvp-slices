@@ -1,5 +1,6 @@
 // S5. 장보는 사람이 자주 사는 물건을 훑고 점검을 완료한다 (docs/slices.md)
 import { Suspense } from "react";
+import { PAGE_HINTS } from "@/app/page-hints";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import CheckForm from "./check-form";
@@ -90,9 +91,9 @@ async function Check() {
 
   return (
     <div className="flex flex-col gap-5" data-hide-tabs>
-      {/* 오른쪽에 '자주 사는 물건 수정' (2026-12-20: 물건 칸 아래에서 위로 옮김. 훑기 전에 보여야 해서) */}
-      {/* 할 일 안내("장보기 전에 떨어진 물건을 골라요.")는 헤더에 있어요 (2026-12-20). 여기엔 수정 링크만 오른쪽에 둬요. */}
-      <div className="flex items-center justify-end gap-3">
+      {/* 할 일 한 줄, 그 아래 '자주 사는 물건 수정' (2026-12-20). 이미 점검한 날에는 요약 화면이 맨 위 문장으로 대신해요. */}
+      <div className="flex flex-col items-start gap-1">
+        <p className="page-hint">{PAGE_HINTS.check}</p>
         <Link
           href="/items"
           className="-my-1 inline-flex min-h-11 shrink-0 items-center gap-1 text-sm font-semibold text-ink-2 underline underline-offset-4 transition-colors hover:text-ink"
