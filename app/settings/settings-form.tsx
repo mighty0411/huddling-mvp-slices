@@ -2,11 +2,11 @@
 // S4. 장보기 날·점검 알림 시간 (2026-12-20 바꿈, docs/slices.md S4)
 // - 처음 온 사람: ① 장보는 날 고르기 → ② 집에서 나가는 시간 → 저장 → ③ 캘린더에 추가
 // - 이미 정한 사람: '장보는 날' 카드 + 바꾸기, 아래에 캘린더에 추가
-// ① 1주일 줄은 언제나 일~토 순서. 다른 날짜는 아래에서 올라오는 창(바텀시트) 달력에서 골라요.
+// ① 1주일 줄은 언제나 일~토 순서. '다른 날짜'를 누르면 그 자리에서 한 달 달력으로 바뀌어요 (2026-12-20, 전: 바텀시트).
 //    고른 날부터 매주 같은 요일에 알림이 와요 (D15: 주 1번).
 // ② 집에서 나가는 시간은 30분 단위. 나가기 30분 전에 점검 알림이 와요 (D14).
 //    점검은 집에서 냉장고를 보며 하는 일이라, 마트 도착이 아니라 '집에서 나가는 때'를 기준으로 해요.
-import { useActionState, useEffect, useRef, useState } from "react";
+import { useActionState, useState } from "react";
 import Link from "next/link";
 import { saveSettings, type SaveState } from "./actions";
 import {
@@ -175,7 +175,8 @@ function ScheduleForm({
   const savedTime = saved?.time.slice(0, 5) ?? "";
   const [date, setDate] = useState<string | null>(initialDate);
   const [time, setTime] = useState(savedTime);
-  const [sheet, setSheet] = useState(false);
+  // 한 달 달력을 1주일 줄 자리에 펼쳤는지. 날을 고르면 다시 접혀요.
+  const [monthOpen, setMonthOpen] = useState(false);
 
   const [state, action, pending] = useActionState<SaveState, FormData>(async (prev, formData) => {
     const result = await saveSettings(prev, formData);
@@ -222,21 +223,47 @@ function ScheduleForm({
           {/* 가끔 쓰는 버튼이라 제목 옆에 작게 둬요 */}
           <button
             type="button"
-            aria-haspopup="dialog"
-            onClick={() => setSheet(true)}
+            aria-expanded={monthOpen}
+            aria-controls="day-picker"
+            onClick={() => setMonthOpen((o) => !o)}
             className="-mr-2 inline-flex min-h-11 items-center gap-1 rounded-lg px-2 text-sm font-semibold text-ink-2 transition-colors hover:bg-paper-2 hover:text-ink"
           >
-            <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-              <rect x="3.5" y="5" width="17" height="15" rx="2.5" />
-              <path d="M3.5 10h17M8 3v4M16 3v4" />
-            </svg>
-            다른 날짜
+            {monthOpen ? (
+              <>
+                <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d="M6 15l6-6 6 6" />
+                </svg>
+                1주일만 보기
+              </>
+            ) : (
+              <>
+                <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <rect x="3.5" y="5" width="17" height="15" rx="2.5" />
+                  <path d="M3.5 10h17M8 3v4M16 3v4" />
+                </svg>
+                다른 날짜
+              </>
+            )}
           </button>
         </div>
-        <div className="grid grid-cols-7 gap-1.5">
-          {week.map((d) => (
-            <DayCell key={d} ymd={d} big on={d === date} today={d === today} past={d < today} onPick={setDate} />
-          ))}
+        {/* 1주일 줄과 한 달 달력은 같은 자리에서 바꿔 끼워요. 달력에서 날을 고르면 그 주의 1주일 줄로 돌아와요. */}
+        <div id="day-picker">
+          {monthOpen ? (
+            <MonthCalendar
+              selected={date}
+              today={today}
+              onPick={(d) => {
+                setDate(d);
+                setMonthOpen(false);
+              }}
+            />
+          ) : (
+            <div className="grid grid-cols-7 gap-1.5">
+              {week.map((d) => (
+                <DayCell key={d} ymd={d} big on={d === date} today={d === today} past={d < today} onPick={setDate} />
+              ))}
+            </div>
+          )}
         </div>
         {!inCard && <p className="text-sm text-ink-3">고른 날의 요일로 매주 반복해요.</p>}
       </section>
@@ -295,16 +322,6 @@ function ScheduleForm({
         </button>
       )}
 
-      <DateSheet
-        open={sheet}
-        onClose={() => setSheet(false)}
-        selected={date}
-        today={today}
-        onPick={(d) => {
-          setDate(d);
-          setSheet(false);
-        }}
-      />
     </form>
   );
 }
@@ -459,60 +476,5 @@ function MonthCalendar({ selected, today, onPick }: { selected: string | null; t
         )}
       </div>
     </div>
-  );
-}
-
-// 아래에서 올라오는 창. <dialog>라서 뒤 화면은 눌리지 않고, Esc나 바깥을 누르면 닫혀요. (docs/design.md 바텀시트)
-function DateSheet({
-  open,
-  onClose,
-  selected,
-  today,
-  onPick,
-}: {
-  open: boolean;
-  onClose: () => void;
-  selected: string | null;
-  today: string;
-  onPick: (d: string) => void;
-}) {
-  const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
-    const d = ref.current;
-    if (!d) return;
-    if (open && !d.open) d.showModal();
-    if (!open && d.open) d.close();
-  }, [open]);
-  return (
-    <dialog
-      ref={ref}
-      onClose={onClose}
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
-      aria-labelledby="date-sheet-title"
-      className="sheet mx-auto mt-auto mb-0 w-full max-w-md rounded-t-2xl bg-paper p-0 text-ink backdrop:bg-ink/40"
-    >
-      <div className="flex flex-col gap-3 px-5 pt-2 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
-        <span aria-hidden className="mx-auto h-1 w-10 rounded-full bg-line" />
-        <div className="flex items-center justify-between">
-          <h2 id="date-sheet-title" className="text-[1.0625rem] font-bold">
-            다른 날짜 고르기
-          </h2>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="닫기"
-            className="-mr-2 grid size-11 place-content-center rounded-full text-ink-2 transition-colors hover:bg-paper-2"
-          >
-            <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
-              <path d="M6 6l12 12M18 6L6 18" />
-            </svg>
-          </button>
-        </div>
-        {open && <MonthCalendar selected={selected} today={today} onPick={onPick} />}
-        <p className="text-sm text-ink-3">고른 날부터 매주 같은 요일에 알려 드려요.</p>
-      </div>
-    </dialog>
   );
 }
