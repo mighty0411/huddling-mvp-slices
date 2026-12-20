@@ -76,7 +76,7 @@ export default function ShareButton({
       <p
         role="status"
         // 아래 '장보기 완료' 줄 바로 위 (빼기 '취소' 토스트와 같은 자리)
-        className="fixed inset-x-4 bottom-[calc(8.5rem+max(0.5rem,env(safe-area-inset-bottom)))] z-20 mx-auto max-w-md rounded-[14px] bg-ink px-4 py-3 text-[0.9375rem] text-white"
+        className="fixed inset-x-4 bottom-[calc(8.75rem+max(0.5rem,env(safe-area-inset-bottom)))] z-20 mx-auto max-w-md rounded-[14px] bg-ink px-4 py-3 text-[0.9375rem] text-white"
       >
         링크를 복사했어요. 카톡에 붙여 넣어 보내세요.
       </p>
@@ -101,7 +101,7 @@ export default function ShareButton({
             <button
               type="button"
               onClick={onAsk}
-              className="min-h-11 shrink-0 rounded-xl border border-ink bg-paper px-4 text-sm font-semibold text-ink transition-colors hover:bg-paper-2"
+              className="min-h-12 shrink-0 rounded-xl border border-ink bg-paper px-4 text-sm font-semibold text-ink transition-colors hover:bg-paper-2"
             >
               가족에게 묻기
             </button>
