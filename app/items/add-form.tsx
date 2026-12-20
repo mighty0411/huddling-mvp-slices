@@ -1,6 +1,6 @@
 "use client";
 // S3. 자주 사는 물건 목록 맨 위 입력 칸 + "더하기" 버튼
-// 새 물건은 목록 맨 아래에 붙어서 화면 위에서는 안 보일 수 있어요. 그래서 더한 뒤 "OO을 더했어요" 안내를 보여 줘요 (2026-12-16).
+// 더한 뒤 "OO을 더했어요" 안내를 보여 줘요 (2026-12-16). 2026-12-20부터 새 물건은 목록 맨 위에 보여요 (최신순).
 import { useActionState, useState } from "react";
 import { addFrequentItem, type AddResult } from "./actions";
 
@@ -10,7 +10,7 @@ const MESSAGES: Record<Exclude<AddResult, "added" | "duplicate">, string> = {
 };
 
 // 마지막 글자에 받침이 있으면 앞의 것, 없으면 뒤의 것 (고등어를 / 김을, 고등어는 / 김은). 한글이 아니면 둘 다 적어요.
-function particle(word: string, withFinal: string, withoutFinal: string) {
+export function particle(word: string, withFinal: string, withoutFinal: string) {
   const code = word.charCodeAt(word.length - 1) - 0xac00;
   if (code < 0 || code > 11171) return `${withFinal}(${withoutFinal})`;
   return code % 28 === 0 ? withoutFinal : withFinal;
@@ -70,7 +70,7 @@ export default function AddForm() {
       </div>
       {result === "added" && addedName && (
         <p role="status" className="msg-success">
-          {addedName}{objectParticle(addedName)} 더했어요. 목록 맨 아래에 있어요.
+          {addedName}{objectParticle(addedName)} 더했어요. 목록 맨 위에 있어요.
         </p>
       )}
       {result === "duplicate" && duplicateName && (

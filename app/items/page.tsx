@@ -1,10 +1,10 @@
 // S2. 장보는 사람이 기본 자주 사는 물건 20개를 받는다 (docs/slices.md)
-// S3. 물건마다 "빼기" 버튼, 맨 위 입력 칸 + "더하기" 버튼 (D9: 추가·삭제만)
+// S3. 물건마다 "빼기" 버튼, 맨 위 입력 칸 + "더하기" 버튼 (D9: 추가·삭제만). 2026-12-20: 최신순 + 빼기 취소 (items-list.tsx)
 import { Suspense } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
-import { removeFrequentItem } from "./actions";
 import AddForm from "./add-form";
+import ItemsList from "./items-list";
 import ItemsSkeleton from "./items-skeleton";
 
 export default function ItemsPage() {
@@ -51,52 +51,20 @@ async function Items() {
 
   return (
     <>
-      {/* 더하기 칸은 목록 위에 둬요. 20개 아래에 있으면 찾기 힘들었어요 (2026-12-16). 새 물건은 그래도 목록 맨 아래에 붙어요. */}
+      {/* 더하기 칸은 목록 위에 둬요. 20개 아래에 있으면 찾기 힘들었어요 (2026-12-16). 새 물건은 목록 맨 위에 보여요 (2026-12-20 최신순). */}
       <AddForm />
-      <div className="flex flex-col gap-2">
-        <p className="row-head">
-          <span>이름</span>
-          <span>
-            <span data-testid="item-count">{items.length}</span>개
-          </span>
-        </p>
-        {items.length === 0 ? (
-          <p className="panel lead">자주 사는 물건을 더해 주세요</p>
-        ) : (
-          <ol className="rows">
-            {items.map((item, i) => (
-              <li key={item.id} className="row py-2">
-                <span className="w-6 shrink-0 text-sm text-ink-3">{i + 1}</span>
-                <span className="min-w-0 flex-1 break-words">{item.name}</span>
-                <form action={removeFrequentItem.bind(null, item.id)}>
-                  {/* 빼기: 원 안에 − 아이콘 (2026-12-16). 화면 읽기 프로그램에는 "우유 빼기"로 읽혀요. 누르는 자리는 44px. */}
-                  <button
-                    type="submit"
-                    aria-label={`${item.name} 빼기`}
-                    title="빼기"
-                    className="-mr-2 grid size-11 place-content-center rounded-full text-ink-3 transition-colors hover:bg-paper-2 hover:text-ink"
-                  >
-                    <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
-                      <circle cx="12" cy="12" r="9" />
-                      <path d="M8 12h8" />
-                    </svg>
-                  </button>
-                </form>
-              </li>
-            ))}
-          </ol>
-        )}
-      </div>
+      <ItemsList items={items} />
     </>
   );
 }
 
-// 내 물건만 넣은 순서대로 읽어요. 다른 사람 물건은 RLS가 막아요.
+// 내 물건만 읽어요. 다른 사람 물건은 RLS가 막아요.
+// 이 화면만 최근에 더한 순서예요 (2026-12-20). 점검·더 고르기 화면은 그대로 넣은 순서라 기본 20개가 앞에 있어요.
 async function loadItems(supabase: Awaited<ReturnType<typeof createClient>>) {
   const { data, error } = await supabase
     .from("frequent_items")
     .select("id, name")
-    .order("created_at")
-    .order("id");
+    .order("created_at", { ascending: false })
+    .order("id", { ascending: false });
   return error ? null : (data as { id: string; name: string }[]);
 }
