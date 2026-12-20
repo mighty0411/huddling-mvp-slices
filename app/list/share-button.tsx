@@ -99,30 +99,16 @@ export default function ShareButton({
               <p className="font-semibold">가족에게 물어봤어요</p>
               <p className="text-sm text-ink-2">가족이 적으면 &lsquo;가족&rsquo;으로 보여요.</p>
             </div>
-            <button
-              type="button"
-              onClick={onAsk}
-              className="inline-flex min-h-12 shrink-0 items-center gap-1.5 rounded-xl border border-ink bg-paper pr-4 pl-2.5 text-sm font-semibold text-ink transition-colors hover:bg-paper-2"
-            >
-              <ProfileIcon />
-              가족에게 묻기
-            </button>
+            <AskRound onClick={onAsk} />
           </div>
         ) : (
-          <>
-            <div className="flex flex-col gap-0.5">
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex min-w-0 flex-col gap-0.5">
               <p className="font-semibold">가족에게 물어보기</p>
               <p className="text-sm text-ink-2">링크를 보내면 가족이 필요한 걸 직접 적어요.</p>
             </div>
-            <button
-              type="button"
-              onClick={onAsk}
-              className="btn-primary"
-            >
-              <ProfileIcon onCyan />
-              가족에게 묻기
-            </button>
-          </>
+            <AskRound onClick={onAsk} />
+          </div>
         )}
         {linkBox}
       </section>
@@ -161,30 +147,28 @@ function copyOldWay(text: string): boolean {
   return ok;
 }
 
-// 버튼 안 참여자 그림 (2026-12-21 무드보드): 사람 동그라미 2개를 겹치고, 오른쪽 아래에 작은 + 표시를 붙여
-// "가족을 불러 함께 적는다"는 뜻을 보여요. 사진 기능이 없어서 그림으로 대신해요.
-// onCyan: 주색 버튼 안에서는 흰 원 + 주색 사람, 흰 버튼 안에서는 주색 원 + 흰 사람
-function ProfileIcon({ onCyan = false }: { onCyan?: boolean }) {
-  const ring = onCyan ? "ring-brand" : "ring-paper";
-  const face = (extra: string) => (
-    <span className={`grid size-7 place-items-end overflow-hidden rounded-full ring-2 ${ring} ${onCyan ? "bg-paper" : "bg-brand"} ${extra}`}>
-      <svg viewBox="0 0 28 28" className={`size-7 ${onCyan ? "text-brand" : "text-paper"}`} fill="currentColor">
-        <circle cx="14" cy="11" r="5" />
-        <path d="M4.5 28c0-5.8 4.3-9.5 9.5-9.5s9.5 3.7 9.5 9.5z" />
-      </svg>
-    </span>
-  );
+// 가족에게 묻기 원형 버튼 (2026-12-21 사용자 결정): 글은 왼쪽, 오른쪽에 48px 주색 동그라미(흰 사람) + 오른쪽 아래 작은 + 표시.
+// 글자가 없는 버튼이라 화면 읽기용 이름(aria-label)을 붙여요.
+function AskRound({ onClick }: { onClick: () => void }) {
   return (
-    <span aria-hidden className="relative flex shrink-0 items-center">
-      {face("opacity-70")}
-      {face("-ml-2.5")}
-      <span
-        className={`absolute -right-1 -bottom-1 grid size-3.5 place-content-center rounded-full ring-2 ${ring} bg-ink text-paper`}
-      >
-        <svg viewBox="0 0 10 10" className="size-2" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label="가족에게 묻기"
+      title="가족에게 묻기"
+      className="relative grid size-12 shrink-0 place-items-end overflow-visible rounded-full bg-brand text-paper transition-colors hover:bg-brand-hover"
+    >
+      <span aria-hidden className="grid size-12 place-items-end overflow-hidden rounded-full">
+        <svg viewBox="0 0 28 28" className="size-12" fill="currentColor">
+          <circle cx="14" cy="11.5" r="4.6" />
+          <path d="M5.5 28c0-5.4 3.9-8.8 8.5-8.8s8.5 3.4 8.5 8.8z" />
+        </svg>
+      </span>
+      <span aria-hidden className="absolute -right-0.5 -bottom-0.5 grid size-5 place-content-center rounded-full bg-ink text-paper ring-2 ring-paper">
+        <svg viewBox="0 0 10 10" className="size-2.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
           <path d="M5 2v6M2 5h6" />
         </svg>
       </span>
-    </span>
+    </button>
   );
 }
