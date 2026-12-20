@@ -64,7 +64,7 @@ async function List({ searchParams }: { searchParams: PageProps<"/list">["search
     if (done === "1") {
       return (
         <EmptyCard
-          img="/oz-smile-192.webp"
+          art="cart"
           title="수고했어요!"
           desc="다음 장보기 때 다시 점검해요."
           href="/check"
@@ -75,7 +75,7 @@ async function List({ searchParams }: { searchParams: PageProps<"/list">["search
     }
     return (
       <EmptyCard
-        img="/oz-smile-192.webp"
+        art="memo"
         title="먼저 점검을 해 주세요"
         desc="점검에서 고른 물건이 장보기 목록이 돼요."
         href="/check"

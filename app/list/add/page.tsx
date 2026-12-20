@@ -58,7 +58,7 @@ async function Add() {
   if (trips.length === 0) {
     return (
       <EmptyCard
-        img="/oz-smile-192.webp"
+        art="memo"
         title="먼저 점검을 해 주세요"
         desc="점검에서 고른 물건이 장보기 목록이 돼요."
         href="/check"

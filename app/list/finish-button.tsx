@@ -9,6 +9,7 @@
 // design.md '담백한': 올라오는 움직임 없이 바로 보여요.
 import { useActionState, useEffect, useRef, useState } from "react";
 import { finishTrip, type FinishState } from "./finish-actions";
+import SceneArt from "./scene-art";
 
 export default function FinishButton({
   tripId,
@@ -50,7 +51,7 @@ export default function FinishButton({
           늘린 만큼 아래 안쪽 여백(pb-4)을 줘서 내용 자리는 그대로예요. */}
       <form
         action={action}
-        className="fixed inset-x-0 bottom-[calc(2.9375rem+max(0.5rem,env(safe-area-inset-bottom)))] z-10 border-t border-line bg-paper pb-4"
+        className="fixed inset-x-0 bottom-[calc(2.9375rem+max(0.5rem,env(safe-area-inset-bottom)))] z-10 bg-paper pb-4"
       >
         <div className="mx-auto flex max-w-md flex-col gap-1.5 px-5 py-2.5">
           {state?.error && !open && <p className="msg-error">{state.error}</p>}
@@ -94,12 +95,11 @@ export default function FinishButton({
           action={action}
           className="flex flex-col gap-3 px-5 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))]"
         >
-          <span aria-hidden className="mx-auto mb-2 h-1 w-10 rounded-full bg-line" />
+          <span aria-hidden className="mx-auto mb-7 h-1 w-10 rounded-full bg-line" />
           {/* 2026-12-21 무드보드: 배치는 그대로, 내용만 '그림 → 굵은 제목 → 회색 설명' 가운데 정렬 (목록 없을 때 카드와 같은 구성) */}
-          <div className="flex flex-col items-center gap-3 text-center">
-            {/* eslint-disable-next-line @next/next/no-img-element -- 작은 그림 하나라 next/image 없이 써요 */}
-            <img src="/oz-smile-192.webp" alt="" width={96} height={96} className="size-24 rounded-full" />
-            <div className="flex flex-col gap-1">
+          <div className="flex flex-col items-center gap-5 text-center">
+            <SceneArt kind="basket" />
+            <div className="flex flex-col gap-2">
               <p id="finish-sheet-title" className="text-xl font-bold">
                 아직 안 담은 물건이 {uncheckedCount}개 있어요.
                 <br />
@@ -110,7 +110,7 @@ export default function FinishButton({
           </div>
           {state?.error && <p className="msg-error">{state.error}</p>}
           {/* 두 버튼을 한 줄에 나란히. 주 버튼(계속 장보기)은 오른쪽 */}
-          <div className="mt-2 grid grid-cols-2 gap-3">
+          <div className="mt-7 grid grid-cols-2 gap-3">
             <button type="submit" disabled={pending} className="btn-secondary">
               {pending ? "끝내는 중…" : "그래도 끝내기"}
             </button>
