@@ -3,6 +3,7 @@
 import { Suspense } from "react";
 import { PAGE_HINTS } from "@/app/page-hints";
 import Link from "next/link";
+import EmptyCard from "../empty-card";
 import { createClient } from "@/lib/supabase/server";
 import AddForm from "./add-form";
 import CheckSkeleton from "@/app/check/check-skeleton";
@@ -56,12 +57,14 @@ async function Add() {
   // 진행 중인 장보기가 없으면 더할 곳이 없어요: 점검부터.
   if (trips.length === 0) {
     return (
-      <div className="panel">
-        <p className="font-semibold">먼저 점검을 해 주세요</p>
-        <Link href="/check" className="btn-primary">
-          점검하러 가기
-        </Link>
-      </div>
+      <EmptyCard
+        img="/oz-smile-192.webp"
+        title="먼저 점검을 해 주세요"
+        desc="점검에서 고른 물건이 장보기 목록이 돼요."
+        href="/check"
+        cta="점검하러 가기"
+        primary
+      />
     );
   }
 

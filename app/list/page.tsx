@@ -7,6 +7,7 @@
 // 2026-12-20: 목록 아래 "자주 사는 물건에서 고르기"(/list/add, 더한 뒤 ?added=N 안내), S11: 물건마다 빼기(⊖) + 되돌리기.
 import { Suspense } from "react";
 import Link from "next/link";
+import EmptyCard from "./empty-card";
 import { createClient } from "@/lib/supabase/server";
 import ShareButton from "./share-button";
 import ItemList, { type ListItem } from "./item-list";
@@ -62,21 +63,25 @@ async function List({ searchParams }: { searchParams: PageProps<"/list">["search
     // S10: 방금 장보기를 끝냈으면 인사와 다음 점검 링크를 보여 줘요.
     if (done === "1") {
       return (
-        <div className="panel">
-          <p className="text-lg font-bold">수고했어요! 다음 장보기 때 점검해요</p>
-          <Link href="/check" className="btn-secondary">
-            점검하러 가기
-          </Link>
-        </div>
+        <EmptyCard
+          img="/oz-smile-192.webp"
+          title="수고했어요!"
+          desc="다음 장보기 때 다시 점검해요."
+          href="/check"
+          cta="점검하러 가기"
+          primary={false}
+        />
       );
     }
     return (
-      <div className="panel">
-        <p className="font-semibold">먼저 점검을 해 주세요</p>
-        <Link href="/check" className="btn-primary">
-          점검하러 가기
-        </Link>
-      </div>
+      <EmptyCard
+        img="/oz-smile-192.webp"
+        title="먼저 점검을 해 주세요"
+        desc="점검에서 고른 물건이 장보기 목록이 돼요."
+        href="/check"
+        cta="점검하러 가기"
+        primary
+      />
     );
   }
 
@@ -120,3 +125,4 @@ async function List({ searchParams }: { searchParams: PageProps<"/list">["search
     </>
   );
 }
+
