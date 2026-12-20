@@ -364,7 +364,7 @@ export const EDIT_ICON_BUTTON =
 
 // 캘린더에 넣어야 할 때의 같은 크기 버튼: 시안 바탕 (시안은 바탕에만, 글자·아이콘은 ink)
 const CALENDAR_NEEDED_BUTTON =
-  "grid size-12 shrink-0 place-items-center self-center rounded-xl border border-brand bg-brand text-paper transition-colors";
+  "grid size-12 shrink-0 place-items-center self-center rounded-xl border border-brand bg-brand text-paper transition-colors hover:border-brand-hover hover:bg-brand-hover";
 
 export function PencilIcon() {
   return (
