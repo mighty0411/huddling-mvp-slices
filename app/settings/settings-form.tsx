@@ -64,7 +64,7 @@ export default function SettingsSection({ saved, today, itemCount }: { saved: Sa
       {itemsCard}
       {changing ? (
         // 연필을 누르면 ② 카드가 그 자리에서 펼쳐져요 (2026-12-20). ①③ 카드는 그대로 보여요.
-        <section className="panel">
+        <section className="panel ring-2 ring-ink">
           <CardTitle n={2}>장보러 나가는 때</CardTitle>
           <ScheduleForm
             today={today}
@@ -92,7 +92,7 @@ export default function SettingsSection({ saved, today, itemCount }: { saved: Sa
       )}
 
       {/* 위 두 카드와 같은 회색 카드 (2026-12-20). 이 화면의 주 버튼(시안)은 '캘린더에 추가' 하나예요. */}
-      <section className="panel">
+      <section className={`panel transition-opacity ${changing ? "opacity-40" : ""}`} inert={changing}>
         <div className="flex justify-between gap-3">
           <div className="flex min-w-0 flex-col gap-3">
             <CardTitle n={3}>캘린더 알림</CardTitle>
@@ -177,7 +177,7 @@ function ScheduleForm({
 
   const label = (n: number, text: string) =>
     inCard ? (
-      <p className="text-[0.9375rem] font-semibold">
+      <p className="text-sm font-semibold text-ink-2">
         {text}
       </p>
     ) : (
@@ -188,9 +188,21 @@ function ScheduleForm({
     <form action={action} className={`flex flex-col ${inCard ? "gap-5" : "gap-6"}`}>
       <input type="hidden" name="start_date" value={date ?? ""} />
 
+      {/* 카드 안에서는 고르는 대로 카드 값이 바로 바뀌어요 (접힌 카드와 같은 자리·모양). 따로 요약 상자는 없어요. */}
+      {inCard && (
+        <div className={`-mt-2 flex flex-col gap-1.5 ${CARD_INDENT}`} aria-live="polite">
+          <p className="text-xl font-bold tracking-[-0.02em]">{ready ? scheduleSentence(weekdayOf(date), time) : "날과 시간을 골라 주세요"}</p>
+          {ready && (
+            <p className="text-sm text-ink-2">
+              {monthDay(date).month}월 {monthDay(date).day}일부터 · {timeLabel(alertTimeOf(time))} 알림
+            </p>
+          )}
+        </div>
+      )}
+
       <section className={`flex flex-col ${inCard ? "gap-2" : "gap-3"}`}>
         <div className="flex items-center justify-between">
-          {label(1, inCard ? "장보는 날" : "장보는 날 고르기")}
+          {label(1, inCard ? "날짜" : "장보는 날 고르기")}
           {/* 가끔 쓰는 버튼이라 제목 옆에 작게 둬요 */}
           <button
             type="button"
@@ -210,11 +222,11 @@ function ScheduleForm({
             <DayCell key={d} ymd={d} big on={d === date} today={d === today} past={d < today} onPick={setDate} />
           ))}
         </div>
-        <p className="text-sm text-ink-3">고른 날의 요일로 매주 반복해요.</p>
+        {!inCard && <p className="text-sm text-ink-3">고른 날의 요일로 매주 반복해요.</p>}
       </section>
 
       <section className={`flex flex-col ${inCard ? "gap-2" : "gap-3"}`}>
-        {label(2, "집에서 나가는 시간")}
+        {label(2, inCard ? "나가는 시간" : "집에서 나가는 시간")}
         <select
           name="shop_time"
           required
@@ -232,11 +244,12 @@ function ScheduleForm({
             </option>
           ))}
         </select>
-        <p className="text-sm text-ink-3">나가기 30분 전에 점검을 알려 드려요.</p>
+        {!inCard && <p className="text-sm text-ink-3">나가기 30분 전에 점검을 알려 드려요.</p>}
       </section>
 
-      {/* 고르는 동안 문장이 바로 바뀌어요. 회색 카드 안에서는 흰 상자로 */}
-      <p className={`rounded-xl px-4 py-3 text-[0.9375rem] ${inCard ? "bg-paper" : "bg-paper-2"}`} aria-live="polite">
+      {/* 고르는 동안 문장이 바로 바뀌어요 (처음 화면만) */}
+      {!inCard && (
+      <p className="rounded-xl bg-paper-2 px-4 py-3 text-[0.9375rem]" aria-live="polite">
         {ready ? (
           <>
             <b className="font-bold">{scheduleSentence(weekdayOf(date), time)}</b>에 나가요.{" "}
@@ -248,6 +261,7 @@ function ScheduleForm({
           <span className="text-ink-3">날과 시간을 고르면 여기에 보여요.</span>
         )}
       </p>
+      )}
 
       {state && "error" in state && <p className="msg-error">{state.error}</p>}
       {inCard ? (
