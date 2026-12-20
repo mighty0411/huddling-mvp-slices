@@ -29,8 +29,8 @@ export default function SettingsSection({ saved, today, itemCount }: { saved: Sa
   // '캘린더에 추가'를 누른 뒤 안내. 파일만 내려받아져서 화면이 그대로면 반응이 없어 보였어요 (2026-12-20).
   const [calendarHint, setCalendarHint] = useState<"" | "phone" | "pc">("");
 
-  // ① 자주 사는 물건 카드 (맨 위). 아래에 날짜 정하기 단계(①②③)가 보일 때는 번호가 겹치지 않게 번호를 빼요.
-  const numbered = !!saved && !changing;
+  // ① 자주 사는 물건 카드 (맨 위). 처음 화면은 아래 날짜 정하기 단계(①②③)와 번호가 겹치지 않게 번호를 빼요.
+  const numbered = !!saved;
   const itemsCard = (
     <section className="panel flex-row justify-between">
       <div className="flex min-w-0 flex-col gap-3">
@@ -58,26 +58,23 @@ export default function SettingsSection({ saved, today, itemCount }: { saved: Sa
     );
   }
 
-  if (changing) {
-    return (
-      <>
-        {itemsCard}
-        <ScheduleForm today={today} saved={saved} onSaved={() => setChanging(false)} />
-        <button
-          type="button"
-          onClick={() => setChanging(false)}
-          className="min-h-11 text-sm font-semibold text-ink-2 underline underline-offset-4"
-        >
-          그대로 두기
-        </button>
-      </>
-    );
-  }
-
   const sentence = scheduleSentence(saved.weekday, saved.time);
   return (
     <>
       {itemsCard}
+      {changing ? (
+        // 연필을 누르면 ② 카드가 그 자리에서 펼쳐져요 (2026-12-20). ①③ 카드는 그대로 보여요.
+        <section className="panel">
+          <CardTitle n={2}>장보러 나가는 때</CardTitle>
+          <ScheduleForm
+            today={today}
+            saved={saved}
+            inCard
+            onSaved={() => setChanging(false)}
+            onCancel={() => setChanging(false)}
+          />
+        </section>
+      ) : (
       <section className="panel flex-row justify-between">
         <div className="flex min-w-0 flex-col gap-3">
           <CardTitle n={2}>장보러 나가는 때</CardTitle>
@@ -92,6 +89,7 @@ export default function SettingsSection({ saved, today, itemCount }: { saved: Sa
           <PencilIcon />
         </button>
       </section>
+      )}
 
       {/* 위 두 카드와 같은 회색 카드 (2026-12-20). 이 화면의 주 버튼(시안)은 '캘린더에 추가' 하나예요. */}
       <section className="panel">
@@ -138,7 +136,20 @@ export default function SettingsSection({ saved, today, itemCount }: { saved: Sa
   );
 }
 
-function ScheduleForm({ today, saved, onSaved }: { today: string; saved: Saved; onSaved?: () => void }) {
+function ScheduleForm({
+  today,
+  saved,
+  onSaved,
+  onCancel,
+  inCard = false,
+}: {
+  today: string;
+  saved: Saved;
+  onSaved?: () => void;
+  onCancel?: () => void;
+  // inCard: 이미 정한 사람이 ② 카드 안에서 바꿀 때. 큰 단계 제목 대신 작은 이름표, 버튼은 [그대로 두기][저장] 나란히.
+  inCard?: boolean;
+}) {
   // 바꿀 때는 저장된 날로 시작해요. 그 날이 지났으면 가장 가까운 같은 요일로요.
   const initialDate = saved
     ? saved.startDate && saved.startDate >= today
@@ -164,13 +175,22 @@ function ScheduleForm({ today, saved, onSaved }: { today: string; saved: Saved; 
   // 예전에 30분 단위가 아닌 시각(예: 10:15)을 저장했다면 그 시각도 고를 수 있게 남겨요.
   const times = savedTime && !ALERT_TIMES.includes(savedTime) ? [...ALERT_TIMES, savedTime].sort() : ALERT_TIMES;
 
+  const label = (n: number, text: string) =>
+    inCard ? (
+      <p className="text-[0.9375rem] font-semibold">
+        {text}
+      </p>
+    ) : (
+      <StepTitle n={n}>{text}</StepTitle>
+    );
+
   return (
-    <form action={action} className="flex flex-col gap-6">
+    <form action={action} className={`flex flex-col ${inCard ? "gap-5" : "gap-6"}`}>
       <input type="hidden" name="start_date" value={date ?? ""} />
 
-      <section className="flex flex-col gap-3">
+      <section className={`flex flex-col ${inCard ? "gap-2" : "gap-3"}`}>
         <div className="flex items-center justify-between">
-          <StepTitle n={1}>장보는 날 고르기</StepTitle>
+          {label(1, inCard ? "장보는 날" : "장보는 날 고르기")}
           {/* 가끔 쓰는 버튼이라 제목 옆에 작게 둬요 */}
           <button
             type="button"
@@ -193,8 +213,8 @@ function ScheduleForm({ today, saved, onSaved }: { today: string; saved: Saved; 
         <p className="text-sm text-ink-3">고른 날의 요일로 매주 반복해요.</p>
       </section>
 
-      <section className="flex flex-col gap-3">
-        <StepTitle n={2}>집에서 나가는 시간</StepTitle>
+      <section className={`flex flex-col ${inCard ? "gap-2" : "gap-3"}`}>
+        {label(2, "집에서 나가는 시간")}
         <select
           name="shop_time"
           required
@@ -215,8 +235,8 @@ function ScheduleForm({ today, saved, onSaved }: { today: string; saved: Saved; 
         <p className="text-sm text-ink-3">나가기 30분 전에 점검을 알려 드려요.</p>
       </section>
 
-      {/* 고르는 동안 문장이 바로 바뀌어요 */}
-      <p className="rounded-xl bg-paper-2 px-4 py-3 text-[0.9375rem]" aria-live="polite">
+      {/* 고르는 동안 문장이 바로 바뀌어요. 회색 카드 안에서는 흰 상자로 */}
+      <p className={`rounded-xl px-4 py-3 text-[0.9375rem] ${inCard ? "bg-paper" : "bg-paper-2"}`} aria-live="polite">
         {ready ? (
           <>
             <b className="font-bold">{scheduleSentence(weekdayOf(date), time)}</b>에 나가요.{" "}
@@ -230,9 +250,20 @@ function ScheduleForm({ today, saved, onSaved }: { today: string; saved: Saved; 
       </p>
 
       {state && "error" in state && <p className="msg-error">{state.error}</p>}
-      <button type="submit" disabled={!ready || pending} className="btn-primary">
-        {pending ? "저장하는 중…" : "저장"}
-      </button>
+      {inCard ? (
+        <div className="grid grid-cols-2 gap-2">
+          <button type="button" onClick={onCancel} disabled={pending} className="btn-secondary">
+            그대로 두기
+          </button>
+          <button type="submit" disabled={!ready || pending} className="btn-primary">
+            {pending ? "저장하는 중…" : "저장"}
+          </button>
+        </div>
+      ) : (
+        <button type="submit" disabled={!ready || pending} className="btn-primary">
+          {pending ? "저장하는 중…" : "저장"}
+        </button>
+      )}
 
       <DateSheet
         open={sheet}
