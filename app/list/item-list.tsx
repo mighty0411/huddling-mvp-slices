@@ -7,6 +7,7 @@ import { setChecked } from "./check-actions";
 import { setRemoved } from "./remove-actions";
 import FinishButton from "./finish-button";
 import ItemArt from "../item-art";
+import SceneArt from "./scene-art";
 
 export type ListItem = {
   id: string;
@@ -79,7 +80,16 @@ export default function ItemList({ tripId, items }: { tripId: string; items: Lis
       )}
       {failed && <p className="msg-error">{failed}</p>}
       {optimistic.length === 0 ? (
-        <p className="panel lead">아직 물건이 없어요. 아래에서 더하거나 가족에게 물어보세요.</p>
+        // 2026-12-21: 다른 그림 카드와 같은 구성 (3D 그림 → 20px 제목 → 16px 설명). 버튼은 바로 아래 더하기 칸이 대신해요.
+        <div className="panel flex flex-col items-center gap-3 pt-10 pb-10 text-center">
+          <div className="mb-2">
+            <SceneArt kind="empty" />
+          </div>
+          <div className="flex flex-col gap-2">
+            <p className="text-xl font-bold">아직 물건이 없어요</p>
+            <p className="text-base text-ink-2">아래에서 더하거나 가족에게 물어보세요.</p>
+          </div>
+        </div>
       ) : (
         <ol className="rows rows-plain">
           {optimistic.map((item) => {

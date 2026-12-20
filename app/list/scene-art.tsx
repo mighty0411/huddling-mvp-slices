@@ -2,7 +2,7 @@
 // 광택 있는 클레이 느낌: 왼쪽 위에서 빛, 같은 색 밝은 톤 → 어두운 톤 그라데이션, 바닥에 흐린 그림자.
 // 그림마다 그라데이션 id가 겹치지 않게 앞에 이름을 붙였어요. 화면에 같은 그림은 한 번만 나와요.
 
-export type SceneKind = "memo" | "bag" | "basket";
+export type SceneKind = "memo" | "bag" | "basket" | "empty";
 
 export default function SceneArt({ kind }: { kind: SceneKind }) {
   return (
@@ -10,6 +10,7 @@ export default function SceneArt({ kind }: { kind: SceneKind }) {
       {kind === "memo" && <Memo />}
       {kind === "bag" && <Bag />}
       {kind === "basket" && <Basket />}
+      {kind === "empty" && <EmptyBasket />}
     </svg>
   );
 }
@@ -164,6 +165,41 @@ function Basket() {
       <path d="M77 62l6.5-5 6.5 5" fill="#E9ECF5" stroke="#C3C8D6" strokeWidth="1" />
       <rect x="79.5" y="68" width="8" height="6" rx="1.5" fill="#536DFE" opacity="0.85" />
       <ellipse cx="72" cy="81" rx="5" ry="6" fill="url(#bk-egg)" />
+    </>
+  );
+}
+
+// 아직 물건이 없어요: 빈 장바구니 + 파란 + 배지 (더하면 돼요)
+function EmptyBasket() {
+  return (
+    <>
+      <defs>
+        <linearGradient id="be-body" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#8A9BFF" />
+          <stop offset="0.55" stopColor="#536DFE" />
+          <stop offset="1" stopColor="#3A50D6" />
+        </linearGradient>
+        <linearGradient id="be-in" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#2F43B8" />
+          <stop offset="1" stopColor="#4B62EA" />
+        </linearGradient>
+      </defs>
+      <Shadow id="be-sh" rx={32} />
+      {/* 손잡이 */}
+      <path d="M26 44c0-16 9-24 22-24s22 8 22 24" fill="none" stroke="#2F43B8" strokeWidth="4.5" strokeLinecap="round" />
+      {/* 바구니 (안쪽이 비어 보이게 위에 어두운 입구) */}
+      <path d="M16 46h66l-7 34a6 6 0 0 1-6 5H29a6 6 0 0 1-6-5Z" fill="#2F43B8" />
+      <path d="M14 44h66l-7 34a6 6 0 0 1-6 5H27a6 6 0 0 1-6-5Z" fill="url(#be-body)" />
+      <rect x="12" y="40" width="70" height="9" rx="4.5" fill="#6F84FF" />
+      <rect x="16" y="42" width="62" height="5" rx="2.5" fill="url(#be-in)" />
+      {[34, 47, 60].map((x) => (
+        <rect key={x} x={x - 2.5} y="55" width="5" height="18" rx="2.5" fill="#2F43B8" opacity="0.55" />
+      ))}
+      {/* 더하기 배지 */}
+      <circle cx="77" cy="72" r="12" fill="#2F43B8" />
+      <circle cx="76" cy="71" r="12" fill="#fff" />
+      <circle cx="76" cy="71" r="9.5" fill="url(#be-body)" />
+      <path d="M76 66v10M71 71h10" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" />
     </>
   );
 }
