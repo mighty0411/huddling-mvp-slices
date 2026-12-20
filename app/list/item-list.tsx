@@ -87,7 +87,7 @@ export default function ItemList({ tripId, items }: { tripId: string; items: Lis
           </div>
           <div className="flex flex-col gap-2">
             <p className="text-xl font-bold">아직 물건이 없어요</p>
-            <p className="text-base text-ink-2">아래에서 더하거나 가족에게 물어보세요.</p>
+            <p className="text-base text-ink-2">아래에서 직접 적거나 자주 사는 물건에서 고르세요.</p>
           </div>
         </div>
       ) : (
