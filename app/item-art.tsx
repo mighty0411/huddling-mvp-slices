@@ -162,7 +162,9 @@ const ALIAS: Record<string, string> = { 달걀: "계란", 파: "대파", 요거�
 
 export default function ItemArt({ name }: { name: string }) {
   const key = name.trim().replace(/\s+/g, "");
-  const art = ART[key] ?? ART[ALIAS[key] ?? ""] ?? FALLBACK;
+  // 직접 적은 이름이 "constructor" 같은 내장 이름이어도 화면이 깨지지 않게, 우리가 넣은 이름만 찾아요.
+  const name2 = Object.hasOwn(ALIAS, key) ? ALIAS[key] : key;
+  const art = Object.hasOwn(ART, name2) ? ART[name2] : FALLBACK;
   return (
     <svg viewBox="0 0 32 32" aria-hidden className="size-7 shrink-0">
       <defs>
