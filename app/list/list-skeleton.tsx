@@ -9,7 +9,7 @@ export default function ListSkeleton() {
         <p className="row-head">
           <span>장보기 목록을 불러오는 중이에요…</span>
         </p>
-        <ol aria-hidden className="rows motion-safe:animate-pulse">
+        <ol aria-hidden className="rows rows-plain motion-safe:animate-pulse">
           {Array.from({ length: 5 }, (_, i) => (
             <li key={i} className="row">
               <span className="size-6 shrink-0 rounded-md bg-paper-2" />

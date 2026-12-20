@@ -109,6 +109,14 @@
   .rows > li + li {
     @apply border-t border-line;
   }
+  /* 선 없는 목록 (2026-12-21, 장보기 목록만): 줄 사이 선과 바깥 카드 테두리를 빼요.
+     회색 바탕 화면이라 흰 카드만으로 충분히 구분돼요. */
+  .rows-plain {
+    @apply border-0;
+  }
+  .rows-plain > li + li {
+    @apply border-t-0;
+  }
   .row {
     @apply flex min-h-13 items-center gap-3 px-4 py-3;
   }

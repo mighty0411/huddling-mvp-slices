@@ -81,7 +81,7 @@ export default function ItemList({ tripId, items }: { tripId: string; items: Lis
       {optimistic.length === 0 ? (
         <p className="panel lead">아직 물건이 없어요. 아래에서 더하거나 가족에게 물어보세요.</p>
       ) : (
-        <ol className="rows">
+        <ol className="rows rows-plain">
           {optimistic.map((item) => {
             const family = item.source === "family";
             // S9: 직접 적은 물건은 "직접"으로 보여 줘요.
