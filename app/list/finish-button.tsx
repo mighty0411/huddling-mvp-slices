@@ -1,7 +1,7 @@
 "use client";
 // S10. "장보기 완료"
 // 2026-12-20: 목록 맨 아래 버튼 → 하단 탭 바로 위에 붙은 줄 "N / M 담음 + 진행 막대 + 장보기 완료".
-//   목록만 스크롤되고 이 줄은 늘 보여요. 다 담으면 버튼이 시안색으로 바뀌어요 (이제 끝내면 된다는 신호).
+//   목록만 스크롤되고 이 줄은 늘 보여요. 버튼은 늘 시안, 다 담으면 왼쪽 글이 '다 담았어요'로 바뀌어요.
 //   체크할 때마다 바로 맞춰지도록 ItemList가 이 줄을 그려요 (누르자마자 바뀌는 숫자와 같아요).
 // 2026-12-16 추가: 아직 안 담은 물건이 있으면 바로 끝내지 않고 바텀시트로 한 번 물어봐요.
 // (못 산 물건은 다음 장보기로 넘어가지 않아서, 잊지 않게요.)
@@ -68,9 +68,8 @@ export default function FinishButton({
               type={uncheckedCount > 0 ? "button" : "submit"}
               onClick={uncheckedCount > 0 ? () => setAsking(true) : undefined}
               disabled={pending}
-              className={`min-h-11 shrink-0 rounded-xl px-5 text-[0.9375rem] font-semibold text-ink transition-colors disabled:opacity-50 ${
-                allDone ? "bg-cyan hover:brightness-95" : "border border-ink bg-paper hover:bg-paper-2"
-              }`}
+              // 2026-12-20: 늘 시안 (사용자 결정). 다 담았는지는 왼쪽 '다 담았어요'로 알려 줘요.
+              className="min-h-11 shrink-0 rounded-xl bg-cyan px-5 text-[0.9375rem] font-semibold text-ink transition-[filter] hover:brightness-95 disabled:opacity-50"
             >
               {pending ? "끝내는 중…" : "장보기 완료"}
             </button>
