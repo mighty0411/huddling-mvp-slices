@@ -9,6 +9,7 @@
 import { useActionState, useState } from "react";
 import Link from "next/link";
 import { saveSettings, type SaveState } from "./actions";
+import TimeSelect from "./time-select";
 import {
   ALERT_TIMES,
   alertTimeOf,
@@ -273,23 +274,8 @@ function ScheduleForm({
 
       <section className={`flex flex-col ${inCard ? "gap-2" : "gap-3"}`}>
         {label(2, inCard ? "나가는 시간" : "집에서 나가는 시간")}
-        <select
-          name="shop_time"
-          required
-          value={time}
-          onChange={(e) => setTime(e.target.value)}
-          aria-label="집에서 나가는 시간"
-          className="field"
-        >
-          <option value="" disabled>
-            시간 고르기
-          </option>
-          {times.map((t) => (
-            <option key={t} value={t}>
-              {timeLabel(t)}
-            </option>
-          ))}
-        </select>
+        {/* 기본 셀렉트 대신 직접 만든 목록 (펼친 모양을 앱에 맞추려고, 2026-12-20) */}
+        <TimeSelect name="shop_time" value={time} options={times} onChange={setTime} label="집에서 나가는 시간" />
         {!inCard && <p className="text-sm text-ink-3">나가기 30분 전에 점검을 알려 드려요.</p>}
       </section>
 
