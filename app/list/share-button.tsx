@@ -147,7 +147,7 @@ function copyOldWay(text: string): boolean {
   return ok;
 }
 
-// 가족에게 묻기 원형 버튼 (2026-12-21 사용자 결정): 글은 왼쪽, 오른쪽에 48px 주색 동그라미(흰 사람) + 오른쪽 아래 작은 + 표시.
+// 가족에게 묻기 원형 버튼 (2026-12-21 사용자 결정): 글은 왼쪽, 오른쪽에 48px 주색 동그라미(장바구니 친구 캐릭터) + 오른쪽 아래 작은 + 표시.
 // 글자가 없는 버튼이라 화면 읽기용 이름(aria-label)을 붙여요.
 function AskRound({ onClick }: { onClick: () => void }) {
   return (
@@ -156,14 +156,18 @@ function AskRound({ onClick }: { onClick: () => void }) {
       onClick={onClick}
       aria-label="가족에게 묻기"
       title="가족에게 묻기"
-      className="relative grid size-12 shrink-0 place-items-end overflow-visible rounded-full bg-brand text-paper transition-colors hover:bg-brand-hover"
+      className="relative grid size-12 shrink-0 place-items-center rounded-full bg-brand text-paper transition-colors hover:bg-brand-hover"
     >
-      <span aria-hidden className="grid size-12 place-items-end overflow-hidden rounded-full">
-        <svg viewBox="0 0 28 28" className="size-12" fill="currentColor">
-          <circle cx="14" cy="11.5" r="4.6" />
-          <path d="M5.5 28c0-5.4 3.9-8.8 8.5-8.8s8.5 3.4 8.5 8.8z" />
-        </svg>
-      </span>
+      {/* 장바구니 친구 캐릭터 (2026-12-21 사용자 결정, 시안 A): 흰 바구니에 웃는 얼굴 */}
+      <svg aria-hidden viewBox="0 0 48 48" className="size-12">
+        <path d="M16 19l4-7M32 19l-4-7" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" />
+        <path d="M10 19h28l-2.6 14a4 4 0 0 1-4 3.3H16.6a4 4 0 0 1-4-3.3z" fill="#fff" />
+        <circle cx="19" cy="26" r="1.8" fill="#001114" />
+        <circle cx="29" cy="26" r="1.8" fill="#001114" />
+        <path d="M20.5 30.5q3.5 2.6 7 0" stroke="#001114" strokeWidth="1.8" fill="none" strokeLinecap="round" />
+        <circle cx="15.5" cy="29.5" r="1.6" fill="#FFB3C1" />
+        <circle cx="32.5" cy="29.5" r="1.6" fill="#FFB3C1" />
+      </svg>
       <span aria-hidden className="absolute -right-0.5 -bottom-0.5 grid size-5 place-content-center rounded-full bg-ink text-paper ring-2 ring-paper">
         <svg viewBox="0 0 10 10" className="size-2.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
           <path d="M5 2v6M2 5h6" />
