@@ -28,7 +28,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="ko" className={`${suit.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
-        <header className="border-b border-line">
+        {/* 헤더는 위에 고정돼요 (2026-12-20). 스크롤해도 지금 화면 이름이 보여요. */}
+        <header className="sticky top-0 z-20 border-b border-line bg-paper/95 backdrop-blur-sm">
           <div className="mx-auto flex h-14 w-full max-w-md items-center px-5">
             {/* 지금 화면 이름을 보여 줘요. 주소를 읽어야 해서 Suspense로 감싸요 (Cache Components 규칙). */}
             <Suspense fallback={<Brand />}>

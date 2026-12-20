@@ -5,6 +5,7 @@
 import { useEffect, useOptimistic, useTransition, useState } from "react";
 import { setChecked } from "./check-actions";
 import { setRemoved } from "./remove-actions";
+import FinishButton from "./finish-button";
 
 export type ListItem = {
   id: string;
@@ -15,7 +16,7 @@ export type ListItem = {
 
 type Change = { type: "check"; id: string; checked: boolean } | { type: "remove"; id: string };
 
-export default function ItemList({ items }: { items: ListItem[] }) {
+export default function ItemList({ tripId, items }: { tripId: string; items: ListItem[] }) {
   const [optimistic, apply] = useOptimistic(items, (state, change: Change) =>
     change.type === "check"
       ? state.map((it) => (it.id === change.id ? { ...it, checked: change.checked } : it))
@@ -69,10 +70,9 @@ export default function ItemList({ items }: { items: ListItem[] }) {
   return (
     <div className="flex flex-col gap-2">
       {optimistic.length > 0 && (
+        // 담은 개수는 아래 고정 줄로 옮겼어요 (2026-12-20)
         <p className="row-head">
-          <span>
-            {optimistic.filter((it) => it.checked).length} / {optimistic.length} 담음
-          </span>
+          <span>물건</span>
           <span>넣은 사람</span>
         </p>
       )}
@@ -123,10 +123,10 @@ export default function ItemList({ items }: { items: ListItem[] }) {
         </ol>
       )}
       {removed && (
-        // 하단 탭 위에 떠요 (탭 높이 4.75rem + 여백). 화면 양옆 간격은 16px (2026-12-20)
+        // 하단 탭(63px + 아래 여백)과 장보기 완료 줄(65px) 위에 떠요. 화면 양옆 간격은 16px (2026-12-20)
         <div
           role="status"
-          className="fixed inset-x-4 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-20 mx-auto flex max-w-md items-center justify-between gap-3 rounded-[14px] bg-ink py-2 pr-2 pl-4 text-[0.9375rem] text-white"
+          className="fixed inset-x-4 bottom-[calc(8.5rem+max(0.5rem,env(safe-area-inset-bottom)))] z-20 mx-auto flex max-w-md items-center justify-between gap-3 rounded-[14px] bg-ink py-2 pr-2 pl-4 text-[0.9375rem] text-white"
         >
           <span className="min-w-0 break-words">{removed.name} 뺐어요</span>
           <button
@@ -139,6 +139,11 @@ export default function ItemList({ items }: { items: ListItem[] }) {
           </button>
         </div>
       )}
+      <FinishButton
+        tripId={tripId}
+        checkedCount={optimistic.filter((it) => it.checked).length}
+        total={optimistic.length}
+      />
     </div>
   );
 }

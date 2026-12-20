@@ -10,7 +10,6 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import ShareButton from "./share-button";
 import ItemList, { type ListItem } from "./item-list";
-import FinishButton from "./finish-button";
 import ManualForm from "./manual-form";
 import ListSkeleton from "./list-skeleton";
 import { PAGE_HINTS } from "../page-hints";
@@ -98,10 +97,10 @@ async function List({ searchParams }: { searchParams: PageProps<"/list">["search
         </p>
       )}
       {/* 비었을 때 안내도 ItemList가 보여 줘요 (마지막 물건을 빼도 '되돌리기'가 남게). */}
-      <ItemList items={items.map(({ id, name, source, checked }) => ({ id, name, source, checked }))} />
+      <ItemList tripId={trip.id} items={items.map(({ id, name, source, checked }) => ({ id, name, source, checked }))} />
       {/* 목록 아래는 두 묶음 (2026-12-20: 버튼이 다 같아 보여서 뭘 할지 몰랐어요)
           1) 빠진 물건 더하기 (하고 싶을 때만): 이름 적기 + 오른쪽 작은 링크 '자주 사는 물건에서 고르기'
-          2) 줄로 나눈 뒤 '장보기 완료' (FinishButton) */}
+          2) '장보기 완료'는 하단 탭 위 고정 줄로 옮겼어요 (ItemList → FinishButton) */}
       <ManualForm
         tripId={trip.id}
         aside={
@@ -116,7 +115,8 @@ async function List({ searchParams }: { searchParams: PageProps<"/list">["search
           </Link>
         }
       />
-      <FinishButton tripId={trip.id} uncheckedCount={items.filter((it) => !it.checked).length} />
+      {/* 맨 아래 내용이 '장보기 완료' 고정 줄에 가려지지 않게 빈자리 */}
+      <div aria-hidden className="h-16 flex-none" />
     </>
   );
 }

@@ -1,5 +1,8 @@
 "use client";
-// S10. 목록 맨 아래 "장보기 완료" 버튼
+// S10. "장보기 완료"
+// 2026-12-20: 목록 맨 아래 버튼 → 하단 탭 바로 위에 붙은 줄 "N / M 담음 + 진행 막대 + 장보기 완료".
+//   목록만 스크롤되고 이 줄은 늘 보여요. 다 담으면 버튼이 시안색으로 바뀌어요 (이제 끝내면 된다는 신호).
+//   체크할 때마다 바로 맞춰지도록 ItemList가 이 줄을 그려요 (누르자마자 바뀌는 숫자와 같아요).
 // 2026-12-16 추가: 아직 안 담은 물건이 있으면 바로 끝내지 않고 바텀시트로 한 번 물어봐요.
 // (못 산 물건은 다음 장보기로 넘어가지 않아서, 잊지 않게요.)
 // 바텀시트는 브라우저 기본 <dialog>를 써요: 뒤를 어둡게 하고, 뒤 화면을 못 누르게 하고, Esc로 닫혀요.
@@ -9,12 +12,16 @@ import { finishTrip, type FinishState } from "./finish-actions";
 
 export default function FinishButton({
   tripId,
-  uncheckedCount,
+  checkedCount,
+  total,
 }: {
   tripId: string;
-  // 체크 안 한 물건 수. 체크할 때마다 화면이 새로 읽어 와서 맞춰져요.
-  uncheckedCount: number;
+  // 담은(체크한) 물건 수와 전체 물건 수. 체크하자마자 바뀌어요.
+  checkedCount: number;
+  total: number;
 }) {
+  const uncheckedCount = total - checkedCount;
+  const allDone = total > 0 && uncheckedCount === 0;
   const [state, action, pending] = useActionState<FinishState>(
     () => finishTrip(tripId),
     null,
@@ -38,18 +45,37 @@ export default function FinishButton({
 
   return (
     <>
-      {/* 더하기와 섞이지 않게 줄로 나누고, 언제 누르는지 한 줄 (2026-12-20) */}
-      <form action={action} className="mt-3 flex flex-col gap-3 border-t border-line pt-6">
-        <p className="text-sm text-ink-2">다 샀으면 눌러요. 안 담은 물건이 있으면 한 번 더 물어봐요.</p>
-        {state?.error && !open && <p className="msg-error">{state.error}</p>}
-        <button
-          type={uncheckedCount > 0 ? "button" : "submit"}
-          onClick={uncheckedCount > 0 ? () => setAsking(true) : undefined}
-          disabled={pending}
-          className="btn-secondary"
-        >
-          {pending ? "끝내는 중…" : "장보기 완료"}
-        </button>
+      {/* 하단 탭 바로 위에 붙어요. 탭 높이 = 63px + 아래 여백 max(8px, 홈 막대 자리) */}
+      <form
+        action={action}
+        className="fixed inset-x-0 bottom-[calc(3.9375rem+max(0.5rem,env(safe-area-inset-bottom)))] z-10 border-t border-line bg-paper/95 backdrop-blur-sm"
+      >
+        <div className="mx-auto flex max-w-md flex-col gap-1.5 px-5 py-2.5">
+          {state?.error && !open && <p className="msg-error">{state.error}</p>}
+          <div className="flex items-center gap-4">
+            <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+              <p className="text-sm font-semibold" aria-live="polite">
+                {allDone ? "다 담았어요" : `${checkedCount} / ${total} 담음`}
+              </p>
+              <div aria-hidden className="h-1.5 overflow-hidden rounded-full bg-paper-2">
+                <div
+                  className="h-full rounded-full bg-ink transition-[width] duration-200"
+                  style={{ width: `${total ? (checkedCount / total) * 100 : 0}%` }}
+                />
+              </div>
+            </div>
+            <button
+              type={uncheckedCount > 0 ? "button" : "submit"}
+              onClick={uncheckedCount > 0 ? () => setAsking(true) : undefined}
+              disabled={pending}
+              className={`min-h-11 shrink-0 rounded-xl px-5 text-[0.9375rem] font-semibold text-ink transition-colors disabled:opacity-50 ${
+                allDone ? "bg-cyan hover:brightness-95" : "border border-ink bg-paper hover:bg-paper-2"
+              }`}
+            >
+              {pending ? "끝내는 중…" : "장보기 완료"}
+            </button>
+          </div>
+        </div>
       </form>
 
       <dialog
