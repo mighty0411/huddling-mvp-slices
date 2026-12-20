@@ -2,7 +2,8 @@
 // S6. "가족에게 묻기" 버튼 (D13)
 // - 휴대폰: 공유하기 창을 열어요 (여기서 카카오톡 고르기)
 // - 컴퓨터나 공유하기 창이 없는 기기: 링크 글자 + "링크 복사"
-// - 2026-12-20: 이미 보낸 장보기(shared)는 큰 버튼 대신 "가족에게 물어봤어요 · 다시 묻기" 한 줄로 작게 보여요.
+// - 2026-12-20: 장보기 목록(variant "card")에서는 목록과 섞이지 않게 회색 카드 하나로 묶어요.
+//   보내기 전: 제목 + 설명 한 줄 + 큰 버튼 / 보낸 뒤: "가족에게 물어봤어요" + 작은 '다시 묻기' 한 줄
 import { useState } from "react";
 import { markShared } from "./actions";
 
@@ -19,7 +20,8 @@ export default function ShareButton({
   // 이미 링크를 보냈는지 (shopping_trips.shared_at). 보냈으면 작은 '다시 묻기'로 보여요.
   shared?: boolean;
   // 점검 화면에서는 '장보기 목록 보기'가 주 버튼이라 테두리 버튼으로 써요.
-  variant?: "primary" | "secondary";
+  // 장보기 목록은 "card": 회색 카드 안에 묶어서 목록과 나눠 보여요.
+  variant?: "primary" | "secondary" | "card";
 }) {
   const [link, setLink] = useState<string | null>(null);
   const [copied, setCopied] = useState<"" | "ok" | "fail">("");
@@ -54,43 +56,65 @@ export default function ShareButton({
     }
   }
 
+  // 링크 글자 + 복사 (컴퓨터, 또는 공유하기 창이 없는 기기)
+  const linkBox = link && (
+    <div className={`flex flex-col gap-3 rounded-xl p-4 ${variant === "card" ? "bg-paper" : "bg-paper-2"}`}>
+      <p data-testid="share-link" className="break-all text-sm text-ink-2 select-all">
+        {link}
+      </p>
+      <button type="button" onClick={onCopy} className="btn-secondary">
+        링크 복사
+      </button>
+      {copied === "ok" && <p className="msg-success">복사했어요</p>}
+      {copied === "fail" && (
+        <p className="msg-error">복사하지 못했어요. 위 링크를 길게 눌러 복사해 주세요.</p>
+      )}
+    </div>
+  );
+
+  if (variant === "card") {
+    return (
+      <section aria-label="가족에게 묻기" className="flex flex-col gap-3 rounded-xl bg-paper-2 p-4">
+        {shared ? (
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex flex-col gap-0.5">
+              <p className="font-semibold">가족에게 물어봤어요</p>
+              <p className="text-sm text-ink-2">가족이 적은 물건은 &lsquo;가족&rsquo;으로 보여요.</p>
+            </div>
+            <button
+              type="button"
+              onClick={onAsk}
+              className="min-h-11 shrink-0 rounded-xl border border-ink bg-paper px-4 text-sm font-semibold text-ink transition-colors hover:bg-paper-2"
+            >
+              다시 묻기
+            </button>
+          </div>
+        ) : (
+          <>
+            <div className="flex flex-col gap-0.5">
+              <p className="font-semibold">가족에게 물어보기</p>
+              <p className="text-sm text-ink-2">링크를 보내면 가족이 필요한 걸 직접 적어요.</p>
+            </div>
+            <button type="button" onClick={onAsk} className="btn-primary">
+              가족에게 묻기
+            </button>
+          </>
+        )}
+        {linkBox}
+      </section>
+    );
+  }
+
   return (
     <div className="flex flex-col gap-2">
-      {shared ? (
-        <div className="flex items-center justify-between gap-3">
-          <p className="text-sm text-ink-3">가족에게 물어봤어요</p>
-          <button
-            type="button"
-            onClick={onAsk}
-            className="min-h-11 shrink-0 rounded-xl border border-ink px-4 text-sm font-semibold text-ink transition-colors hover:bg-paper-2"
-          >
-            다시 묻기
-          </button>
-        </div>
-      ) : (
-        <button
-          type="button"
-          onClick={onAsk}
-          className={variant === "primary" ? "btn-primary" : "btn-secondary"}
-        >
-          가족에게 묻기
-        </button>
-      )}
-
-      {link && (
-        <div className="panel">
-          <p data-testid="share-link" className="break-all text-sm text-ink-2 select-all">
-            {link}
-          </p>
-          <button type="button" onClick={onCopy} className="btn-secondary">
-            링크 복사
-          </button>
-          {copied === "ok" && <p className="msg-success">복사했어요</p>}
-          {copied === "fail" && (
-            <p className="msg-error">복사하지 못했어요. 위 링크를 길게 눌러 복사해 주세요.</p>
-          )}
-        </div>
-      )}
+      <button
+        type="button"
+        onClick={onAsk}
+        className={variant === "primary" ? "btn-primary" : "btn-secondary"}
+      >
+        가족에게 묻기
+      </button>
+      {linkBox}
     </div>
   );
 }

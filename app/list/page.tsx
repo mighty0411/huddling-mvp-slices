@@ -90,8 +90,8 @@ async function List({ searchParams }: { searchParams: PageProps<"/list">["search
 
   return (
     <>
-      {/* 링크를 이미 보냈으면 작은 '다시 묻기'로 보여 줘요 (2026-12-20). 마트에서는 체크가 주된 일이라서요. */}
-      <ShareButton tripId={trip.id} shareToken={trip.share_token} shared={!!trip.shared_at} />
+      {/* 가족에게 묻기는 회색 카드 하나로 묶어 목록과 나눠요. 보낸 뒤엔 한 줄로 작아져요 (2026-12-20). */}
+      <ShareButton tripId={trip.id} shareToken={trip.share_token} shared={!!trip.shared_at} variant="card" />
       {typeof added === "string" && /^\d+$/.test(added) && (
         <p role="status" className="msg-success">
           {added === "0" ? "고른 물건은 이미 목록에 있어요." : `${added}개를 목록에 더했어요.`}
