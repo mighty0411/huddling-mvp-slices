@@ -30,24 +30,22 @@ export default function CheckForm({ items }: { items: Item[] }) {
                 type="button"
                 aria-pressed={on}
                 onClick={() => toggle(item.id)}
+                // 2026-12-21 무드보드(세탁 카드): 칸은 늘 흰 카드. 고르면 주색 테두리(2px)로만 표시해요.
                 className={`flex min-h-13 w-full items-center gap-2 rounded-xl border px-3 text-left font-medium transition-colors ${
-                  on ? "border-brand bg-brand-soft text-ink" : "border-line bg-paper hover:bg-paper-2"
+                  on ? "border-brand bg-paper text-ink ring-1 ring-brand" : "border-line bg-paper hover:bg-paper-2"
                 }`}
               >
+                {/* 체크박스: 안 고름 = 연한 회색 칸 + 흰 체크(누르면 된다는 표시), 고름 = 주색 칸 + 흰 체크 */}
                 <span
                   aria-hidden
-                  className={`grid size-7 shrink-0 place-content-center rounded-lg border-2 ${
-                    on ? "border-brand bg-brand" : "border-ink/40"
-                  }`}
+                  className={`grid size-7 shrink-0 place-content-center rounded-lg transition-colors ${on ? "bg-brand" : "bg-line"}`}
                 >
-                  {on && (
-                    <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="#FFFFFF" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M3 8.5l3.2 3.2L13 4.8" />
-                    </svg>
-                  )}
+                  <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="#FFFFFF" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M3 8.5l3.2 3.2L13 4.8" />
+                  </svg>
                 </span>
                 {/* 물건 그림 28px (2026-12-21, 시안 B-1) */}
-                <ItemArt name={item.name} onCyan={on} />
+                <ItemArt name={item.name} />
                 <span className="min-w-0 break-words">{item.name}</span>
               </button>
               {on && <input type="hidden" name="item" value={item.id} />}
