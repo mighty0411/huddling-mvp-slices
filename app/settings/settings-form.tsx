@@ -95,19 +95,28 @@ export default function SettingsSection({ saved, today, itemCount }: { saved: Sa
 
       {/* 위 두 카드와 같은 회색 카드 (2026-12-20). 이 화면의 주 버튼(시안)은 '캘린더에 추가' 하나예요. */}
       <section className="panel">
-        <CardTitle n={3}>캘린더 알림</CardTitle>
-        <div className={`flex flex-col gap-3 ${CARD_INDENT}`}>
-          <p className="text-[0.9375rem] text-ink-2">
-            누르면 휴대폰 캘린더가 열려요. 매주 {WEEKDAYS[saved.weekday]} {timeLabel(alertTimeOf(saved.time))}에 점검을 알려 줘요.
-          </p>
-          {/* 누르면 캘린더 파일(.ics)을 받아요. 휴대폰에서는 "캘린더에 추가" 창이 떠요. */}
+        <div className="flex justify-between gap-3">
+          <div className="flex min-w-0 flex-col gap-3">
+            <CardTitle n={3}>캘린더 알림</CardTitle>
+            <div className={`flex flex-col gap-1.5 ${CARD_INDENT}`}>
+              <p className="text-xl font-bold tracking-[-0.02em]">{timeLabel(alertTimeOf(saved.time))}</p>
+              <p className="text-sm text-ink-2">매주 {WEEKDAYS[saved.weekday]} · 휴대폰 캘린더에 넣기</p>
+            </div>
+          </div>
+          {/* 누르면 캘린더 파일(.ics)을 받아요. 휴대폰에서는 "캘린더에 추가" 창이 떠요. (2026-12-20 ①②와 같은 아이콘 버튼) */}
           <a
             href="/settings/calendar"
-            className="btn-primary"
+            aria-label="캘린더에 추가"
+            className={EDIT_ICON_BUTTON}
             onClick={() => setCalendarHint(window.matchMedia("(pointer: coarse)").matches ? "phone" : "pc")}
           >
-            캘린더에 추가
+            <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <rect x="3" y="5" width="18" height="16" rx="2" />
+              <path d="M8 3v4M16 3v4M3 10h18M12 13v5M9.5 15.5h5" />
+            </svg>
           </a>
+        </div>
+        <div className={`flex flex-col gap-2 ${CARD_INDENT}`}>
           {calendarHint && (
             <p role="status" className="rounded-xl bg-paper px-4 py-3 text-[0.9375rem]">
               {calendarHint === "phone"
