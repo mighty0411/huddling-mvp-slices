@@ -159,10 +159,6 @@
   body:has(.page-tinted) {
     @apply bg-paper-2;
   }
-  body:has(.page-tinted) > div > header,
-  body:has(.page-tinted) header {
-    @apply border-transparent bg-paper-2/95;
-  }
   .page-tinted .panel {
     @apply bg-paper;
   }
@@ -204,4 +200,11 @@
   from {
     transform: translateY(100%);
   }
+}
+
+/* 회색 바탕 화면(장보기 목록·설정)의 맨 위 헤더도 회색으로 (2026-12-21). 헤더에 붙은 Tailwind 글자(bg-paper/95)보다 앞서도록
+   층(@layer) 밖에 둬요. */
+body:has(.page-tinted) header {
+  background-color: rgb(243 247 248 / 0.95);
+  border-color: transparent;
 }

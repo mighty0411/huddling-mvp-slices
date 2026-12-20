@@ -46,26 +46,39 @@ function useNewFamilyItem(pathname: string) {
   return hasNew;
 }
 
-const iconProps = {
+// 아이콘 (2026-12-21, 시안 2 · 토스식 활성): 지금 화면 탭은 아이콘을 잉크로 꽉 채우고(on),
+// 나머지는 회색 선(off). 색은 글자색(currentColor)을 따라가요.
+const line = {
   viewBox: "0 0 24 24",
   className: "size-6",
   fill: "none",
   stroke: "currentColor",
-  strokeWidth: 2,
+  strokeWidth: 1.8,
   strokeLinecap: "round" as const,
   strokeLinejoin: "round" as const,
   "aria-hidden": true,
 };
+const solid = { viewBox: "0 0 24 24", className: "size-6", "aria-hidden": true };
+const WHITE = { fill: "none", stroke: "#fff", strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+const GEAR =
+  "M10.3 2.5h3.4l.6 2.6 2 .9 2.3-1.4 2.4 2.4-1.4 2.3.9 2 2.6.6v3.4l-2.6.6-.9 2 1.4 2.3-2.4 2.4-2.3-1.4-2 .9-.6 2.6h-3.4l-.6-2.6-2-.9-2.3 1.4-2.4-2.4 1.4-2.3-.9-2-2.6-.6v-3.4l2.6-.6.9-2-1.4-2.3 2.4-2.4 2.3 1.4 2-.9z";
 
 const tabs = [
   {
     href: "/check",
     label: "점검",
     match: (p: string) => p === "/check",
-    icon: (
-      <svg {...iconProps}>
-        <rect x="4" y="4" width="16" height="16" rx="4" />
-        <path d="M8.5 12.5l2.5 2.5 4.5-5.5" />
+    // 동그라미 체크
+    on: (
+      <svg {...solid}>
+        <circle cx="12" cy="12" r="9.5" fill="currentColor" />
+        <path d="M7.8 12.2l2.8 2.8 5.6-6" strokeWidth={2.2} {...WHITE} />
+      </svg>
+    ),
+    off: (
+      <svg {...line}>
+        <circle cx="12" cy="12" r="9" />
+        <path d="M8 12.2l2.7 2.7 5.3-5.6" />
       </svg>
     ),
   },
@@ -73,10 +86,17 @@ const tabs = [
     href: "/list",
     label: "장보기 목록",
     match: (p: string) => p === "/list" || p.startsWith("/list/"),
-    icon: (
-      <svg {...iconProps}>
-        <path d="M9 6h11M9 12h11M9 18h11" />
-        <path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01" strokeWidth={3} />
+    // 체크 목록
+    on: (
+      <svg {...solid}>
+        <rect x="2.5" y="3" width="19" height="18" rx="4.5" fill="currentColor" />
+        <path d="M6.5 8.5l1.3 1.3 2.4-2.6M6.5 15l1.3 1.3 2.4-2.6M12.5 8.8H17.5M12.5 15.3H17.5" strokeWidth={1.9} {...WHITE} />
+      </svg>
+    ),
+    off: (
+      <svg {...line}>
+        <rect x="3" y="3.5" width="18" height="17" rx="4" />
+        <path d="M6.8 8.6l1.2 1.2 2.2-2.4M6.8 15l1.2 1.2 2.2-2.4M12.6 8.8h4.6M12.6 15.3h4.6" />
       </svg>
     ),
   },
@@ -85,11 +105,25 @@ const tabs = [
     label: "장보기 설정",
     // 자주 사는 물건(/items)도 장보기 설정 탭 안에 있어요.
     match: (p: string) => p.startsWith("/settings") || p === "/items",
-    icon: (
-      <svg {...iconProps}>
-        <path d="M4 7h10M18 7h2M4 17h2M10 17h10" />
-        <circle cx="16" cy="7" r="2" />
-        <circle cx="8" cy="17" r="2" />
+    // 장바구니 + 작은 톱니 (2026-12-21: 톱니만 있으면 '무엇의 설정'인지 안 보여서 장바구니와 묶었어요)
+    on: (
+      <svg {...solid}>
+        <path d="M2.5 9h15l-1.4 8a2.6 2.6 0 0 1-2.6 2.2H6.5A2.6 2.6 0 0 1 3.9 17z" fill="currentColor" />
+        <path d="M6.2 9l2.6-5M13.8 9l-2.6-5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" />
+        <g transform="translate(12.4 11.4) scale(0.5)">
+          <path d={GEAR} fill="currentColor" stroke="#fff" strokeWidth={3.2} strokeLinejoin="round" />
+          <circle cx="12" cy="12" r="3.4" fill="#fff" />
+        </g>
+      </svg>
+    ),
+    off: (
+      <svg {...line}>
+        <path d="M3 9.5h14l-1.3 7.4a2.4 2.4 0 0 1-2.4 2H6.7a2.4 2.4 0 0 1-2.4-2z" />
+        <path d="M6.5 9.5l2.4-4.8M13.5 9.5l-2.4-4.8" />
+        <g transform="translate(12.4 11.4) scale(0.5)">
+          <path d={GEAR} fill="#fff" strokeWidth={3.2} />
+          <circle cx="12" cy="12" r="3" fill="#fff" strokeWidth={3.2} />
+        </g>
       </svg>
     ),
   },
@@ -133,14 +167,8 @@ export default function BottomTabs() {
                       : "flex min-h-14 flex-col items-center justify-center gap-1 text-[0.75rem] font-medium text-ink-3"
                   }
                 >
-                  <span
-                    className={
-                      active
-                        ? "relative grid h-8 w-14 place-items-center rounded-full bg-brand-soft"
-                        : "relative grid h-8 w-14 place-items-center"
-                    }
-                  >
-                    {t.icon}
+                  <span className="relative grid h-8 w-14 place-items-center">
+                    {active ? t.on : t.off}
                     {/* 가족이 넣은 새 물건 점: 아이콘 오른쪽 위, 밝은 시스템 빨강(#FF3B30) + 흰 테두리 (2026-12-21) */}
                     {dot && (
                       <span aria-hidden className="absolute top-0.5 right-3.5 size-2.5 rounded-full border-2 border-paper bg-[#ff3b30]" />
