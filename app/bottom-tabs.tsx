@@ -7,6 +7,44 @@
 // - 가족 링크 화면(/f/...)에는 절대 보이지 않아요. 가족은 링크로 물건만 넣어요 (PRD 지킬 것 1).
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { createClient } from "@/lib/supabase/client";
+
+// 가족이 넣은 새 물건 점 (2026-12-21)
+// - 진행 중 장보기에 가족이 넣은 물건 중, 장보기 목록을 마지막으로 본 뒤에 들어온 게 있으면 탭에 빨간 점.
+// - '마지막으로 본 시각'은 이 휴대폰 브라우저에만 저장해요 (DB 변경 없음).
+// - 화면을 옮길 때마다 확인해요 (실시간은 아님).
+const SEEN_KEY = "list-seen-at";
+
+function useNewFamilyItem(pathname: string) {
+  const [hasNew, setHasNew] = useState(false);
+  useEffect(() => {
+    // 장보기 목록을 보고 있으면 '봤다'로 적어요. 이 탭에 있는 동안은 점을 그리지 않아요(아래 !active).
+    if (pathname === "/list" || pathname.startsWith("/list/")) {
+      localStorage.setItem(SEEN_KEY, new Date().toISOString());
+      return;
+    }
+    let cancelled = false;
+    (async () => {
+      const supabase = createClient();
+      const { data } = await supabase
+        .from("trip_items")
+        .select("created_at, shopping_trips!inner(status)")
+        .eq("source", "family")
+        .eq("shopping_trips.status", "open")
+        .order("created_at", { ascending: false })
+        .limit(1);
+      if (cancelled) return;
+      const latest = data?.[0]?.created_at;
+      const seen = localStorage.getItem(SEEN_KEY);
+      setHasNew(!!latest && (!seen || new Date(latest) > new Date(seen)));
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [pathname]);
+  return hasNew;
+}
 
 const iconProps = {
   viewBox: "0 0 24 24",
@@ -68,6 +106,7 @@ function isHidden(pathname: string) {
 
 export default function BottomTabs() {
   const pathname = usePathname();
+  const hasNewFamily = useNewFamilyItem(pathname);
   if (isHidden(pathname)) return null;
   // 물건 고르는 화면(점검, 장보기 중 더 고르기)에서만 봐요.
   const hideWhenPicking = pathname === "/check" || pathname === "/list/add" ? HIDE_WHEN_PICKING : "";
@@ -80,11 +119,13 @@ export default function BottomTabs() {
         <ul className="mx-auto grid max-w-md grid-cols-3 px-3 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
           {tabs.map((t) => {
             const active = t.match(pathname);
+            const dot = t.href === "/list" && hasNewFamily && !active;
             return (
               <li key={t.href}>
                 <Link
                   href={t.href}
                   aria-current={active ? "page" : undefined}
+                  aria-label={dot ? `${t.label}, 가족이 넣은 새 물건 있음` : undefined}
                   className={
                     active
                       ? "flex min-h-14 flex-col items-center justify-center gap-1 text-[0.75rem] font-bold text-ink"
@@ -94,11 +135,15 @@ export default function BottomTabs() {
                   <span
                     className={
                       active
-                        ? "grid h-8 w-14 place-items-center rounded-full bg-cyan"
-                        : "grid h-8 w-14 place-items-center"
+                        ? "relative grid h-8 w-14 place-items-center rounded-full bg-cyan"
+                        : "relative grid h-8 w-14 place-items-center"
                     }
                   >
                     {t.icon}
+                    {/* 가족이 넣은 새 물건 점: 아이콘 오른쪽 위, 시스템 빨강 8px + 흰 테두리 */}
+                    {dot && (
+                      <span aria-hidden className="absolute top-0.5 right-3.5 size-2.5 rounded-full border-2 border-paper bg-error" />
+                    )}
                   </span>
                   {t.label}
                 </Link>
