@@ -47,7 +47,7 @@ async function List({ searchParams }: { searchParams: PageProps<"/list">["search
   // 내 진행 중(open) 장보기와 그 물건을 함께 읽어요. 다른 사람 것은 RLS가 막아요.
   const { data: trips, error } = await supabase
     .from("shopping_trips")
-    .select("id, share_token, trip_items(id, name, source, checked, removed, created_at)")
+    .select("id, share_token, shared_at, trip_items(id, name, source, checked, removed, created_at)")
     .eq("status", "open")
     .limit(1);
 
@@ -88,7 +88,8 @@ async function List({ searchParams }: { searchParams: PageProps<"/list">["search
 
   return (
     <>
-      <ShareButton tripId={trip.id} shareToken={trip.share_token} />
+      {/* 링크를 이미 보냈으면 작은 '다시 묻기'로 보여 줘요 (2026-12-20). 마트에서는 체크가 주된 일이라서요. */}
+      <ShareButton tripId={trip.id} shareToken={trip.share_token} shared={!!trip.shared_at} />
       {typeof added === "string" && /^\d+$/.test(added) && (
         <p role="status" className="msg-success">
           {added === "0" ? "고른 물건은 이미 목록에 있어요." : `${added}개를 목록에 더했어요.`}
