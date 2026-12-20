@@ -57,7 +57,7 @@ export default function SettingsSection({ saved, today }: { saved: Saved; today:
   return (
     <>
       <section className="panel">
-        <p className="text-sm font-semibold text-ink-3">장보러 나가는 때</p>
+        <CardTitle n={2}>장보러 나가는 때</CardTitle>
         <p className="text-xl font-bold tracking-[-0.02em]" data-testid="schedule">
           {sentence}
         </p>
@@ -67,16 +67,18 @@ export default function SettingsSection({ saved, today }: { saved: Saved; today:
         </button>
       </section>
 
-      {/* 이미 정한 사람 화면에는 ①② 단계가 없어서 번호 없이 제목만 둬요 */}
-      <h2 className="text-[1.0625rem] font-bold">캘린더에 추가</h2>
-      <p className="-mt-2 text-[0.9375rem] text-ink-2">
-        누르면 휴대폰 캘린더가 열려요. 매주 {WEEKDAYS[saved.weekday]} {timeLabel(alertTimeOf(saved.time))}에 점검을 알려 줘요.
-      </p>
-      {/* 누르면 캘린더 파일(.ics)을 받아요. 휴대폰에서는 "캘린더에 추가" 창이 떠요. */}
-      <a href="/settings/calendar" className="btn-primary">
-        캘린더에 추가
-      </a>
-      <p className="text-sm text-ink-3">날을 바꿨다면 다시 추가하고, 캘린더에 남은 예전 일정은 지워 주세요.</p>
+      {/* 위 두 카드와 같은 회색 카드 (2026-12-20). 이 화면의 주 버튼(시안)은 '캘린더에 추가' 하나예요. */}
+      <section className="panel">
+        <CardTitle n={3}>캘린더 알림</CardTitle>
+        <p className="text-[0.9375rem] text-ink-2">
+          누르면 휴대폰 캘린더가 열려요. 매주 {WEEKDAYS[saved.weekday]} {timeLabel(alertTimeOf(saved.time))}에 점검을 알려 줘요.
+        </p>
+        {/* 누르면 캘린더 파일(.ics)을 받아요. 휴대폰에서는 "캘린더에 추가" 창이 떠요. */}
+        <a href="/settings/calendar" className="btn-primary">
+          캘린더에 추가
+        </a>
+        <p className="text-sm text-ink-3">날을 바꿨다면 다시 추가하고, 캘린더에 남은 예전 일정은 지워 주세요.</p>
+      </section>
       <p className="text-sm text-ink-2">
         정한 날이 아니어도 언제든{" "}
         <Link href="/check" className="underline">
@@ -195,6 +197,21 @@ function ScheduleForm({ today, saved, onSaved }: { today: string; saved: Saved; 
         }}
       />
     </form>
+  );
+}
+
+// 장보기 설정 카드 제목: 번호 + 이름 (2026-12-20). 1 물건 → 2 나가는 때 → 3 알림 순서로 읽혀요.
+// 아직 날을 안 정한 처음 화면은 아래 ①②③ 단계와 번호가 겹치지 않게 번호 없이 써요 (n 생략).
+export function CardTitle({ n, children }: { n?: number; children: React.ReactNode }) {
+  return (
+    <h2 className="flex items-center gap-2 text-sm font-semibold text-ink-2">
+      {n && (
+        <span aria-hidden className="grid size-5 place-content-center rounded-full bg-ink text-[0.6875rem] font-bold text-white">
+          {n}
+        </span>
+      )}
+      {children}
+    </h2>
   );
 }
 
