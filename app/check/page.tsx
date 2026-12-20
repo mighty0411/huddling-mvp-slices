@@ -90,9 +90,9 @@ async function Check() {
 
   return (
     <div className="flex flex-col gap-5" data-hide-tabs>
-      {/* 안내 한 줄 + 오른쪽에 '자주 사는 물건 수정' (2026-12-20: 물건 칸 아래에서 위로 옮김. 훑기 전에 보여야 해서) */}
-      <div className="flex items-center justify-between gap-3">
-        <p className="lead">떨어진 물건을 눌러 주세요.</p>
+      {/* 오른쪽에 '자주 사는 물건 수정' (2026-12-20: 물건 칸 아래에서 위로 옮김. 훑기 전에 보여야 해서) */}
+      {/* 할 일 안내("장보기 전에 떨어진 물건을 골라요.")는 헤더에 있어요 (2026-12-20). 여기엔 수정 링크만 오른쪽에 둬요. */}
+      <div className="flex items-center justify-end gap-3">
         <Link
           href="/items"
           className="-my-1 inline-flex min-h-11 shrink-0 items-center gap-1 text-sm font-semibold text-ink-2 underline underline-offset-4 transition-colors hover:text-ink"

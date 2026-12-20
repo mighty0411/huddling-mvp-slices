@@ -69,7 +69,7 @@ async function Add() {
 
   return (
     <div className="flex flex-col gap-5" data-hide-tabs>
-      <p className="lead">이번 장보기에 더 살 것을 골라요.</p>
+      {/* 할 일 안내("이번 장보기에 더 살 것을 골라요.")는 헤더에 있어요 (2026-12-20). */}
       <AddForm items={items as { id: string; name: string }[]} inList={inList} />
     </div>
   );
