@@ -143,22 +143,13 @@ function copyOldWay(text: string): boolean {
   return ok;
 }
 
-// 가족에게 묻기 원형 그림 (2026-12-21 사용자 결정): 48px 동그라미(오즈 캐릭터 미소 그림) + 오른쪽 아래 작은 + 표시.
-// 누르는 건 카드 전체 버튼이라, 이건 그림만 보여 줘요.
+// 가족에게 묻기 원형 그림 (2026-12-21 사용자 결정, 시안 ③): 48px 회색 점선 원 + 가운데 +.
+// "비어 있는 가족 자리에 사람을 더한다"는 뜻. 누르는 건 카드 전체 버튼이라, 이건 그림만 보여 줘요.
 function AskRound() {
   return (
-    <span
-      aria-hidden
-      className="relative grid size-12 shrink-0 place-items-center rounded-full bg-paper-2 ring-2 ring-transparent"
-    >
-      {/* 오즈 캐릭터 미소 (2026-12-21 사용자 제공 그림, public/oz-smile-2.webp 144px) */}
-      {/* eslint-disable-next-line @next/next/no-img-element -- 48px 작은 그림 하나라 next/image 없이 써요 */}
-      <img src="/oz-smile-2.webp" alt="" width={48} height={48} className="size-12 rounded-full object-cover" />
-      <span aria-hidden className="absolute -right-0.5 -bottom-0.5 grid size-5 place-content-center rounded-full bg-ink text-paper ring-2 ring-paper">
-        <svg viewBox="0 0 10 10" className="size-2.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
-          <path d="M5 2v6M2 5h6" />
-        </svg>
-      </span>
-    </span>
+    <svg aria-hidden viewBox="0 0 48 48" className="size-12 shrink-0">
+      <circle cx="24" cy="24" r="22.5" fill="none" stroke="#A1A6B3" strokeWidth="1.6" strokeDasharray="4 3.5" />
+      <path d="M24 16.5v15M16.5 24h15" stroke="#6B7080" strokeWidth="2" strokeLinecap="round" />
+    </svg>
   );
 }
