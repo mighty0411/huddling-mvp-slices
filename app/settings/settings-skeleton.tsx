@@ -24,10 +24,12 @@ export default function SettingsSkeleton() {
         장보기 설정을 불러오는 중이에요
       </p>
       <div aria-hidden className="flex flex-col gap-5 motion-safe:animate-pulse">
-        {/* 자주 사는 물건 · 장보러 나가는 때 · 캘린더 알림 */}
-        <CardBone height="h-[126px]" lines={["w-16", "w-44"]} icon />
-        <CardBone height="h-[126px]" lines={["w-48", "w-36"]} icon />
-        <CardBone height="h-[178px]" lines={["w-32", "w-40", "w-full"]} icon />
+        {/* 자주 사는 물건 · 장보러 나가는 때 · 캘린더 알림 (카드 사이 12px, 진짜 화면과 같게) */}
+        <div className="flex flex-col gap-3">
+          <CardBone height="h-[126px]" lines={["w-16", "w-44"]} icon />
+          <CardBone height="h-[126px]" lines={["w-48", "w-36"]} icon />
+          <CardBone height="h-[178px]" lines={["w-32", "w-40", "w-full"]} icon />
+        </div>
         {/* 안내 한 줄 */}
         <span className="h-4 w-52 rounded-full bg-paper-2" />
       </div>

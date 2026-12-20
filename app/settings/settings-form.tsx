@@ -74,6 +74,8 @@ export default function SettingsSection({ saved, today, itemCount }: { saved: Sa
   const calendarState = !addedFor ? "none" : addedFor === calendarKey(saved.weekday, saved.time) ? "added" : "changed";
   return (
     <>
+      {/* 카드 3개는 한 흐름이라 가이드의 '요소 사이' 12px로 붙여요 (2026-12-20). 화면 틀의 20px보다 좁게 */}
+      <div className="flex flex-col gap-3">
       {itemsCard}
       {changing ? (
         // 연필을 누르면 ② 카드가 그 자리에서 펼쳐져요 (2026-12-20). ①③ 카드는 그대로 보여요.
@@ -142,6 +144,7 @@ export default function SettingsSection({ saved, today, itemCount }: { saved: Sa
           {!calendarHint && <CalendarStatus state={calendarState} />}
         </div>
       </section>
+      </div>
       <p className="text-sm text-ink-2">
         정한 날이 아니어도 언제든{" "}
         <Link href="/check" className="underline">
