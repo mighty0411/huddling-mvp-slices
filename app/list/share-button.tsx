@@ -96,7 +96,7 @@ export default function ShareButton({
         <button
           type="button"
           onClick={onAsk}
-          className="group -m-2 flex items-center justify-between gap-3 rounded-lg p-2 text-left transition-colors hover:bg-paper-2"
+          className="group -m-4 flex items-center justify-between gap-3 rounded-xl p-4 text-left transition-colors hover:bg-paper-2"
         >
           <span className="flex min-w-0 flex-col gap-0.5">
             <span className="font-semibold">{shared ? "가족에게 물어봤어요" : "가족에게 물어보기"}</span>
@@ -154,7 +154,7 @@ function AskRound() {
       {/* 오즈 캐릭터 미소 (2026-12-21 사용자 제공 그림, public/oz-smile-2.webp 144px) */}
       {/* eslint-disable-next-line @next/next/no-img-element -- 48px 작은 그림 하나라 next/image 없이 써요 */}
       <img src="/oz-smile-2.webp" alt="" width={48} height={48} className="size-12 rounded-full object-cover" />
-      <span aria-hidden className="absolute -right-0.5 -bottom-0.5 grid size-5 place-content-center rounded-full bg-ink text-paper ring-2 ring-paper">
+      <span aria-hidden className="absolute -right-0.5 -bottom-0.5 grid size-5 place-content-center rounded-full bg-ink text-paper ring-2 ring-paper transition-shadow group-hover:ring-paper-2">
         <svg viewBox="0 0 10 10" className="size-2.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
           <path d="M5 2v6M2 5h6" />
         </svg>
