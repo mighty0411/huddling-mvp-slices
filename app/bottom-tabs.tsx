@@ -61,31 +61,6 @@ const line = {
 const solid = { viewBox: "0 0 24 24", className: "size-6", "aria-hidden": true };
 const WHITE = { fill: "none", stroke: "#fff", strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
 
-// 장보기 설정 아이콘의 작은 톱니 (2026-12-21): 큰 톱니를 줄이면 이가 뭉개져서, 작은 크기용으로 따로 그려요.
-// 가운데 (18, 17) · 몸통 반지름 3.2 · 이 6개(길이 1.9). 뒤에 흰 테두리를 깔아 장바구니와 떨어져 보이게 해요.
-const TEETH = [0, 60, 120, 180, 240, 300].map((deg) => {
-  const r = (deg * Math.PI) / 180;
-  const [dx, dy] = [Math.sin(r), -Math.cos(r)];
-  return { x1: 18 + dx * 3, y1: 17 + dy * 3, x2: 18 + dx * 4.9, y2: 17 + dy * 4.9 };
-});
-function SmallGear({ solid }: { solid: boolean }) {
-  return (
-    <g strokeLinecap="round">
-      {/* 흰 테두리 (장바구니와 사이 띄우기) */}
-      <circle cx="18" cy="17" r="4.6" fill="#fff" />
-      {TEETH.map((t, i) => (
-        <line key={`h${i}`} {...t} stroke="#fff" strokeWidth={4.4} />
-      ))}
-      {/* 톱니 */}
-      {TEETH.map((t, i) => (
-        <line key={i} {...t} stroke="currentColor" strokeWidth={2.2} />
-      ))}
-      <circle cx="18" cy="17" r="3.2" fill={solid ? "currentColor" : "#fff"} stroke="currentColor" strokeWidth={1.8} />
-      <circle cx="18" cy="17" r="1.1" fill={solid ? "#fff" : "currentColor"} />
-    </g>
-  );
-}
-
 const tabs = [
   {
     href: "/check",
@@ -128,19 +103,22 @@ const tabs = [
     label: "장보기 설정",
     // 자주 사는 물건(/items)도 장보기 설정 탭 안에 있어요.
     match: (p: string) => p.startsWith("/settings") || p === "/items",
-    // 장바구니 + 작은 톱니 (2026-12-21: 톱니만 있으면 '무엇의 설정'인지 안 보여서 장바구니와 묶었어요)
+    // 조절 막대 (2026-12-21): 톱니는 작게 그리면 뭉쳐 보여서, 작은 크기에서도 또렷한 조절 막대로.
+    // 장보기 목록과 같은 둥근 네모 틀이라 세 아이콘이 한 가족처럼 보여요.
     on: (
       <svg {...solid}>
-        <path d="M2.5 9h15l-1.4 8a2.6 2.6 0 0 1-2.6 2.2H6.5A2.6 2.6 0 0 1 3.9 17z" fill="currentColor" />
-        <path d="M6.2 9l2.6-5M13.8 9l-2.6-5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" />
-        <SmallGear solid />
+        <rect x="2.5" y="3" width="19" height="18" rx="4.5" fill="currentColor" />
+        <path d="M6.5 9h11M6.5 15h11" strokeWidth={1.9} {...WHITE} />
+        <circle cx="14.5" cy="9" r="2.1" fill="currentColor" stroke="#fff" strokeWidth={1.9} />
+        <circle cx="9.5" cy="15" r="2.1" fill="currentColor" stroke="#fff" strokeWidth={1.9} />
       </svg>
     ),
     off: (
       <svg {...line}>
-        <path d="M3 9.5h14l-1.3 7.4a2.4 2.4 0 0 1-2.4 2H6.7a2.4 2.4 0 0 1-2.4-2z" />
-        <path d="M6.5 9.5l2.4-4.8M13.5 9.5l-2.4-4.8" />
-        <SmallGear solid={false} />
+        <rect x="3" y="3.5" width="18" height="17" rx="4" />
+        <path d="M6.8 9h10.4M6.8 15h10.4" />
+        <circle cx="14.5" cy="9" r="2" fill="#fff" />
+        <circle cx="9.5" cy="15" r="2" fill="#fff" />
       </svg>
     ),
   },
