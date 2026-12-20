@@ -11,11 +11,11 @@ export const ALERT_TIMES = Array.from({ length: 36 }, (_, i) => {
   return `${String(Math.floor(mins / 60)).padStart(2, "0")}:${mins % 60 === 0 ? "00" : "30"}`;
 });
 
-// "10:00:00" 또는 "10:00" → "오전 10시", "12:30" → "낮 12시 30분", "14:00" → "오후 2시"
+// "10:00:00" 또는 "10:00" → "오전 10시", "12:30" → "오후 12시 30분", "14:00" → "오후 2시"
+// 2026-12-21: 낮 12시 → 오후 12시 (목록에서 낮·오후가 섞여 보여서 오전·오후 두 가지로만)
 export function timeLabel(time: string): string {
   const [h, m] = time.split(":").map(Number);
   const tail = m ? ` ${m}분` : "";
-  if (h === 12) return `낮 12시${tail}`;
   const ampm = h < 12 ? "오전" : "오후";
   const hour12 = h % 12 === 0 ? 12 : h % 12;
   return `${ampm} ${hour12}시${tail}`;
