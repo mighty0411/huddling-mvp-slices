@@ -92,24 +92,20 @@ export default function ShareButton({
   if (variant === "card") {
     return (
       <section aria-label="가족에게 묻기" className="flex flex-col gap-3 rounded-xl bg-paper p-4">
-        {shared ? (
-          // 글은 왼쪽, 버튼은 오른쪽. 버튼 안 왼쪽에 프로필 이미지 (2026-12-20)
-          <div className="flex items-center justify-between gap-3">
-            <div className="flex min-w-0 flex-col gap-0.5">
-              <p className="font-semibold">가족에게 물어봤어요</p>
-              <p className="text-sm text-ink-2">가족이 적으면 &lsquo;가족&rsquo;으로 보여요.</p>
-            </div>
-            <AskRound onClick={onAsk} />
-          </div>
-        ) : (
-          <div className="flex items-center justify-between gap-3">
-            <div className="flex min-w-0 flex-col gap-0.5">
-              <p className="font-semibold">가족에게 물어보기</p>
-              <p className="text-sm text-ink-2">링크를 보내면 가족이 필요한 걸 직접 적어요.</p>
-            </div>
-            <AskRound onClick={onAsk} />
-          </div>
-        )}
+        {/* 카드 전체가 버튼 (2026-12-21 사용자 결정): 글을 눌러도, 오즈를 눌러도 링크를 복사해요 */}
+        <button
+          type="button"
+          onClick={onAsk}
+          className="group -m-2 flex items-center justify-between gap-3 rounded-lg p-2 text-left transition-colors hover:bg-paper-2"
+        >
+          <span className="flex min-w-0 flex-col gap-0.5">
+            <span className="font-semibold">{shared ? "가족에게 물어봤어요" : "가족에게 물어보기"}</span>
+            <span className="text-sm text-ink-2">
+              {shared ? "가족이 적으면 ‘가족’으로 보여요. 누르면 링크를 다시 복사해요." : "링크를 보내면 가족이 필요한 걸 직접 적어요."}
+            </span>
+          </span>
+          <AskRound />
+        </button>
         {linkBox}
       </section>
     );
@@ -147,16 +143,13 @@ function copyOldWay(text: string): boolean {
   return ok;
 }
 
-// 가족에게 묻기 원형 버튼 (2026-12-21 사용자 결정): 글은 왼쪽, 오른쪽에 48px 동그라미(오즈 캐릭터 미소 그림) + 오른쪽 아래 작은 + 표시.
-// 글자가 없는 버튼이라 화면 읽기용 이름(aria-label)을 붙여요.
-function AskRound({ onClick }: { onClick: () => void }) {
+// 가족에게 묻기 원형 그림 (2026-12-21 사용자 결정): 48px 동그라미(오즈 캐릭터 미소 그림) + 오른쪽 아래 작은 + 표시.
+// 누르는 건 카드 전체 버튼이라, 이건 그림만 보여 줘요.
+function AskRound() {
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-label="가족에게 묻기"
-      title="가족에게 묻기"
-      className="relative grid size-12 shrink-0 place-items-center rounded-full bg-paper-2 ring-2 ring-transparent transition-shadow hover:ring-brand"
+    <span
+      aria-hidden
+      className="relative grid size-12 shrink-0 place-items-center rounded-full bg-paper-2 ring-2 ring-transparent transition-shadow group-hover:ring-brand"
     >
       {/* 오즈 캐릭터 미소 (2026-12-21 사용자 제공 그림, public/oz-smile-2.webp 144px) */}
       {/* eslint-disable-next-line @next/next/no-img-element -- 48px 작은 그림 하나라 next/image 없이 써요 */}
@@ -166,6 +159,6 @@ function AskRound({ onClick }: { onClick: () => void }) {
           <path d="M5 2v6M2 5h6" />
         </svg>
       </span>
-    </button>
+    </span>
   );
 }
