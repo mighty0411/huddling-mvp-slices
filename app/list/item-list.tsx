@@ -126,7 +126,7 @@ export default function ItemList({ tripId, items }: { tripId: string; items: Lis
         // 하단 탭(63px + 아래 여백)과 장보기 완료 줄(65px) 위에 떠요. 화면 양옆 간격은 16px (2026-12-20)
         <div
           role="status"
-          className="fixed inset-x-4 bottom-[calc(8.75rem+max(0.5rem,env(safe-area-inset-bottom)))] z-20 mx-auto flex max-w-md items-center justify-between gap-3 rounded-[14px] bg-ink py-2 pr-2 pl-4 text-[0.9375rem] text-white"
+          className="fixed inset-x-4 bottom-[calc(8.75rem+max(0.5rem,env(safe-area-inset-bottom)))] z-20 mx-auto flex max-w-md items-center justify-between gap-3 rounded-[14px] bg-ink/90 py-2 pr-2 pl-4 text-[0.9375rem] text-white"
         >
           <span className="min-w-0 break-words">{removed.name} 뺐어요</span>
           <button
