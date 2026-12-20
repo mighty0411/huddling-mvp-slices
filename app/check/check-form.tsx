@@ -2,6 +2,7 @@
 // S5. 훑기 화면: 누르면 고르고, 다시 누르면 풀어요. 처음엔 모두 선택 안 된 상태예요 (D10).
 import { useActionState, useState } from "react";
 import { completeCheck } from "./actions";
+import ItemArt from "../item-art";
 
 type Item = { id: string; name: string };
 
@@ -29,7 +30,7 @@ export default function CheckForm({ items }: { items: Item[] }) {
                 type="button"
                 aria-pressed={on}
                 onClick={() => toggle(item.id)}
-                className={`flex min-h-13 w-full items-center gap-2.5 rounded-xl border px-3.5 text-left font-medium transition-colors ${
+                className={`flex min-h-13 w-full items-center gap-2 rounded-xl border px-3 text-left font-medium transition-colors ${
                   on ? "border-ink bg-cyan text-ink" : "border-line bg-paper hover:bg-paper-2"
                 }`}
               >
@@ -45,6 +46,8 @@ export default function CheckForm({ items }: { items: Item[] }) {
                     </svg>
                   )}
                 </span>
+                {/* 물건 그림 28px (2026-12-21, 시안 B-1) */}
+                <ItemArt name={item.name} onCyan={on} />
                 <span className="min-w-0 break-words">{item.name}</span>
               </button>
               {on && <input type="hidden" name="item" value={item.id} />}
