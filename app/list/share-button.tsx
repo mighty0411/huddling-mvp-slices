@@ -5,7 +5,7 @@
 //   (2026-12-20: 주소 글자는 읽을 일이 없고 목록을 여는 열쇠라 숨겨요. 복사가 막혔을 때만 주소를 보여 줘요.)
 // - 2026-12-20: 장보기 목록(variant "card")에서는 목록과 섞이지 않게 회색 카드 하나로 묶어요.
 //   보내기 전: 제목 + 설명 한 줄 + 큰 버튼 / 보낸 뒤: "가족에게 물어봤어요" + 작은 '가족에게 묻기' 한 줄
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { markShared } from "./actions";
 
 const MESSAGE = "이번에 장 보러 가요. 뭐 사 올까요? 👉";
@@ -16,6 +16,7 @@ export default function ShareButton({
   variant = "primary",
   shared = false,
   cardButton = "primary",
+  toastAbove = "bar",
 }: {
   tripId: string;
   shareToken: string;
@@ -26,10 +27,19 @@ export default function ShareButton({
   variant?: "primary" | "secondary" | "card";
   // 카드 안 '가족에게 묻기' 버튼 모양. 점검 요약은 '장보기 목록 보기'가 시안이라 테두리 버튼으로 써요 (2026-12-20).
   cardButton?: "primary" | "secondary";
+  // 복사 토스트 높이. 장보기 목록은 아래 '장보기 완료' 줄 위, 점검 화면은 하단 탭 바로 위 (2026-12-20).
+  toastAbove?: "bar" | "tabs";
 }) {
   // 복사 결과. 실패했을 때만 주소(link)를 보여 줘서 직접 복사하게 해요.
   const [copied, setCopied] = useState<"" | "ok" | "fail">("");
   const [link, setLink] = useState<string | null>(null);
+
+  // 복사 성공 안내는 토스트로 3초 보여 주고 사라져요 (빼기 '취소' 토스트와 같은 모양).
+  useEffect(() => {
+    if (copied !== "ok") return;
+    const t = setTimeout(() => setCopied(""), 3000);
+    return () => clearTimeout(t);
+  }, [copied]);
 
   async function copyLink(url: string) {
     const text = `${MESSAGE} ${url}`;
@@ -69,7 +79,14 @@ export default function ShareButton({
   // 복사 결과 안내. 실패했을 때만 주소를 보여 줘요.
   const linkBox =
     copied === "ok" ? (
-      <p role="status" className="msg-success">
+      <p
+        role="status"
+        className={`fixed inset-x-4 z-20 mx-auto max-w-md rounded-[14px] bg-ink px-4 py-3 text-[0.9375rem] text-white ${
+          toastAbove === "bar"
+            ? "bottom-[calc(8.5rem+max(0.5rem,env(safe-area-inset-bottom)))]"
+            : "bottom-[calc(4.9375rem+max(0.5rem,env(safe-area-inset-bottom)))]"
+        }`}
+      >
         링크를 복사했어요. 카톡에 붙여 넣어 보내세요.
       </p>
     ) : copied === "fail" && link ? (

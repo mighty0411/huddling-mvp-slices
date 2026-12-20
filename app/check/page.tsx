@@ -179,6 +179,7 @@ function AlreadyChecked({ trip }: { trip: OpenTrip }) {
         shared={!!trip.shared_at}
         variant="card"
         cardButton="secondary"
+        toastAbove="tabs"
       />
 
       <p className="text-[0.8125rem] text-ink-3">
