@@ -35,10 +35,10 @@ export default function CheckForm({ items }: { items: Item[] }) {
                   on ? "border-brand bg-paper text-ink ring-1 ring-brand" : "border-line bg-paper hover:bg-paper-2"
                 }`}
               >
-                {/* 체크박스: 안 고름 = 연한 회색 칸 + 흰 체크(누르면 된다는 표시), 고름 = 주색 칸 + 흰 체크 */}
+                {/* 체크박스: 안 고름 = 아주 연한 회색 칸(#EAF0F1, 2026-12-21 너무 잘 보여서 연하게) + 흰 체크, 고름 = 주색 칸 + 흰 체크 */}
                 <span
                   aria-hidden
-                  className={`grid size-7 shrink-0 place-content-center rounded-lg transition-colors ${on ? "bg-brand" : "bg-line"}`}
+                  className={`grid size-7 shrink-0 place-content-center rounded-lg transition-colors ${on ? "bg-brand" : "bg-[#eaf0f1]"}`}
                 >
                   <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="#FFFFFF" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M3 8.5l3.2 3.2L13 4.8" />
