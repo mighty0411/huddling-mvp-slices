@@ -1,4 +1,6 @@
 "use client";
+
+import ItemArt from "../../item-art";
 // 자주 사는 물건 고르기 칸 (점검 화면 check-form.tsx와 같은 모양)
 // 이미 목록에 있는 물건은 누를 수 없고 '목록에 있음'으로 보여요.
 import { useActionState, useState } from "react";
@@ -34,18 +36,19 @@ export default function AddForm({ items, inList }: { items: Item[]; inList: stri
                 disabled={have}
                 aria-pressed={on}
                 onClick={() => toggle(item.id)}
-                className={`flex min-h-13 w-full items-center gap-2.5 rounded-xl border px-3.5 text-left font-medium transition-colors ${
+                // 2026-12-21: 점검 칸과 같은 모양 (흰 카드, 고르면 주색 테두리, 동그라미 체크, 물건 그림)
+                className={`flex min-h-13 w-full items-center gap-2 rounded-xl border px-3 text-left font-medium transition-colors ${
                   have
                     ? "cursor-not-allowed border-line bg-paper-2 text-ink-3"
                     : on
-                      ? "border-brand bg-brand-soft text-ink"
+                      ? "border-brand bg-paper text-ink ring-1 ring-brand"
                       : "border-line bg-paper hover:bg-paper-2"
                 }`}
               >
                 <span
                   aria-hidden
-                  className={`grid size-7 shrink-0 place-content-center rounded-lg border-2 ${
-                    have ? "border-ink/20 bg-ink/20" : on ? "border-brand bg-brand" : "border-ink/40"
+                  className={`grid size-7 shrink-0 place-content-center rounded-full border-2 transition-colors ${
+                    have ? "border-transparent bg-disabled" : on ? "border-brand bg-brand" : "border-line bg-paper"
                   }`}
                 >
                   {(on || have) && (
@@ -54,6 +57,7 @@ export default function AddForm({ items, inList }: { items: Item[]; inList: stri
                     </svg>
                   )}
                 </span>
+                <ItemArt name={item.name} />
                 {/* 칸이 좁아서 '목록에 있음'은 이름 아래 줄에 둬요 (이름이 중간에 끊기지 않게) */}
                 <span className="flex min-w-0 flex-1 flex-col py-1.5">
                   <span className="break-words">{item.name}</span>

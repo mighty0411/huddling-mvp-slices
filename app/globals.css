@@ -177,7 +177,7 @@
 
   /* 체크 칸: 크게, 체크하면 주색 바탕 + 흰 체크 표시 (2026-12-21) */
   .check-box {
-    @apply size-7 shrink-0 cursor-pointer appearance-none rounded-lg border-2 border-ink/70 bg-paper bg-center bg-no-repeat;
+    @apply size-7 shrink-0 cursor-pointer appearance-none rounded-full border-2 border-line bg-paper bg-center bg-no-repeat; /* 2026-12-21 점검 화면과 같은 동그라미 */
     background-size: 16px 16px;
     transition: background-color 150ms, border-color 150ms;
   }

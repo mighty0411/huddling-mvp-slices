@@ -6,6 +6,7 @@ import { useEffect, useOptimistic, useTransition, useState } from "react";
 import { setChecked } from "./check-actions";
 import { setRemoved } from "./remove-actions";
 import FinishButton from "./finish-button";
+import ItemArt from "../item-art";
 
 export type ListItem = {
   id: string;
@@ -95,6 +96,7 @@ export default function ItemList({ tripId, items }: { tripId: string; items: Lis
                       onChange={() => toggle(item)}
                       className="check-box"
                     />
+                    <ItemArt name={item.name} />
                     <span
                       className={`min-w-0 flex-1 break-words ${
                         item.checked ? "text-ink-3 line-through decoration-ink-3" : "font-medium"
