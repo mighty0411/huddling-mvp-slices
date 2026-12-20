@@ -158,9 +158,9 @@ function AskRound({ onClick }: { onClick: () => void }) {
       title="가족에게 묻기"
       className="relative grid size-12 shrink-0 place-items-center rounded-full bg-paper-2 ring-2 ring-transparent transition-shadow hover:ring-brand"
     >
-      {/* 오즈 캐릭터 미소 (2026-12-21 사용자 제공 그림, public/oz-smile.webp 144px) */}
+      {/* 오즈 캐릭터 미소 (2026-12-21 사용자 제공 그림, public/oz-smile-2.webp 144px) */}
       {/* eslint-disable-next-line @next/next/no-img-element -- 48px 작은 그림 하나라 next/image 없이 써요 */}
-      <img src="/oz-smile.webp" alt="" width={48} height={48} className="size-12 rounded-full object-cover" />
+      <img src="/oz-smile-2.webp" alt="" width={48} height={48} className="size-12 rounded-full object-cover" />
       <span aria-hidden className="absolute -right-0.5 -bottom-0.5 grid size-5 place-content-center rounded-full bg-ink text-paper ring-2 ring-paper">
         <svg viewBox="0 0 10 10" className="size-2.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
           <path d="M5 2v6M2 5h6" />
