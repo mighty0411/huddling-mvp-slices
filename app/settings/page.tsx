@@ -5,7 +5,7 @@ import { Suspense } from "react";
 import { PAGE_HINTS } from "@/app/page-hints";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
-import SettingsSection, { CardTitle } from "./settings-form";
+import SettingsSection from "./settings-form";
 import { todayInSeoul } from "./schedule";
 import SettingsSkeleton from "./settings-skeleton";
 
@@ -53,16 +53,8 @@ async function Settings() {
   // 오늘 날짜는 한국 날짜로 서버에서 정해서 넘겨요 (화면과 서버가 같은 날을 보게).
   return (
     <>
-      {/* 자주 사는 물건 카드는 맨 위 (2026-12-16 맨 위로, 2026-12-20 다른 두 카드와 같은 회색 카드로). */}
-      <section className="panel">
-        <CardTitle n={setting ? 1 : undefined}>자주 사는 물건</CardTitle>
-        <p className="text-xl font-bold tracking-[-0.02em]">{itemCount ?? 0}개</p>
-        <p className="-mt-1.5 text-sm text-ink-2">점검 때 이 물건들을 훑어봐요.</p>
-        <Link href="/items" className="btn-secondary">
-          바꾸기
-        </Link>
-      </section>
       <SettingsSection
+        itemCount={itemCount ?? 0}
         today={todayInSeoul()}
         saved={setting ? { weekday: setting.weekday, time: setting.shop_time, startDate: setting.start_date } : null}
       />

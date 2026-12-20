@@ -24,12 +24,30 @@ import {
 
 type Saved = { weekday: number; time: string; startDate: string | null } | null;
 
-export default function SettingsSection({ saved, today }: { saved: Saved; today: string }) {
+export default function SettingsSection({ saved, today, itemCount }: { saved: Saved; today: string; itemCount: number }) {
   const [changing, setChanging] = useState(false);
+
+  // ① 자주 사는 물건 카드 (맨 위). 아래에 날짜 정하기 단계(①②③)가 보일 때는 번호가 겹치지 않게 번호를 빼요.
+  const numbered = !!saved && !changing;
+  const itemsCard = (
+    <section className="panel flex-row justify-between">
+      <div className="flex min-w-0 flex-col gap-3">
+        <CardTitle n={numbered ? 1 : undefined}>자주 사는 물건</CardTitle>
+        <div className={`flex flex-col gap-1.5 ${numbered ? CARD_INDENT : ""}`}>
+          <p className="text-xl font-bold tracking-[-0.02em]">{itemCount}개</p>
+          <p className="text-sm text-ink-2">점검 때 이 물건들을 훑어봐요.</p>
+        </div>
+      </div>
+      <Link href="/items" aria-label="자주 사는 물건 바꾸기" className={EDIT_ICON_BUTTON}>
+        <PencilIcon />
+      </Link>
+    </section>
+  );
 
   if (!saved) {
     return (
       <>
+        {itemsCard}
         <p className="lead">장보는 날과 나가는 시간을 정하면, 나가기 30분 전에 휴대폰 캘린더가 점검을 알려 줘요.</p>
         <ScheduleForm today={today} saved={null} />
         <StepTitle n={3}>캘린더에 추가</StepTitle>
@@ -41,6 +59,7 @@ export default function SettingsSection({ saved, today }: { saved: Saved; today:
   if (changing) {
     return (
       <>
+        {itemsCard}
         <ScheduleForm today={today} saved={saved} onSaved={() => setChanging(false)} />
         <button
           type="button"
@@ -56,28 +75,35 @@ export default function SettingsSection({ saved, today }: { saved: Saved; today:
   const sentence = scheduleSentence(saved.weekday, saved.time);
   return (
     <>
-      <section className="panel">
-        <CardTitle n={2}>장보러 나가는 때</CardTitle>
-        <p className="text-xl font-bold tracking-[-0.02em]" data-testid="schedule">
-          {sentence}
-        </p>
-        <p className="-mt-1.5 text-sm text-ink-2">{timeLabel(alertTimeOf(saved.time))}에 점검 알림</p>
-        <button type="button" onClick={() => setChanging(true)} className="btn-secondary">
-          바꾸기
+      {itemsCard}
+      <section className="panel flex-row justify-between">
+        <div className="flex min-w-0 flex-col gap-3">
+          <CardTitle n={2}>장보러 나가는 때</CardTitle>
+          <div className={`flex flex-col gap-1.5 ${CARD_INDENT}`}>
+            <p className="text-xl font-bold tracking-[-0.02em]" data-testid="schedule">
+              {sentence}
+            </p>
+            <p className="text-sm text-ink-2">{timeLabel(alertTimeOf(saved.time))}에 점검 알림</p>
+          </div>
+        </div>
+        <button type="button" onClick={() => setChanging(true)} aria-label="장보러 나가는 때 바꾸기" className={EDIT_ICON_BUTTON}>
+          <PencilIcon />
         </button>
       </section>
 
       {/* 위 두 카드와 같은 회색 카드 (2026-12-20). 이 화면의 주 버튼(시안)은 '캘린더에 추가' 하나예요. */}
       <section className="panel">
         <CardTitle n={3}>캘린더 알림</CardTitle>
-        <p className="text-[0.9375rem] text-ink-2">
-          누르면 휴대폰 캘린더가 열려요. 매주 {WEEKDAYS[saved.weekday]} {timeLabel(alertTimeOf(saved.time))}에 점검을 알려 줘요.
-        </p>
-        {/* 누르면 캘린더 파일(.ics)을 받아요. 휴대폰에서는 "캘린더에 추가" 창이 떠요. */}
-        <a href="/settings/calendar" className="btn-primary">
-          캘린더에 추가
-        </a>
-        <p className="text-sm text-ink-3">날을 바꿨다면 다시 추가하고, 캘린더에 남은 예전 일정은 지워 주세요.</p>
+        <div className={`flex flex-col gap-3 ${CARD_INDENT}`}>
+          <p className="text-[0.9375rem] text-ink-2">
+            누르면 휴대폰 캘린더가 열려요. 매주 {WEEKDAYS[saved.weekday]} {timeLabel(alertTimeOf(saved.time))}에 점검을 알려 줘요.
+          </p>
+          {/* 누르면 캘린더 파일(.ics)을 받아요. 휴대폰에서는 "캘린더에 추가" 창이 떠요. */}
+          <a href="/settings/calendar" className="btn-primary">
+            캘린더에 추가
+          </a>
+          <p className="text-sm text-ink-3">날을 바꿨다면 다시 추가하고, 캘린더에 남은 예전 일정은 지워 주세요.</p>
+        </div>
       </section>
       <p className="text-sm text-ink-2">
         정한 날이 아니어도 언제든{" "}
@@ -212,6 +238,22 @@ export function CardTitle({ n, children }: { n?: number; children: React.ReactNo
       )}
       {children}
     </h2>
+  );
+}
+
+// 카드 제목 아래 내용은 번호 동그라미(20px) + 간격(8px) = 28px 들여서 제목 글자와 같은 줄에서 시작해요 (2026-12-20).
+const CARD_INDENT = "pl-7";
+
+// 카드 오른쪽 '바꾸기' 아이콘 버튼 (2026-12-20: 큰 버튼이 카드를 너무 크게 만들어서). 누르는 자리는 44px.
+export const EDIT_ICON_BUTTON =
+  "grid size-11 shrink-0 place-items-center self-center rounded-xl border border-line bg-paper text-ink transition-colors hover:bg-paper-2";
+
+export function PencilIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M4 20h4L18.5 9.5a2.12 2.12 0 0 0-3-3L5 17v3z" />
+      <path d="M13.5 6.5l3 3" />
+    </svg>
   );
 }
 
