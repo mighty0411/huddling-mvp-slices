@@ -149,9 +149,22 @@
     outline-offset: 0;
   }
 
-  /* 안내 상자 */
+  /* 안내 상자 (회색 카드) */
   .panel {
     @apply flex flex-col gap-3 rounded-xl bg-paper-2 p-5;
+  }
+
+  /* 회색 바탕 화면 (2026-12-21, 토스처럼): 장보기 목록·장보기 설정만 <main className="page page-tinted">.
+     화면 바탕과 맨 위 헤더를 paper-2 회색으로, 그 안 카드(.panel)는 흰색으로 바꿔 카드가 떠 보이게 해요. */
+  body:has(.page-tinted) {
+    @apply bg-paper-2;
+  }
+  body:has(.page-tinted) > div > header,
+  body:has(.page-tinted) header {
+    @apply border-transparent bg-paper-2/95;
+  }
+  .page-tinted .panel {
+    @apply bg-paper;
   }
 
   /* 메시지 */

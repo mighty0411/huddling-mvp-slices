@@ -115,7 +115,8 @@ export default function BottomTabs() {
     <>
       {/* 탭이 화면 아래를 덮으니, 그만큼 빈자리를 만들어 마지막 내용이 가려지지 않게 해요. */}
       <div aria-hidden className={`h-[calc(4.75rem+env(safe-area-inset-bottom))] flex-none ${hideWhenPicking}`} />
-      <nav aria-label="화면 이동" className={`fixed inset-x-0 bottom-0 z-10 border-t border-line bg-paper/95 backdrop-blur-sm ${hideWhenPicking}`}>
+      {/* 2026-12-21: 토스처럼 위 모서리 16px 둥글게 + 위쪽만 옅은 그림자 (위 선 대신 그림자로 바탕과 구분) */}
+      <nav aria-label="화면 이동" className={`fixed inset-x-0 bottom-0 z-10 rounded-t-2xl bg-paper shadow-[0_-2px_12px_rgb(0_17_20/0.07)] ${hideWhenPicking}`}>
         <ul className="mx-auto grid max-w-md grid-cols-3 px-3 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
           {tabs.map((t) => {
             const active = t.match(pathname);

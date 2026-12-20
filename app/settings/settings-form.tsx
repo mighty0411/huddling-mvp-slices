@@ -135,7 +135,7 @@ export default function SettingsSection({ saved, today, itemCount }: { saved: Sa
         </div>
         <div className={`flex flex-col gap-2 ${CARD_INDENT}`}>
           {calendarHint && (
-            <p role="status" className="rounded-xl bg-paper px-4 py-3 text-[0.9375rem]">
+            <p role="status" className="rounded-xl bg-paper-2 px-4 py-3 text-[0.9375rem]">
               {calendarHint === "phone"
                 ? "캘린더 창이 뜨면 '추가'를 눌러 주세요. 창이 안 뜨면 내려받은 파일(jangbogi.ics)을 열어 주세요."
                 : "캘린더 파일(jangbogi.ics)을 내려받았어요. 파일을 열면 캘린더에 들어가요."}
@@ -284,7 +284,7 @@ function ScheduleForm({
 
       {/* 고르는 동안 문장이 바로 바뀌어요 (처음 화면만) */}
       {!inCard && (
-      <p className="rounded-xl bg-paper-2 px-4 py-3 text-[0.9375rem]" aria-live="polite">
+      <p className="rounded-xl bg-paper px-4 py-3 text-[0.9375rem]" aria-live="polite">
         {ready ? (
           <>
             <b className="font-bold">{scheduleSentence(weekdayOf(date), time)}</b>에 나가요.{" "}
@@ -411,7 +411,7 @@ function DayCell({
       aria-label={`${month}월 ${day}일 ${WEEKDAYS[wd]}${today ? " (오늘)" : ""}`}
       onClick={() => onPick(ymd)}
       className={`flex flex-col items-center justify-center rounded-xl border transition-colors ${big ? "min-h-16 gap-0.5" : "min-h-11"} ${
-        on ? "border-brand bg-brand text-paper" : today ? "border-ink/40 bg-paper" : "border-transparent bg-paper hover:bg-paper-2"
+        on ? "border-brand bg-brand text-paper" : today ? "border-ink/40 bg-paper" : "border-line bg-paper hover:bg-paper-2"
       } disabled:cursor-not-allowed disabled:text-ink-3/50 disabled:hover:bg-paper`}
     >
       {big && <span className={`text-xs ${on ? "font-semibold" : "text-ink-3"}`}>{today ? "오늘" : WEEKDAY_SHORT[wd]}</span>}

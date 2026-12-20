@@ -81,7 +81,7 @@ export default function ShareButton({
         링크를 복사했어요. 카톡에 붙여 넣어 보내세요.
       </p>
     ) : copied === "fail" && link ? (
-      <div role="alert" className={`flex flex-col gap-2 rounded-xl p-4 ${variant === "card" ? "bg-paper" : "bg-paper-2"}`}>
+      <div role="alert" className={`flex flex-col gap-2 rounded-xl p-4 ${variant === "card" ? "bg-paper-2" : "bg-paper"}`}>
         <p className="msg-error">복사하지 못했어요. 아래 링크를 길게 눌러 복사해 주세요.</p>
         <p data-testid="share-link" className="break-all text-sm text-ink-2 select-all">
           {link}
@@ -91,7 +91,7 @@ export default function ShareButton({
 
   if (variant === "card") {
     return (
-      <section aria-label="가족에게 묻기" className="flex flex-col gap-3 rounded-xl bg-paper-2 p-4">
+      <section aria-label="가족에게 묻기" className="flex flex-col gap-3 rounded-xl bg-paper p-4">
         {shared ? (
           // 글은 왼쪽, 버튼은 오른쪽. 버튼 안 왼쪽에 프로필 이미지 (2026-12-20)
           <div className="flex items-center justify-between gap-3">

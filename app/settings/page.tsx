@@ -11,7 +11,7 @@ import SettingsSkeleton from "./settings-skeleton";
 
 export default function SettingsPage() {
   return (
-    <main className="page">
+    <main className="page page-tinted">
       {/* 화면 제목(h1) '장보기 설정'은 맨 위 헤더에 있어요 (app/page-header.tsx). 그 아래 내용 맨 위에 할 일 한 줄. */}
       <p className="page-hint">{PAGE_HINTS.settings}</p>
       {/* 로그인 정보(쿠키)와 DB는 요청할 때만 알 수 있어서 Suspense로 감싸요 (Cache Components 규칙). */}
