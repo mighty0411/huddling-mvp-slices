@@ -26,6 +26,8 @@ type Saved = { weekday: number; time: string; startDate: string | null } | null;
 
 export default function SettingsSection({ saved, today, itemCount }: { saved: Saved; today: string; itemCount: number }) {
   const [changing, setChanging] = useState(false);
+  // '캘린더에 추가'를 누른 뒤 안내. 파일만 내려받아져서 화면이 그대로면 반응이 없어 보였어요 (2026-12-20).
+  const [calendarHint, setCalendarHint] = useState<"" | "phone" | "pc">("");
 
   // ① 자주 사는 물건 카드 (맨 위). 아래에 날짜 정하기 단계(①②③)가 보일 때는 번호가 겹치지 않게 번호를 빼요.
   const numbered = !!saved && !changing;
@@ -99,9 +101,20 @@ export default function SettingsSection({ saved, today, itemCount }: { saved: Sa
             누르면 휴대폰 캘린더가 열려요. 매주 {WEEKDAYS[saved.weekday]} {timeLabel(alertTimeOf(saved.time))}에 점검을 알려 줘요.
           </p>
           {/* 누르면 캘린더 파일(.ics)을 받아요. 휴대폰에서는 "캘린더에 추가" 창이 떠요. */}
-          <a href="/settings/calendar" className="btn-primary">
+          <a
+            href="/settings/calendar"
+            className="btn-primary"
+            onClick={() => setCalendarHint(window.matchMedia("(pointer: coarse)").matches ? "phone" : "pc")}
+          >
             캘린더에 추가
           </a>
+          {calendarHint && (
+            <p role="status" className="rounded-xl bg-paper px-4 py-3 text-[0.9375rem]">
+              {calendarHint === "phone"
+                ? "캘린더 창이 뜨면 '추가'를 눌러 주세요. 창이 안 뜨면 내려받은 파일(jangbogi.ics)을 열어 주세요."
+                : "캘린더 파일(jangbogi.ics)을 내려받았어요. 파일을 열면 캘린더에 들어가요."}
+            </p>
+          )}
           <p className="text-sm text-ink-3">날을 바꿨다면 다시 추가하고, 캘린더에 남은 예전 일정은 지워 주세요.</p>
         </div>
       </section>
