@@ -163,7 +163,7 @@ function ScheduleForm({
   saved: Saved;
   onSaved?: () => void;
   onCancel?: () => void;
-  // inCard: 이미 정한 사람이 ② 카드 안에서 바꿀 때. 큰 단계 제목 대신 작은 이름표, 버튼은 [그대로 두기][저장] 나란히.
+  // inCard: 이미 정한 사람이 ② 카드 안에서 바꿀 때. 큰 단계 제목 대신 작은 이름표, 버튼은 오른쪽에 [취소][저장] (48px).
   inCard?: boolean;
 }) {
   // 바꿀 때는 저장된 날로 시작해요. 그 날이 지났으면 가장 가까운 같은 요일로요.
@@ -311,11 +311,12 @@ function ScheduleForm({
 
       {state && "error" in state && <p className="msg-error">{state.error}</p>}
       {inCard ? (
-        <div className="grid grid-cols-2 gap-2">
-          <button type="button" onClick={onCancel} disabled={pending} className="btn-secondary">
-            그대로 두기
+        // 카드 안 버튼이라 화면 큰 버튼(56px) 대신 가이드의 보조 버튼 높이 48px, 글자 너비만큼, 오른쪽 정렬 (2026-12-20)
+        <div className="flex justify-end gap-2">
+          <button type="button" onClick={onCancel} disabled={pending} className="btn-secondary w-auto px-5">
+            취소
           </button>
-          <button type="submit" disabled={!ready || pending} className="btn-primary">
+          <button type="submit" disabled={!ready || pending} className="btn-primary min-h-12 w-auto px-5 text-base">
             {pending ? "저장하는 중…" : "저장"}
           </button>
         </div>
