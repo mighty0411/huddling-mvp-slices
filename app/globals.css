@@ -8,15 +8,15 @@
   --color-brand-hover: #435ceb; /* 주색 버튼에 마우스를 올렸을 때, 조금 어둡게 (2026-12-21) */
   --color-brand-soft: #e8ecff; /* 주색을 옅게 한 바탕 (가족 표시, 고른 칸) */
   --color-ink: #001114; /* 글자 */
-  --color-ink-2: #3d5256; /* 보조 글자 (흰 배경 대비 7:1 이상) */
-  --color-ink-3: #5f7276; /* 더 옅은 보조 글자 (대비 4.8:1) */
+  --color-ink-2: #454b5c; /* 보조 글자 (흰 배경 대비 7:1 이상) */
+  --color-ink-3: #6b7080; /* 더 옅은 보조 글자 (대비 4.8:1) */
   --color-paper: #ffffff; /* 배경 */
-  --color-paper-2: #f3f7f8; /* 두 번째 바탕 (줄, 패널) */
-  --color-line: #d6e1e3; /* 가는 선 */
+  --color-paper-2: #f4f5f9; /* 두 번째 바탕 (줄, 패널). 2026-12-21 청록빛에서 주색에 맞춘 푸른 회색으로 */
+  --color-line: #dcdfe8; /* 가는 선 */
   --color-error: #c4281c; /* 시스템 오류 */
   --color-success: #0f7a55; /* 시스템 성공 */
-  --color-disabled: #9aa7aa; /* 시스템 비활성 글자 */
-  --color-disabled-bg: #eaeff0; /* 시스템 비활성 바탕 */
+  --color-disabled: #a1a6b3; /* 시스템 비활성 글자 */
+  --color-disabled-bg: #eceef3; /* 시스템 비활성 바탕 */
   --font-sans: var(--font-suit), -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
     "Noto Sans KR", sans-serif;
 }
@@ -214,6 +214,6 @@
 /* 회색 바탕 화면(장보기 목록·설정)의 맨 위 헤더도 회색으로 (2026-12-21). 헤더에 붙은 Tailwind 글자(bg-paper/95)보다 앞서도록
    층(@layer) 밖에 둬요. */
 body:has(.page-tinted:not([style*="display: none"])) header {
-  background-color: rgb(243 247 248 / 0.95);
+  background-color: rgb(244 245 249 / 0.95);
   border-color: transparent;
 }

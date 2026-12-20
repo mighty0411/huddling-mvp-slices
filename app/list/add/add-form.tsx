@@ -48,7 +48,7 @@ export default function AddForm({ items, inList }: { items: Item[]; inList: stri
                 <span
                   aria-hidden
                   className={`grid size-7 shrink-0 place-content-center rounded-full border-2 transition-colors ${
-                    have ? "border-transparent bg-disabled" : on ? "border-brand bg-brand" : "border-line bg-paper"
+                    have ? "border-transparent bg-line" : on ? "border-brand bg-brand" : "border-line bg-paper"
                   }`}
                 >
                   {(on || have) && (
