@@ -99,14 +99,23 @@ async function List({ searchParams }: { searchParams: PageProps<"/list">["search
       )}
       {/* 비었을 때 안내도 ItemList가 보여 줘요 (마지막 물건을 빼도 '되돌리기'가 남게). */}
       <ItemList items={items.map(({ id, name, source, checked }) => ({ id, name, source, checked }))} />
-      {/* 장보기 중에 자주 사는 물건에서 여러 개 더 고르기 (2026-12-20) */}
-      <Link href="/list/add" className="btn-secondary gap-1.5">
-        <svg viewBox="0 0 24 24" className="size-4.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
-          <path d="M12 5v14M5 12h14" />
-        </svg>
-        자주 사는 물건에서 고르기
-      </Link>
-      <ManualForm tripId={trip.id} />
+      {/* 목록 아래는 두 묶음 (2026-12-20: 버튼이 다 같아 보여서 뭘 할지 몰랐어요)
+          1) 빠진 물건 더하기 (하고 싶을 때만): 이름 적기 + 오른쪽 작은 링크 '자주 사는 물건에서 고르기'
+          2) 줄로 나눈 뒤 '장보기 완료' (FinishButton) */}
+      <ManualForm
+        tripId={trip.id}
+        aside={
+          <Link
+            href="/list/add"
+            className="-my-2 inline-flex min-h-11 shrink-0 items-center gap-0.5 text-sm font-semibold text-ink-2 underline underline-offset-4 transition-colors hover:text-ink"
+          >
+            자주 사는 물건에서 고르기
+            <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M9 6l6 6-6 6" />
+            </svg>
+          </Link>
+        }
+      />
       <FinishButton tripId={trip.id} uncheckedCount={items.filter((it) => !it.checked).length} />
     </>
   );

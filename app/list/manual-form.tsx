@@ -1,6 +1,6 @@
 "use client";
 // S9. 장보기 목록 아래쪽 입력 칸 1개 + "더하기" 버튼 (D11). 물건 넣는 버튼은 모두 "+ 더하기" (docs/design.md 화면 패턴 10)
-import { useActionState, useState } from "react";
+import { useActionState, useState, type ReactNode } from "react";
 import { addManualItem, type ManualResult } from "./manual-actions";
 
 const MESSAGES: Record<Exclude<ManualResult, "added">, string> = {
@@ -8,7 +8,8 @@ const MESSAGES: Record<Exclude<ManualResult, "added">, string> = {
   error: "적지 못했어요. 다시 눌러 주세요.",
 };
 
-export default function ManualForm({ tripId }: { tripId: string }) {
+// aside: 제목 줄 오른쪽에 둘 것 (장보기 목록에서는 '자주 사는 물건에서 고르기' 링크, 2026-12-20)
+export default function ManualForm({ tripId, aside }: { tripId: string; aside?: ReactNode }) {
   const [name, setName] = useState("");
 
   const [result, action, pending] = useActionState<ManualResult | null>(async () => {
@@ -21,9 +22,12 @@ export default function ManualForm({ tripId }: { tripId: string }) {
 
   return (
     <form action={action} className="flex flex-col gap-2">
-      <label htmlFor="manual-name" className="row-head">
-        물건 더하기
-      </label>
+      <div className="flex items-center justify-between gap-3">
+        <label htmlFor="manual-name" className="row-head">
+          빠진 물건 더하기
+        </label>
+        {aside}
+      </div>
       <div className="flex gap-2">
         <input
           id="manual-name"

@@ -38,7 +38,9 @@ export default function FinishButton({
 
   return (
     <>
-      <form action={action} className="mt-2 flex flex-col gap-2">
+      {/* 더하기와 섞이지 않게 줄로 나누고, 언제 누르는지 한 줄 (2026-12-20) */}
+      <form action={action} className="mt-3 flex flex-col gap-3 border-t border-line pt-6">
+        <p className="text-sm text-ink-2">다 샀으면 눌러요. 안 담은 물건이 있으면 한 번 더 물어봐요.</p>
         {state?.error && !open && <p className="msg-error">{state.error}</p>}
         <button
           type={uncheckedCount > 0 ? "button" : "submit"}
