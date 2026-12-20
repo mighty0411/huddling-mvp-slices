@@ -149,14 +149,15 @@
     outline-offset: 0;
   }
 
-  /* 안내 상자 (회색 카드) */
+  /* 안내 상자 (회색 카드, 회색 바탕 화면에서는 흰 카드) */
   .panel {
     @apply flex flex-col gap-3 rounded-xl bg-paper-2 p-5;
   }
 
   /* 회색 바탕 화면 (2026-12-21, 토스처럼): 장보기 목록·장보기 설정만 <main className="page page-tinted">.
-     화면 바탕과 맨 위 헤더를 paper-2 회색으로, 그 안 카드(.panel)는 흰색으로 바꿔 카드가 떠 보이게 해요. */
-  body:has(.page-tinted) {
+     화면 바탕과 맨 위 헤더를 paper-2 회색으로, 그 안 카드(.panel)는 흰색으로 바꿔 카드가 떠 보이게 해요.
+     Next.js는 다른 탭으로 옮겨도 앞 화면을 display:none으로 숨겨 남겨 둬요. 숨은 화면은 빼고 봐요(점검이 회색이 되던 문제). */
+  body:has(.page-tinted:not([style*="display: none"])) {
     @apply bg-paper-2;
   }
   .page-tinted .panel {
@@ -204,7 +205,7 @@
 
 /* 회색 바탕 화면(장보기 목록·설정)의 맨 위 헤더도 회색으로 (2026-12-21). 헤더에 붙은 Tailwind 글자(bg-paper/95)보다 앞서도록
    층(@layer) 밖에 둬요. */
-body:has(.page-tinted) header {
+body:has(.page-tinted:not([style*="display: none"])) header {
   background-color: rgb(243 247 248 / 0.95);
   border-color: transparent;
 }
