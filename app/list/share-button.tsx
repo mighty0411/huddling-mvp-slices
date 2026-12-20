@@ -1,7 +1,8 @@
 "use client";
 // S6. "가족에게 묻기" 버튼 (D13)
 // - 휴대폰: 공유하기 창을 열어요 (여기서 카카오톡 고르기)
-// - 컴퓨터나 공유하기 창이 없는 기기: 링크 글자 + "링크 복사"
+// - 컴퓨터나 공유하기 창이 없는 기기: 누르자마자 메시지+링크를 복사하고 "링크를 복사했어요"만 보여 줘요.
+//   (2026-12-20: 주소 글자는 읽을 일이 없고 목록을 여는 열쇠라 숨겨요. 복사가 막혔을 때만 주소를 보여 줘요.)
 // - 2026-12-20: 장보기 목록(variant "card")에서는 목록과 섞이지 않게 회색 카드 하나로 묶어요.
 //   보내기 전: 제목 + 설명 한 줄 + 큰 버튼 / 보낸 뒤: "가족에게 물어봤어요" + 작은 '가족에게 묻기' 한 줄
 import { useState } from "react";
@@ -26,8 +27,26 @@ export default function ShareButton({
   // 카드 안 '가족에게 묻기' 버튼 모양. 점검 요약은 '장보기 목록 보기'가 시안이라 테두리 버튼으로 써요 (2026-12-20).
   cardButton?: "primary" | "secondary";
 }) {
-  const [link, setLink] = useState<string | null>(null);
+  // 복사 결과. 실패했을 때만 주소(link)를 보여 줘서 직접 복사하게 해요.
   const [copied, setCopied] = useState<"" | "ok" | "fail">("");
+  const [link, setLink] = useState<string | null>(null);
+
+  async function copyLink(url: string) {
+    const text = `${MESSAGE} ${url}`;
+    setLink(null);
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied("ok");
+    } catch {
+      // 브라우저가 새 복사 방식을 막으면, 예전 방식으로 한 번 더 시도해요.
+      if (copyOldWay(text)) {
+        setCopied("ok");
+      } else {
+        setCopied("fail");
+        setLink(url);
+      }
+    }
+  }
 
   function onAsk() {
     const url = `${window.location.origin}/f/${shareToken}`;
@@ -39,41 +58,28 @@ export default function ShareButton({
     const isPhone = window.matchMedia("(pointer: coarse)").matches;
     if (isPhone && typeof navigator.share === "function") {
       navigator.share({ text }).catch((err: unknown) => {
-        // 사용자가 그냥 닫은 경우(AbortError)는 그대로 두고, 다른 문제면 링크 복사를 보여 줘요.
-        if (!(err instanceof DOMException && err.name === "AbortError")) setLink(url);
+        // 사용자가 그냥 닫은 경우(AbortError)는 그대로 두고, 다른 문제면 복사로 대신해요.
+        if (!(err instanceof DOMException && err.name === "AbortError")) void copyLink(url);
       });
       return;
     }
-    setLink(url);
+    void copyLink(url);
   }
 
-  async function onCopy() {
-    if (!link) return;
-    const text = `${MESSAGE} ${link}`;
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied("ok");
-    } catch {
-      // 브라우저가 새 복사 방식을 막으면, 예전 방식으로 한 번 더 시도해요.
-      setCopied(copyOldWay(text) ? "ok" : "fail");
-    }
-  }
-
-  // 링크 글자 + 복사 (컴퓨터, 또는 공유하기 창이 없는 기기)
-  const linkBox = link && (
-    <div className={`flex flex-col gap-3 rounded-xl p-4 ${variant === "card" ? "bg-paper" : "bg-paper-2"}`}>
-      <p data-testid="share-link" className="break-all text-sm text-ink-2 select-all">
-        {link}
+  // 복사 결과 안내. 실패했을 때만 주소를 보여 줘요.
+  const linkBox =
+    copied === "ok" ? (
+      <p role="status" className="msg-success">
+        링크를 복사했어요. 카톡에 붙여 넣어 보내세요.
       </p>
-      <button type="button" onClick={onCopy} className="btn-secondary">
-        링크 복사
-      </button>
-      {copied === "ok" && <p className="msg-success">복사했어요</p>}
-      {copied === "fail" && (
-        <p className="msg-error">복사하지 못했어요. 위 링크를 길게 눌러 복사해 주세요.</p>
-      )}
-    </div>
-  );
+    ) : copied === "fail" && link ? (
+      <div role="alert" className={`flex flex-col gap-2 rounded-xl p-4 ${variant === "card" ? "bg-paper" : "bg-paper-2"}`}>
+        <p className="msg-error">복사하지 못했어요. 아래 링크를 길게 눌러 복사해 주세요.</p>
+        <p data-testid="share-link" className="break-all text-sm text-ink-2 select-all">
+          {link}
+        </p>
+      </div>
+    ) : null;
 
   if (variant === "card") {
     return (
