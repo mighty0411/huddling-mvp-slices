@@ -1,11 +1,11 @@
 // S4. "캘린더에 추가"를 누르면 오는 주소 (/settings/calendar)
 // 내 장보는 날·나가는 시간으로 캘린더 파일(.ics)을 만들어 줘요.
-// - 고른 첫 날짜부터 매주 같은 요일, 나가는 시각에 시작 (한국 시각)
+// - 고른 첫 날짜부터 2주마다 같은 요일 (2026-12-21, 전: 매주), 나가는 시각에 시작 (한국 시각)
 // - 30분 전 알림 (D14)
 // - 일정 메모에 점검 화면 주소(/check)
 // - 받은 때의 요일·시각을 calendar_added_for에 적어 둬요. 설정 화면이 '넣음 / 다시 넣어야 함'을 보여 줘요 (2026-12-20).
 import { createClient } from "@/lib/supabase/server";
-import { WEEKDAYS, calendarKey, nextWeekdayFrom, todayInSeoul } from "../schedule";
+import { REPEAT_WEEKS, WEEKDAYS, calendarKey, nextShopDate, todayInSeoul } from "../schedule";
 
 const BYDAY = ["SU", "MO", "TU", "WE", "TH", "FR", "SA"];
 
@@ -71,9 +71,8 @@ function buildIcs({
   checkUrl: string;
 }) {
   const [h, m] = shopTime.split(":");
-  // 첫 알림 날: 고른 날이 아직 안 지났으면 그 날, 아니면(또는 예전 설정이라 비어 있으면) 가장 가까운 그 요일
-  const today = todayInSeoul();
-  const first = startDate && startDate >= today ? startDate : nextWeekdayFrom(today, weekday);
+  // 첫 알림 날: 다음 장보는 날 (고른 날이 지났으면 2주씩 넘긴 날)
+  const first = nextShopDate(todayInSeoul(), weekday, startDate);
   const start = first.replace(/-/g, ""); // YYYYMMDD
   const now = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
 
@@ -98,7 +97,7 @@ function buildIcs({
     `DTSTAMP:${now}`,
     `DTSTART;TZID=Asia/Seoul:${start}T${h}${m}00`,
     "DURATION:PT1H",
-    `RRULE:FREQ=WEEKLY;BYDAY=${BYDAY[weekday]}`,
+    `RRULE:FREQ=WEEKLY;INTERVAL=${REPEAT_WEEKS};BYDAY=${BYDAY[weekday]}`,
     // 캘린더에서 이 앱 일정인지 바로 알아보게 이름을 앞에 둬요 (2026-12-20)
     `SUMMARY:${esc(`챙겨와 · 장보러 나가기 (${WEEKDAYS[weekday]})`)}`,
     `DESCRIPTION:${esc(`나가기 전에 냉장고를 보며 1분 점검해요.\n점검하기: ${checkUrl}`)}`,

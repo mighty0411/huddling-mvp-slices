@@ -31,9 +31,13 @@ export function alertTimeOf(time: string): string {
   return `${String(Math.floor(mins / 60)).padStart(2, "0")}:${String(mins % 60).padStart(2, "0")}`;
 }
 
-// "매주 토요일 오후 2시"
+// 장보기는 2주마다 반복해요 (2026-12-21 사용자 결정, 전: 매주)
+export const REPEAT_WEEKS = 2;
+export const REPEAT_LABEL = "2주마다";
+
+// "2주마다 토요일 오후 2시"
 export function scheduleSentence(weekday: number, time: string): string {
-  return `매주 ${WEEKDAYS[weekday]} ${timeLabel(time)}`;
+  return `${REPEAT_LABEL} ${WEEKDAYS[weekday]} ${timeLabel(time)}`;
 }
 
 // --- 날짜 도구 ("YYYY-MM-DD") ---
@@ -76,6 +80,16 @@ export function nextWeekdayFrom(from: string, weekday: number): string {
   return addDaysYmd(from, (weekday - weekdayOf(from) + 7) % 7);
 }
 
+// 다음 장보는 날: 고른 첫 날이 아직 안 지났으면 그 날, 지났으면 그 날부터 2주씩 더한 날 중 가장 가까운 날.
+// 예전 설정이라 첫 날이 없으면 가장 가까운 그 요일.
+export function nextShopDate(today: string, weekday: number, startDate: string | null): string {
+  if (!startDate) return nextWeekdayFrom(today, weekday);
+  if (startDate >= today) return startDate;
+  const days = Math.round((toUtc(today).getTime() - toUtc(startDate).getTime()) / 86400000);
+  const step = REPEAT_WEEKS * 7;
+  return addDaysYmd(startDate, Math.ceil(days / step) * step);
+}
+
 // "2026-12-26" → { month: 12, day: 26 }
 export function monthDay(ymd: string) {
   const [, m, d] = ymd.split("-").map(Number);
@@ -83,6 +97,7 @@ export function monthDay(ymd: string) {
 }
 
 // 캘린더에 넣은 일정 표시 (예: "5 12:00"). 지금 설정과 같으면 캘린더에 이미 넣은 거예요 (2026-12-20).
+// 2주 반복으로 바뀐 뒤(2026-12-21)에는 앞에 "2w"를 붙여요. 매주 일정을 넣었던 사람에게 '다시 넣기'가 보이게요.
 export function calendarKey(weekday: number, time: string): string {
-  return `${weekday} ${time.slice(0, 5)}`;
+  return `2w ${weekday} ${time.slice(0, 5)}`;
 }

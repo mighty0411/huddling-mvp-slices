@@ -3,7 +3,7 @@
 // - 처음 온 사람: ① 장보는 날 고르기 → ② 집에서 나가는 시간 → 저장 → ③ 캘린더에 추가
 // - 이미 정한 사람: '장보는 날' 카드 + 바꾸기, 아래에 캘린더에 추가
 // ① 1주일 줄은 언제나 일~토 순서. '다른 날짜'를 누르면 그 자리에서 한 달 달력으로 바뀌어요 (2026-12-20, 전: 바텀시트).
-//    고른 날부터 매주 같은 요일에 알림이 와요 (D15: 주 1번).
+//    고른 날부터 2주마다 같은 요일에 알림이 와요 (2026-12-21 바꿈, 전: D15 주 1번).
 // ② 집에서 나가는 시간은 30분 단위. 나가기 30분 전에 점검 알림이 와요 (D14).
 //    점검은 집에서 냉장고를 보며 하는 일이라, 마트 도착이 아니라 '집에서 나가는 때'를 기준으로 해요.
 import { useActionState, useState } from "react";
@@ -18,7 +18,8 @@ import {
   WEEKDAY_SHORT,
   addDaysYmd,
   monthDay,
-  nextWeekdayFrom,
+  nextShopDate,
+  REPEAT_LABEL,
   scheduleSentence,
   timeLabel,
   weekdayOf,
@@ -113,7 +114,7 @@ export default function SettingsSection({ saved, today, itemCount }: { saved: Sa
             <CardTitle n={3}>캘린더 알림</CardTitle>
             <div className={`flex flex-col gap-1.5 ${CARD_INDENT}`}>
               <p className="text-xl font-bold tracking-[-0.02em]">{timeLabel(alertTimeOf(saved.time))}</p>
-              <p className="text-sm text-ink-2">매주 {WEEKDAYS[saved.weekday]} 휴대폰 알림</p>
+              <p className="text-sm text-ink-2">{REPEAT_LABEL} {WEEKDAYS[saved.weekday]} 휴대폰 알림</p>
             </div>
           </div>
           {/* 누르면 캘린더 파일(.ics)을 받아요. 휴대폰에서는 "캘린더에 추가" 창이 떠요. (2026-12-20 ①②와 같은 아이콘 버튼) */}
@@ -170,12 +171,8 @@ function ScheduleForm({
   // inCard: 이미 정한 사람이 ② 카드 안에서 바꿀 때. 큰 단계 제목 대신 작은 이름표, 버튼은 오른쪽에 [취소][저장] (48px).
   inCard?: boolean;
 }) {
-  // 바꿀 때는 저장된 날로 시작해요. 그 날이 지났으면 가장 가까운 같은 요일로요.
-  const initialDate = saved
-    ? saved.startDate && saved.startDate >= today
-      ? saved.startDate
-      : nextWeekdayFrom(today, saved.weekday)
-    : null;
+  // 바꿀 때는 다음 장보는 날로 시작해요 (지났으면 2주씩 넘긴 날).
+  const initialDate = saved ? nextShopDate(today, saved.weekday, saved.startDate) : null;
   const savedTime = saved?.time.slice(0, 5) ?? "";
   const [date, setDate] = useState<string | null>(initialDate);
   const [time, setTime] = useState(savedTime);
@@ -272,7 +269,7 @@ function ScheduleForm({
             </div>
           )}
         </div>
-        {!inCard && <p className="text-sm text-ink-3">고른 날의 요일로 매주 반복해요.</p>}
+        {!inCard && <p className="text-sm text-ink-3">고른 날부터 2주마다 반복해요.</p>}
       </section>
 
       <section className={`flex flex-col ${inCard ? "gap-2" : "gap-3"}`}>
