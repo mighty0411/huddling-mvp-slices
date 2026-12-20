@@ -2,13 +2,13 @@
 // 광택 있는 클레이 느낌: 왼쪽 위에서 빛, 같은 색 밝은 톤 → 어두운 톤 그라데이션, 바닥에 흐린 그림자.
 // 그림마다 그라데이션 id가 겹치지 않게 앞에 이름을 붙였어요. 화면에 같은 그림은 한 번만 나와요.
 
-export type SceneKind = "memo" | "cart" | "basket";
+export type SceneKind = "memo" | "bag" | "basket";
 
 export default function SceneArt({ kind }: { kind: SceneKind }) {
   return (
     <svg aria-hidden viewBox="0 0 96 96" width={96} height={96} className="size-24 shrink-0">
       {kind === "memo" && <Memo />}
-      {kind === "cart" && <Cart />}
+      {kind === "bag" && <Bag />}
       {kind === "basket" && <Basket />}
     </svg>
   );
@@ -70,56 +70,52 @@ function Memo() {
   );
 }
 
-// 수고했어요: 물건이 가득 든 카트 + 초록 체크 배지 (2026-12-21 시안 A)
-function Cart() {
+// 수고했어요: 물건이 가득 든 종이봉투 + 파란 하트 + 반짝 (2026-12-21 시안 B)
+function Bag() {
   return (
     <>
       <defs>
-        <linearGradient id="ct-blue" x1="0" y1="0" x2="1" y2="1">
+        <linearGradient id="bg-blue" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#8A9BFF" />
           <stop offset="0.55" stopColor="#536DFE" />
           <stop offset="1" stopColor="#3A50D6" />
         </linearGradient>
-        <linearGradient id="ct-leaf" x1="0" y1="0" x2="1" y2="0">
+        <linearGradient id="bg-leaf" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stopColor="#7FD99A" />
           <stop offset="1" stopColor="#2E9E5B" />
         </linearGradient>
-        <linearGradient id="ct-milk" x1="0" y1="0" x2="1" y2="1">
+        <linearGradient id="bg-milk" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#FFFFFF" />
           <stop offset="1" stopColor="#DCE0EB" />
         </linearGradient>
-        <linearGradient id="ct-bread" x1="0" y1="0" x2="1" y2="1">
+        <linearGradient id="bg-bread" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#F6C67A" />
           <stop offset="1" stopColor="#D08A35" />
         </linearGradient>
-        <linearGradient id="ct-apple" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#FF8A7A" />
-          <stop offset="1" stopColor="#D43C2C" />
+        <linearGradient id="bg-kraft" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#E9C79A" />
+          <stop offset="1" stopColor="#B98549" />
         </linearGradient>
-        <linearGradient id="ct-ok" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#4CC88A" />
-          <stop offset="1" stopColor="#0F7A55" />
+        <linearGradient id="bg-star" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#FFC861" />
+          <stop offset="1" stopColor="#E08A00" />
         </linearGradient>
       </defs>
-      <Shadow id="ct-sh" cx={46} rx={30} />
-      {/* 카트 안 물건 (카트보다 먼저 그려서 뒤에) */}
-      <rect x="34" y="16" width="7" height="26" rx="3.5" fill="url(#ct-leaf)" transform="rotate(-12 37 29)" />
-      <rect x="44" y="20" width="12" height="22" rx="3" fill="url(#ct-milk)" />
-      <rect x="56" y="18" width="10" height="26" rx="5" fill="url(#ct-bread)" transform="rotate(16 61 31)" />
-      <circle cx="30" cy="38" r="6" fill="url(#ct-apple)" />
-      {/* 손잡이 · 몸통 · 바퀴 */}
-      <path d="M8 22h8l6 40h46" fill="none" stroke="#2F43B8" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M18 34h58l-6 24H22Z" fill="#2F43B8" />
-      <path d="M16 32h58l-6 24H20Z" fill="url(#ct-blue)" />
-      <path d="M30 36v16M42 36v16M54 36v16M66 36v12" stroke="#2F43B8" strokeOpacity="0.5" strokeWidth="3" strokeLinecap="round" />
-      <circle cx="28" cy="74" r="6" fill="#454B5C" />
-      <circle cx="28" cy="74" r="2.5" fill="#A1A6B3" />
-      <circle cx="62" cy="74" r="6" fill="#454B5C" />
-      <circle cx="62" cy="74" r="2.5" fill="#A1A6B3" />
-      {/* 다 담았어요 배지 */}
-      <circle cx="78" cy="22" r="11" fill="#0B5E41" />
-      <circle cx="77" cy="21" r="11" fill="url(#ct-ok)" />
-      <path d="M72 21.5l3.6 3.6 6.4-7.2" fill="none" stroke="#fff" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+      <Shadow id="bg-sh" rx={26} />
+      {/* 봉투 안 물건 (봉투보다 먼저 그려서 뒤에) */}
+      <rect x="31" y="12" width="7" height="30" rx="3.5" fill="url(#bg-leaf)" transform="rotate(-10 34 27)" />
+      <rect x="42" y="16" width="13" height="26" rx="3" fill="url(#bg-milk)" />
+      <rect x="45" y="25" width="7" height="6" rx="1.5" fill="#536DFE" />
+      <rect x="55" y="14" width="10" height="28" rx="5" fill="url(#bg-bread)" transform="rotate(14 60 28)" />
+      {/* 종이봉투 (옆면 두께 → 앞면 → 접힌 윗단) */}
+      <path d="M26 40h48l-3 44a4 4 0 0 1-4 4H33a4 4 0 0 1-4-4Z" fill="#9C6C35" />
+      <path d="M24 38h48l-3 44a4 4 0 0 1-4 4H31a4 4 0 0 1-4-4Z" fill="url(#bg-kraft)" />
+      <path d="M24 38l4 6 4-6 4 6 4-6 4 6 4-6 4 6 4-6 4 6 4-6 4 6 4-6" fill="none" stroke="#9C6C35" strokeWidth="1.5" strokeLinejoin="round" />
+      {/* 파란 하트 */}
+      <path d="M40 62c0-4 3-6 6-3l2 2 2-2c3-3 6-1 6 3 0 5-8 9-8 9s-8-4-8-9Z" fill="url(#bg-blue)" />
+      {/* 반짝 */}
+      <path d="M80 18l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="url(#bg-star)" />
+      <path d="M14 30l1.5 3.5 3.5 1.5-3.5 1.5L14 40l-1.5-3.5L9 35l3.5-1.5Z" fill="url(#bg-star)" />
     </>
   );
 }
