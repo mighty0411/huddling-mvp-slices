@@ -3,7 +3,7 @@
 // - 휴대폰: 공유하기 창을 열어요 (여기서 카카오톡 고르기)
 // - 컴퓨터나 공유하기 창이 없는 기기: 링크 글자 + "링크 복사"
 // - 2026-12-20: 장보기 목록(variant "card")에서는 목록과 섞이지 않게 회색 카드 하나로 묶어요.
-//   보내기 전: 제목 + 설명 한 줄 + 큰 버튼 / 보낸 뒤: "가족에게 물어봤어요" + 작은 '다시 묻기' 한 줄
+//   보내기 전: 제목 + 설명 한 줄 + 큰 버튼 / 보낸 뒤: "가족에게 물어봤어요" + 작은 '가족에게 묻기' 한 줄
 import { useState } from "react";
 import { markShared } from "./actions";
 
@@ -18,7 +18,7 @@ export default function ShareButton({
 }: {
   tripId: string;
   shareToken: string;
-  // 이미 링크를 보냈는지 (shopping_trips.shared_at). 보냈으면 작은 '다시 묻기'로 보여요.
+  // 이미 링크를 보냈는지 (shopping_trips.shared_at). 보냈으면 작은 '가족에게 묻기'로 보여요.
   shared?: boolean;
   // 점검 화면에서는 '장보기 목록 보기'가 주 버튼이라 테두리 버튼으로 써요.
   // 장보기 목록은 "card": 회색 카드 안에 묶어서 목록과 나눠 보여요.
@@ -82,14 +82,14 @@ export default function ShareButton({
           <div className="flex items-center justify-between gap-3">
             <div className="flex flex-col gap-0.5">
               <p className="font-semibold">가족에게 물어봤어요</p>
-              <p className="text-sm text-ink-2">가족이 적은 물건은 &lsquo;가족&rsquo;으로 보여요.</p>
+              <p className="text-sm text-ink-2">가족이 적으면 &lsquo;가족&rsquo;으로 보여요.</p>
             </div>
             <button
               type="button"
               onClick={onAsk}
               className="min-h-11 shrink-0 rounded-xl border border-ink bg-paper px-4 text-sm font-semibold text-ink transition-colors hover:bg-paper-2"
             >
-              다시 묻기
+              가족에게 묻기
             </button>
           </div>
         ) : (
