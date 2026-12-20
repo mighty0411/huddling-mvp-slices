@@ -1,145 +1,150 @@
-// 물건 그림 (2026-12-21, 시안 B-1): 체크칸 옆 28px 동그라미 안에 작은 그림을 보여요.
+// 물건 그림 (2026-12-21): 체크칸 옆 28px(체크칸 높이와 같음) 그림. 바탕 동그라미 없이 그림만.
+// 스타일(2026-12-21 사용자 참고 이미지): 선 없는 납작한 그림, 왼쪽은 밝게 · 오른쪽 반은 한 톤 어둡게.
 // - 기본 물건 20개(supabase/migrations/..._s3_edit_frequent_items.sql)만 그림이 있어요.
 // - 직접 더한 물건처럼 그림이 없는 이름은 회색 장바구니로 보여요.
 // - 그림은 꾸밈이라 화면 읽기 프로그램에는 읽히지 않아요 (aria-hidden).
 import type { ReactNode } from "react";
 
+// 같은 모양을 두 번 그려요: 전체는 밝은 색(a), 오른쪽 반(x ≥ 16)은 어두운 색(b).
+function T({ d, a, b }: { d: string; a: string; b: string }) {
+  return (
+    <>
+      <path d={d} fill={a} />
+      <path d={d} fill={b} clipPath="url(#ia-right)" />
+    </>
+  );
+}
+
 const ART: Record<string, ReactNode> = {
   우유: (
     <>
-      <path d="M11 6h10v4l3 4v13a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V14l3-4z" fill="#fff" stroke="#3D5256" strokeWidth="1.5" />
-      <path d="M8.8 17h14.4v6H8.8z" fill="#7FD4F5" />
-      <rect x="11" y="4" width="10" height="3" rx="1" fill="#3D5256" />
+      <T d="M10 11l2.5-4h7l2.5 4v16a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 10 27z" a="#EEF6FC" b="#D2E6F4" />
+      <T d="M12.5 7h7V4.5h-7z" a="#4A90D9" b="#3A78BF" />
+      <T d="M10 15h12v7H10z" a="#4A90D9" b="#3A78BF" />
     </>
   ),
-  계란: (
-    <>
-      <ellipse cx="16" cy="17" rx="8" ry="10" fill="#FFF6E5" stroke="#C9A46A" strokeWidth="1.5" />
-      <ellipse cx="13" cy="13" rx="2" ry="3" fill="#fff" />
-    </>
-  ),
+  계란: <T d="M16 4c5 0 9 8 9 14a9 9 0 0 1-18 0C7 12 11 4 16 4z" a="#F6E7CE" b="#E9D3AF" />,
   두부: (
     <>
-      <path d="M6 13l10-5 10 5v9l-10 5-10-5z" fill="#FFFDF6" stroke="#CFC3A2" strokeWidth="1.5" strokeLinejoin="round" />
-      <path d="M6 13l10 5 10-5M16 18v9" stroke="#CFC3A2" strokeWidth="1.5" fill="none" />
+      <T d="M5 12h22v13a1.5 1.5 0 0 1-1.5 1.5h-19A1.5 1.5 0 0 1 5 25z" a="#F6F0DE" b="#E6DCC0" />
+      <path d="M5 12l4-4h14l4 4z" fill="#FBF8EE" />
     </>
   ),
   요구르트: (
     <>
-      <path d="M11 9h10l-1 4c2 2 2 4 1 6l1 8a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2l1-8c-1-2-1-4 1-6z" fill="#FFF1F3" stroke="#E38A9A" strokeWidth="1.5" strokeLinejoin="round" />
-      <rect x="10.5" y="5" width="11" height="4" rx="1.5" fill="#E8485F" />
+      <T d="M11 10h10l-.8 4c1.6 1.6 1.6 4 .8 5.6l.8 7.4a1.5 1.5 0 0 1-1.5 1.5h-8.6A1.5 1.5 0 0 1 10.2 27l.8-7.4c-.8-1.6-.8-4 .8-5.6z" a="#F9C4CE" b="#F0A3B3" />
+      <T d="M10.5 5.5h11v4.5h-11z" a="#E8485F" b="#CF3049" />
     </>
   ),
   치즈: (
     <>
-      <path d="M4 22l20-12 4 4v12H4z" fill="#FFD25A" stroke="#D9A21F" strokeWidth="1.5" strokeLinejoin="round" />
-      <circle cx="12" cy="21" r="1.8" fill="#D9A21F" />
-      <circle cx="20" cy="18.5" r="1.4" fill="#D9A21F" />
-      <circle cx="22" cy="23" r="1.6" fill="#D9A21F" />
+      <T d="M4 21L24 9l4 4v13H4z" a="#FFD24D" b="#F2B630" />
+      <circle cx="11" cy="21" r="2" fill="#E9A81E" />
+      <circle cx="21" cy="19" r="1.5" fill="#D9951A" />
+      <circle cx="22" cy="24" r="1.7" fill="#D9951A" />
     </>
   ),
   양파: (
     <>
-      <path d="M16 6c-1 4-9 6-9 13a9 8 0 0 0 18 0c0-7-8-9-9-13z" fill="#E6B06A" stroke="#B9813A" strokeWidth="1.5" strokeLinejoin="round" />
-      <path d="M16 9c-2 4-4 7-4 13M16 9c2 4 4 7 4 13" stroke="#B9813A" strokeWidth="1.2" fill="none" />
-      <path d="M14 27h4" stroke="#8A5A2B" strokeWidth="1.6" strokeLinecap="round" />
+      <T d="M16 5c-1 5-10 7-10 14a10 9 0 0 0 20 0c0-7-9-9-10-14z" a="#F2A862" b="#E07F3A" />
+      <path d="M15 3.5h2l-.4 3h-1.2z" fill="#B9773E" />
     </>
   ),
   대파: (
     <>
-      <rect x="13" y="13" width="6" height="15" rx="3" fill="#F4F8EE" stroke="#BFD6A8" />
-      <path d="M14 14C12 9 10 6 8 3M16 14V3M18 14c2-5 4-8 6-11" stroke="#4CB860" strokeWidth="3" strokeLinecap="round" fill="none" />
+      <path d="M14 15C12 10 10 6 7 3l2-1c3 3 5 7 6 12zM17 15c2-5 4-9 7-12l2 1c-3 3-5 7-6 11z" fill="#5FB043" />
+      <path d="M15 14.5V2.5h2v12z" fill="#77C450" />
+      <T d="M12.5 14h7v13a3.5 3.5 0 0 1-7 0z" a="#F4F7EC" b="#DDE6CC" />
     </>
   ),
   감자: (
     <>
-      <path d="M6 18c0-6 5-10 11-10s9 4 9 9-4 9-11 9c-5 0-9-3-9-8z" fill="#D9A66B" stroke="#A8743C" strokeWidth="1.5" />
-      <circle cx="12" cy="15" r="1" fill="#A8743C" />
-      <circle cx="19" cy="13" r="1" fill="#A8743C" />
-      <circle cx="17" cy="21" r="1" fill="#A8743C" />
+      <T d="M5 18c0-7 5-11 12-11s10 4 10 10-4 10-12 10C9 27 5 23 5 18z" a="#E6B865" b="#CC9842" />
+      <circle cx="11" cy="15" r="1" fill="#B98535" />
+      <circle cx="20" cy="13" r="1" fill="#A8772D" />
+      <circle cx="18" cy="22" r="1" fill="#A8772D" />
     </>
   ),
   콩나물: (
     <>
-      <path d="M10 9c0 7 2 12 4 19M17 8c0 7-1 13-1 20M23 10c-1 7-3 12-5 18" stroke="#E7EDD9" strokeWidth="2.4" strokeLinecap="round" fill="none" />
-      <path d="M10 9c0 7 2 12 4 19M17 8c0 7-1 13-1 20M23 10c-1 7-3 12-5 18" stroke="#B9C7A0" strokeWidth="0.8" strokeLinecap="round" fill="none" />
-      <ellipse cx="10" cy="7.5" rx="2.6" ry="2.2" fill="#F7D24A" />
-      <ellipse cx="17" cy="6.5" rx="2.6" ry="2.2" fill="#F7D24A" />
-      <ellipse cx="23" cy="8.5" rx="2.6" ry="2.2" fill="#F7D24A" />
+      <path d="M9 8c0 8 2 13 4 20M16 7c0 8-.5 14-.5 21M23 9c-1 8-3 13-5 19" stroke="#E7EDD6" strokeWidth="2.6" strokeLinecap="round" fill="none" />
+      <ellipse cx="9" cy="6.5" rx="3" ry="2.4" fill="#F7D24A" />
+      <ellipse cx="16" cy="5.5" rx="3" ry="2.4" fill="#F7D24A" />
+      <ellipse cx="23" cy="7.5" rx="3" ry="2.4" fill="#EDBF2C" />
     </>
   ),
   바나나: (
     <>
-      <path d="M6 10c1 9 7 15 17 14 2 0 3-1 3-2-9 0-14-5-16-12z" fill="#FFD84D" stroke="#D9A21F" strokeWidth="1.5" strokeLinejoin="round" />
-      <path d="M6 10l-1-3 3 .5z" fill="#6B4A2B" />
+      <T d="M5 9c1 10 8 17 19 16 2 0 3-1 3-2.5-10 0-15-5-17-13z" a="#FFDB45" b="#F2BC24" />
+      <path d="M5 9L3.5 5.5l3 .5zM26 23.5l2 .5-1 1.5z" fill="#7A5530" />
     </>
   ),
   쌀: (
     <>
-      <path d="M5 16h22a11 10 0 0 1-22 0z" fill="#5C7D8C" />
-      <path d="M7 16c0-5 4-8 9-8s9 3 9 8z" fill="#fff" stroke="#C9D3D5" strokeWidth="1.2" />
+      <path d="M6 15c0-5 4.5-8 10-8s10 3 10 8z" fill="#F7FAFB" />
+      <path d="M16 7c5.5 0 10 3 10 8H16z" fill="#E4EBED" />
+      <T d="M4 15h24a12 11 0 0 1-24 0z" a="#6A8C9B" b="#4E6F7D" />
     </>
   ),
   라면: (
     <>
-      <path d="M5 15h22a11 10 0 0 1-22 0z" fill="#E8485F" />
-      <path d="M8 15c1-2 2 0 3-2s2 0 3-2 2 0 3-2 2 0 3-2 2 0 3 0 1 2 2 2" stroke="#F7C948" strokeWidth="2" fill="none" strokeLinecap="round" />
-      <path d="M20 3l-4 12M24 4l-5 11" stroke="#6B4A2B" strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M20 2.5l-4 13M24.5 3.5l-5.5 12" stroke="#8A5A33" strokeWidth="1.8" strokeLinecap="round" />
+      <path d="M7 15c1.5-3 3 0 4.5-3s3 0 4.5-3 3 0 4.5-3 3 0 4.5 1" stroke="#F7C948" strokeWidth="2.2" fill="none" strokeLinecap="round" />
+      <T d="M4 15h24a12 11 0 0 1-24 0z" a="#EF5A6E" b="#D43C52" />
     </>
   ),
   식용유: (
     <>
-      <path d="M13 9h6v3l3 3v12a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V15l3-3z" fill="#FFE27A" stroke="#D9A21F" strokeWidth="1.5" strokeLinejoin="round" />
-      <rect x="12.5" y="5" width="7" height="4" rx="1" fill="#4CB860" />
-      <rect x="11.5" y="18" width="9" height="5" rx="1" fill="#fff" />
+      <T d="M13 9.5h6v3l3.5 3.5v11a1.5 1.5 0 0 1-1.5 1.5H11A1.5 1.5 0 0 1 9.5 27V16l3.5-3.5z" a="#FFD84D" b="#F0BE28" />
+      <rect x="12.5" y="5" width="7" height="4.5" rx="1" fill="#4CB860" />
+      <rect x="12" y="18" width="8" height="5.5" rx="1" fill="#FFF6D6" />
     </>
   ),
   간장: (
     <>
-      <path d="M13 10h6v3l3 3v11a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V16l3-3z" fill="#4A2E22" stroke="#2E1C14" strokeWidth="1.5" strokeLinejoin="round" />
+      <T d="M13 10h6v3l3.5 3.5v10.5a1.5 1.5 0 0 1-1.5 1.5H11A1.5 1.5 0 0 1 9.5 27V16.5l3.5-3.5z" a="#5A382A" b="#3E261C" />
       <rect x="12.5" y="5" width="7" height="5" rx="1" fill="#E8485F" />
-      <rect x="11.5" y="18" width="9" height="6" rx="1" fill="#F3E6D6" />
+      <rect x="12" y="18" width="8" height="6" rx="1" fill="#F3E6D6" />
     </>
   ),
   휴지: (
     <>
-      <path d="M6 9v14a8 3.5 0 0 0 16 0V9" fill="#fff" stroke="#9AA8AB" strokeWidth="1.5" />
-      <ellipse cx="14" cy="9" rx="8" ry="3.5" fill="#fff" stroke="#9AA8AB" strokeWidth="1.5" />
-      <ellipse cx="14" cy="9" rx="2.5" ry="1.2" fill="#C9D3D5" />
+      <T d="M6 9h16v15a8 3.5 0 0 1-16 0z" a="#F1F4F5" b="#D9E1E3" />
+      <ellipse cx="14" cy="9" rx="8" ry="3.5" fill="#E4EAEC" />
+      <ellipse cx="14" cy="9" rx="2.6" ry="1.2" fill="#B9C5C8" />
+      <path d="M22 14h5v12h-5z" fill="#E4EAEC" />
     </>
   ),
   키친타월: (
     <>
-      <rect x="9" y="5" width="12" height="22" rx="2" fill="#fff" stroke="#9AA8AB" strokeWidth="1.5" />
-      <path d="M9 11h12M9 17h12M9 23h12" stroke="#7FD4F5" strokeWidth="1.5" />
-      <path d="M21 9h4v16h-4" fill="#fff" stroke="#9AA8AB" strokeWidth="1.5" strokeLinejoin="round" />
+      <T d="M9 4h14v24H9z" a="#F3F6F7" b="#DCE4E7" />
+      <path d="M9 10h14v1.6H9zM9 17h14v1.6H9zM9 24h14v1.6H9z" fill="#7FC4EC" />
     </>
   ),
   주방세제: (
     <>
-      <path d="M11 13h10v13a2 2 0 0 1-2 2h-6a2 2 0 0 1-2-2z" fill="#7ED6A0" stroke="#3C9A63" strokeWidth="1.5" strokeLinejoin="round" />
-      <path d="M14 13V9h4v4M16 9V6h5" stroke="#3C9A63" strokeWidth="1.5" fill="none" strokeLinejoin="round" />
-      <circle cx="16" cy="20" r="2.5" fill="#fff" />
+      <path d="M14 13V8.5h4V13zM16 8.5V5.5h6v2h-4" fill="#2F8A56" />
+      <T d="M10 13h12v13.5a1.5 1.5 0 0 1-1.5 1.5h-9a1.5 1.5 0 0 1-1.5-1.5z" a="#86DBA6" b="#5EC085" />
+      <circle cx="16" cy="20" r="2.6" fill="#E8F8EE" />
     </>
   ),
   세탁세제: (
     <>
-      <path d="M7 11a3 3 0 0 1 3-3h9l4 4v14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z" fill="#6FA8F0" stroke="#3B72C0" strokeWidth="1.5" strokeLinejoin="round" />
-      <path d="M19 8v4h4" stroke="#3B72C0" strokeWidth="1.5" fill="none" />
-      <rect x="10" y="16" width="9" height="7" rx="1.5" fill="#fff" />
-      <rect x="12" y="4" width="5" height="4" rx="1" fill="#3B72C0" />
+      <rect x="11" y="3.5" width="6" height="4.5" rx="1" fill="#2F5FA8" />
+      <T d="M6 11a3 3 0 0 1 3-3h10l5 5v13.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 6 26.5z" a="#73ABF2" b="#4D8DE0" />
+      <rect x="9.5" y="16" width="10" height="7.5" rx="1.5" fill="#EAF3FD" />
     </>
   ),
   물티슈: (
     <>
-      <rect x="5" y="10" width="22" height="14" rx="4" fill="#DDF3FB" stroke="#7FB8CC" strokeWidth="1.5" />
-      <rect x="11" y="12.5" width="10" height="5" rx="2.5" fill="#fff" stroke="#7FB8CC" strokeWidth="1.2" />
+      <T d="M4 11a3 3 0 0 1 3-3h18a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z" a="#C3E8F6" b="#A3D9EE" />
+      <rect x="10" y="11.5" width="12" height="5.5" rx="2.75" fill="#FFFFFF" />
     </>
   ),
   쓰레기봉투: (
     <>
-      <path d="M10 12c-3 3-4 7-4 10a4 4 0 0 0 4 4h12a4 4 0 0 0 4-4c0-3-1-7-4-10z" fill="#5F7276" stroke="#3D5256" strokeWidth="1.5" strokeLinejoin="round" />
-      <path d="M12 12l-2-5 6 3 6-3-2 5" fill="#5F7276" stroke="#3D5256" strokeWidth="1.5" strokeLinejoin="round" />
+      <path d="M11.5 11l-2.5-6 7 3.5 7-3.5-2.5 6z" fill="#55686D" />
+      <T d="M10 11c-3.5 3.5-4.5 8-4.5 11a4.5 4.5 0 0 0 4.5 4.5h12a4.5 4.5 0 0 0 4.5-4.5c0-3-1-7.5-4.5-11z" a="#71858A" b="#55686D" />
     </>
   ),
 };
@@ -147,26 +152,25 @@ const ART: Record<string, ReactNode> = {
 // 그림이 없는 물건: 회색 장바구니
 const FALLBACK = (
   <>
-    <path d="M5 8h3l3 13h12l2-9H10" fill="none" stroke="#5F7276" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-    <circle cx="13" cy="25" r="1.8" fill="#5F7276" />
-    <circle cx="21" cy="25" r="1.8" fill="#5F7276" />
+    <path d="M10.5 11l3-6M21.5 11l-3-6" stroke="#7D8C90" strokeWidth="2" strokeLinecap="round" />
+    <T d="M4 11h24l-2 13a3 3 0 0 1-3 2.5H9A3 3 0 0 1 6 24z" a="#A9B6B9" b="#8A999D" />
   </>
 );
 
 // 같은 물건을 다르게 부르는 이름 (가정: 자주 쓸 만한 것만 넣었어요)
 const ALIAS: Record<string, string> = { 달걀: "계란", 파: "대파", 요거트: "요구르트", 휴지통봉투: "쓰레기봉투" };
 
-export default function ItemArt({ name, onCyan = false }: { name: string; onCyan?: boolean }) {
+export default function ItemArt({ name }: { name: string }) {
   const key = name.trim().replace(/\s+/g, "");
   const art = ART[key] ?? ART[ALIAS[key] ?? ""] ?? FALLBACK;
   return (
-    <span
-      aria-hidden
-      className={`grid size-7 shrink-0 place-items-center rounded-full ${onCyan ? "bg-paper" : "bg-paper-2"}`}
-    >
-      <svg viewBox="0 0 32 32" className="size-[22px]">
-        {art}
-      </svg>
-    </span>
+    <svg viewBox="0 0 32 32" aria-hidden className="size-7 shrink-0">
+      <defs>
+        <clipPath id="ia-right">
+          <rect x="16" y="0" width="16" height="32" />
+        </clipPath>
+      </defs>
+      {art}
+    </svg>
   );
 }
