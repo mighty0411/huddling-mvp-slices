@@ -45,10 +45,12 @@ export default function FinishButton({
 
   return (
     <>
-      {/* 하단 탭 바로 위에 붙어요. 탭 높이 = 63px + 아래 여백 max(8px, 홈 막대 자리) */}
+      {/* 하단 탭 바로 위에 붙어요. 탭 높이 = 63px + 아래 여백 max(8px, 홈 막대 자리)
+          2026-12-21: 탭 위 모서리가 둥글어져서, 이 줄을 16px 더 아래(탭 뒤)까지 늘려 모서리 틈에 회색 바탕이 보이지 않게 해요.
+          늘린 만큼 아래 안쪽 여백(pb-4)을 줘서 내용 자리는 그대로예요. */}
       <form
         action={action}
-        className="fixed inset-x-0 bottom-[calc(3.9375rem+max(0.5rem,env(safe-area-inset-bottom)))] z-10 border-t border-line bg-paper/95 backdrop-blur-sm"
+        className="fixed inset-x-0 bottom-[calc(2.9375rem+max(0.5rem,env(safe-area-inset-bottom)))] z-10 border-t border-line bg-paper pb-4"
       >
         <div className="mx-auto flex max-w-md flex-col gap-1.5 px-5 py-2.5">
           {state?.error && !open && <p className="msg-error">{state.error}</p>}
