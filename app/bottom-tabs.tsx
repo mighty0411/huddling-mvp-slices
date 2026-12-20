@@ -60,8 +60,31 @@ const line = {
 };
 const solid = { viewBox: "0 0 24 24", className: "size-6", "aria-hidden": true };
 const WHITE = { fill: "none", stroke: "#fff", strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
-const GEAR =
-  "M10.3 2.5h3.4l.6 2.6 2 .9 2.3-1.4 2.4 2.4-1.4 2.3.9 2 2.6.6v3.4l-2.6.6-.9 2 1.4 2.3-2.4 2.4-2.3-1.4-2 .9-.6 2.6h-3.4l-.6-2.6-2-.9-2.3 1.4-2.4-2.4 1.4-2.3-.9-2-2.6-.6v-3.4l2.6-.6.9-2-1.4-2.3 2.4-2.4 2.3 1.4 2-.9z";
+
+// 장보기 설정 아이콘의 작은 톱니 (2026-12-21): 큰 톱니를 줄이면 이가 뭉개져서, 작은 크기용으로 따로 그려요.
+// 가운데 (18, 17) · 몸통 반지름 3.2 · 이 6개(길이 1.9). 뒤에 흰 테두리를 깔아 장바구니와 떨어져 보이게 해요.
+const TEETH = [0, 60, 120, 180, 240, 300].map((deg) => {
+  const r = (deg * Math.PI) / 180;
+  const [dx, dy] = [Math.sin(r), -Math.cos(r)];
+  return { x1: 18 + dx * 3, y1: 17 + dy * 3, x2: 18 + dx * 4.9, y2: 17 + dy * 4.9 };
+});
+function SmallGear({ solid }: { solid: boolean }) {
+  return (
+    <g strokeLinecap="round">
+      {/* 흰 테두리 (장바구니와 사이 띄우기) */}
+      <circle cx="18" cy="17" r="4.6" fill="#fff" />
+      {TEETH.map((t, i) => (
+        <line key={`h${i}`} {...t} stroke="#fff" strokeWidth={4.4} />
+      ))}
+      {/* 톱니 */}
+      {TEETH.map((t, i) => (
+        <line key={i} {...t} stroke="currentColor" strokeWidth={2.2} />
+      ))}
+      <circle cx="18" cy="17" r="3.2" fill={solid ? "currentColor" : "#fff"} stroke="currentColor" strokeWidth={1.8} />
+      <circle cx="18" cy="17" r="1.1" fill={solid ? "#fff" : "currentColor"} />
+    </g>
+  );
+}
 
 const tabs = [
   {
@@ -110,20 +133,14 @@ const tabs = [
       <svg {...solid}>
         <path d="M2.5 9h15l-1.4 8a2.6 2.6 0 0 1-2.6 2.2H6.5A2.6 2.6 0 0 1 3.9 17z" fill="currentColor" />
         <path d="M6.2 9l2.6-5M13.8 9l-2.6-5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" />
-        <g transform="translate(12.4 11.4) scale(0.5)">
-          <path d={GEAR} fill="currentColor" stroke="#fff" strokeWidth={3.2} strokeLinejoin="round" />
-          <circle cx="12" cy="12" r="3.4" fill="#fff" />
-        </g>
+        <SmallGear solid />
       </svg>
     ),
     off: (
       <svg {...line}>
         <path d="M3 9.5h14l-1.3 7.4a2.4 2.4 0 0 1-2.4 2H6.7a2.4 2.4 0 0 1-2.4-2z" />
         <path d="M6.5 9.5l2.4-4.8M13.5 9.5l-2.4-4.8" />
-        <g transform="translate(12.4 11.4) scale(0.5)">
-          <path d={GEAR} fill="#fff" strokeWidth={3.2} />
-          <circle cx="12" cy="12" r="3" fill="#fff" strokeWidth={3.2} />
-        </g>
+        <SmallGear solid={false} />
       </svg>
     ),
   },
