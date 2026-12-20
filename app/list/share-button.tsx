@@ -149,7 +149,7 @@ function AskRound() {
   return (
     <span
       aria-hidden
-      className="relative grid size-12 shrink-0 place-items-center rounded-full bg-paper-2 ring-2 ring-transparent transition-shadow group-hover:ring-brand"
+      className="relative grid size-12 shrink-0 place-items-center rounded-full bg-paper-2 ring-2 ring-transparent transition-shadow group-hover:ring-ink"
     >
       {/* 오즈 캐릭터 미소 (2026-12-21 사용자 제공 그림, public/oz-smile-2.webp 144px) */}
       {/* eslint-disable-next-line @next/next/no-img-element -- 48px 작은 그림 하나라 next/image 없이 써요 */}
