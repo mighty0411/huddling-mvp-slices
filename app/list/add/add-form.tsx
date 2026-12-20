@@ -38,18 +38,18 @@ export default function AddForm({ items, inList }: { items: Item[]; inList: stri
                   have
                     ? "cursor-not-allowed border-line bg-paper-2 text-ink-3"
                     : on
-                      ? "border-ink bg-cyan text-ink"
+                      ? "border-brand bg-brand-soft text-ink"
                       : "border-line bg-paper hover:bg-paper-2"
                 }`}
               >
                 <span
                   aria-hidden
                   className={`grid size-7 shrink-0 place-content-center rounded-lg border-2 ${
-                    have ? "border-ink/20 bg-ink/20" : on ? "border-ink bg-ink" : "border-ink/40"
+                    have ? "border-ink/20 bg-ink/20" : on ? "border-brand bg-brand" : "border-ink/40"
                   }`}
                 >
                   {(on || have) && (
-                    <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke={have ? "#FFFFFF" : "#02DDFF"} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+                    <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="#FFFFFF" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M3 8.5l3.2 3.2L13 4.8" />
                     </svg>
                   )}

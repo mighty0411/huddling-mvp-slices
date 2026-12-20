@@ -364,7 +364,7 @@ export const EDIT_ICON_BUTTON =
 
 // 캘린더에 넣어야 할 때의 같은 크기 버튼: 시안 바탕 (시안은 바탕에만, 글자·아이콘은 ink)
 const CALENDAR_NEEDED_BUTTON =
-  "grid size-12 shrink-0 place-items-center self-center rounded-xl border border-ink/80 bg-cyan text-ink transition-colors";
+  "grid size-12 shrink-0 place-items-center self-center rounded-xl border border-brand bg-brand text-paper transition-colors";
 
 export function PencilIcon() {
   return (
@@ -411,7 +411,7 @@ function DayCell({
       aria-label={`${month}월 ${day}일 ${WEEKDAYS[wd]}${today ? " (오늘)" : ""}`}
       onClick={() => onPick(ymd)}
       className={`flex flex-col items-center justify-center rounded-xl border transition-colors ${big ? "min-h-16 gap-0.5" : "min-h-11"} ${
-        on ? "border-ink bg-cyan text-ink" : today ? "border-ink/40 bg-paper" : "border-transparent bg-paper hover:bg-paper-2"
+        on ? "border-brand bg-brand text-paper" : today ? "border-ink/40 bg-paper" : "border-transparent bg-paper hover:bg-paper-2"
       } disabled:cursor-not-allowed disabled:text-ink-3/50 disabled:hover:bg-paper`}
     >
       {big && <span className={`text-xs ${on ? "font-semibold" : "text-ink-3"}`}>{today ? "오늘" : WEEKDAY_SHORT[wd]}</span>}

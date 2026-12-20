@@ -133,7 +133,7 @@ export default function TimeSelect({
                 onClick={() => pick(t)}
                 onPointerMove={() => setActive(i)}
                 className={`flex min-h-12 cursor-pointer items-center justify-between rounded-lg px-3 ${
-                  on ? "bg-cyan font-semibold" : i === active ? "bg-paper-2" : ""
+                  on ? "bg-brand font-semibold text-paper" : i === active ? "bg-paper-2" : ""
                 }`}
               >
                 {timeLabel(t)}

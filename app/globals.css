@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
 /* 디자인 규칙 (PRODUCT.md "Brand Commitments")
-   - 주색 시안은 바탕으로만 써요. 글자색으로 쓰지 않아요. 시안 위 글자는 잉크색.
+   - 2026-12-21: 주색을 시안(#02DDFF)에서 파랑 #536DFE로 바꿨어요 (무드보드). 주색 바탕 위 글자는 흰색·굵게.
    - 흰 배경 + 잉크 글자. 오류·성공·비활성은 시스템 색. */
 @theme {
-  --color-cyan: #02ddff; /* 주색: 바탕 전용 */
-  --color-cyan-soft: #ccf8ff; /* 주색을 옅게 한 바탕 (가족 표시) */
+  --color-brand: #536dfe; /* 주색 (2026-12-21, 전 시안 #02ddff) */
+  --color-brand-soft: #e8ecff; /* 주색을 옅게 한 바탕 (가족 표시, 고른 칸) */
   --color-ink: #001114; /* 글자 */
   --color-ink-2: #3d5256; /* 보조 글자 (흰 배경 대비 7:1 이상) */
   --color-ink-3: #5f7276; /* 더 옅은 보조 글자 (대비 4.8:1) */
@@ -36,7 +36,7 @@
     word-break: keep-all;
   }
   ::selection {
-    background: var(--color-cyan);
+    background: var(--color-brand-soft);
     color: var(--color-ink);
   }
   :focus-visible {
@@ -71,9 +71,9 @@
     @apply mt-2 self-start text-sm text-ink-3 underline hover:text-ink;
   }
 
-  /* 버튼: 큰 주 버튼 하나 + 보조 버튼 */
+  /* 버튼: 큰 주 버튼 하나 + 보조 버튼 (주 버튼은 주색 바탕 + 흰 글자) */
   .btn-primary {
-    @apply flex min-h-14 w-full items-center justify-center gap-2 rounded-xl bg-cyan px-5 text-[1.0625rem] font-bold text-ink;
+    @apply flex min-h-14 w-full items-center justify-center gap-2 rounded-xl bg-brand px-5 text-[1.0625rem] font-bold text-paper;
     box-shadow: 0 1px 0 rgb(0 17 20 / 0.12), 0 6px 16px -8px rgb(0 17 20 / 0.35);
     transition:
       transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
@@ -123,7 +123,7 @@
     @apply border border-line bg-paper-2 text-ink-2;
   }
   .tag-family {
-    @apply bg-cyan-soft text-ink;
+    @apply bg-brand-soft text-ink;
   }
 
   /* 입력 칸 */
@@ -164,15 +164,15 @@
     @apply text-ink-3;
   }
 
-  /* 체크 칸: 크게, 체크하면 시안 바탕 + 잉크 체크 표시 */
+  /* 체크 칸: 크게, 체크하면 주색 바탕 + 흰 체크 표시 (2026-12-21) */
   .check-box {
     @apply size-7 shrink-0 cursor-pointer appearance-none rounded-lg border-2 border-ink/70 bg-paper bg-center bg-no-repeat;
     background-size: 16px 16px;
     transition: background-color 150ms, border-color 150ms;
   }
   .check-box:checked {
-    @apply border-ink bg-cyan;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23001114' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8.5l3.2 3.2L13 4.8'/%3E%3C/svg%3E");
+    @apply border-brand bg-brand;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23FFFFFF' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8.5l3.2 3.2L13 4.8'/%3E%3C/svg%3E");
   }
 
   /* 바텀시트: 아래에서 올라오는 창 (<dialog class="sheet">). 움직임 줄이기 설정이면 바로 나타나요 */

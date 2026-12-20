@@ -135,7 +135,7 @@ export default function BottomTabs() {
                   <span
                     className={
                       active
-                        ? "relative grid h-8 w-14 place-items-center rounded-full bg-cyan"
+                        ? "relative grid h-8 w-14 place-items-center rounded-full bg-brand-soft"
                         : "relative grid h-8 w-14 place-items-center"
                     }
                   >

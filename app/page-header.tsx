@@ -39,7 +39,7 @@ function BackButton({ fallback }: { fallback: string }) {
 export function Brand() {
   return (
     <div className="flex items-center gap-2">
-      <span aria-hidden className="size-3 rounded-full bg-cyan ring-1 ring-ink/80" />
+      <span aria-hidden className="size-3 rounded-full bg-brand" />
       <span className="text-[0.9375rem] font-bold tracking-[-0.02em]">챙겨와</span>
       {/* 설명 줄: 이름만으로는 무엇을 하는지 모를 수 있어서 옆에 함께 보여 줘요 */}
       <span className="text-[0.8125rem] text-ink-2">장보기 직전 1분 점검</span>

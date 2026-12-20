@@ -69,7 +69,7 @@ export default function FinishButton({
               onClick={uncheckedCount > 0 ? () => setAsking(true) : undefined}
               disabled={pending}
               // 2026-12-20: 늘 시안 (사용자 결정). 다 담았는지는 왼쪽 '다 담았어요'로 알려 줘요.
-              className="min-h-12 shrink-0 rounded-xl bg-cyan px-5 text-[0.9375rem] font-semibold text-ink transition-[filter] hover:brightness-95 disabled:opacity-50"
+              className="min-h-12 shrink-0 rounded-xl bg-brand px-5 text-[0.9375rem] font-semibold text-paper transition-[filter] hover:brightness-95 disabled:opacity-50"
             >
               {pending ? "끝내는 중…" : "장보기 완료"}
             </button>

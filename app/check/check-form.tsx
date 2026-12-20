@@ -31,17 +31,17 @@ export default function CheckForm({ items }: { items: Item[] }) {
                 aria-pressed={on}
                 onClick={() => toggle(item.id)}
                 className={`flex min-h-13 w-full items-center gap-2 rounded-xl border px-3 text-left font-medium transition-colors ${
-                  on ? "border-ink bg-cyan text-ink" : "border-line bg-paper hover:bg-paper-2"
+                  on ? "border-brand bg-brand-soft text-ink" : "border-line bg-paper hover:bg-paper-2"
                 }`}
               >
                 <span
                   aria-hidden
                   className={`grid size-7 shrink-0 place-content-center rounded-lg border-2 ${
-                    on ? "border-ink bg-ink" : "border-ink/40"
+                    on ? "border-brand bg-brand" : "border-ink/40"
                   }`}
                 >
                   {on && (
-                    <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="#02DDFF" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+                    <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="#FFFFFF" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M3 8.5l3.2 3.2L13 4.8" />
                     </svg>
                   )}

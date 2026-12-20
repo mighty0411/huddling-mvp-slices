@@ -162,14 +162,14 @@ function copyOldWay(text: string): boolean {
 }
 
 // 버튼 안 프로필 이미지 (2026-12-20): 원 모양 바탕 + 꽉 찬 사람 모양. 사진 기능이 없어서 그림으로 대신해요.
-// onCyan: 시안 버튼 안에서는 흰 원, 흰 버튼 안에서는 시안 원 (시안은 바탕에만, 사람은 ink)
+// onCyan: 주색 버튼 안에서는 흰 원 + 주색 사람, 흰 버튼 안에서는 주색 원 + 흰 사람 (2026-12-21 주색 변경)
 function ProfileIcon({ onCyan = false }: { onCyan?: boolean }) {
   return (
     <span
       aria-hidden
-      className={`grid size-7 shrink-0 place-items-end overflow-hidden rounded-full ${onCyan ? "bg-paper" : "bg-cyan"}`}
+      className={`grid size-7 shrink-0 place-items-end overflow-hidden rounded-full ${onCyan ? "bg-paper" : "bg-brand"}`}
     >
-      <svg viewBox="0 0 28 28" className="size-7 text-ink" fill="currentColor">
+      <svg viewBox="0 0 28 28" className={`size-7 ${onCyan ? "text-brand" : "text-paper"}`} fill="currentColor">
         <circle cx="14" cy="11" r="5" />
         <path d="M4.5 28c0-5.8 4.3-9.5 9.5-9.5s9.5 3.7 9.5 9.5z" />
       </svg>
