@@ -7,6 +7,7 @@
 import { useEffect, useOptimistic, useState, useTransition } from "react";
 import { removeFrequentItem, restoreFrequentItem, type RemovedItem } from "./actions";
 import { particle } from "./add-form";
+import ItemArt from "../item-art";
 
 export type FrequentItem = { id: string; name: string };
 
@@ -60,10 +61,12 @@ export default function ItemsList({ items }: { items: FrequentItem[] }) {
       {optimistic.length === 0 ? (
         <p className="panel lead">자주 사는 물건을 더해 주세요</p>
       ) : (
-        <ol className="rows">
+        <ol className="rows rows-plain">
           {optimistic.map((item) => (
-            <li key={item.id} className="row py-2">
-              <span className="min-w-0 flex-1 break-words">{item.name}</span>
+            <li key={item.id} className="row py-1.5">
+              {/* 2026-12-21: 장보기 목록과 같은 모양 (물건 그림 + 선 없는 흰 카드) */}
+              <ItemArt name={item.name} />
+              <span className="min-w-0 flex-1 break-words font-medium">{item.name}</span>
               {/* 빼기: 원 안에 − 아이콘. 화면 읽기 프로그램에는 "우유 빼기"로 읽혀요. 누르는 자리는 44px. */}
               <button
                 type="button"

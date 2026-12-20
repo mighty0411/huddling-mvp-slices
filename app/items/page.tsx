@@ -10,7 +10,7 @@ import ItemsSkeleton from "./items-skeleton";
 
 export default function ItemsPage() {
   return (
-    <main className="page">
+    <main className="page page-tinted">
       {/* 화면 제목(h1)은 맨 위 헤더에 있어요 (app/page-header.tsx). 그 아래 내용 맨 위에 할 일 한 줄. */}
       <p className="page-hint">{PAGE_HINTS.items}</p>
       {/* 돌아가는 길은 맨 위 헤더의 ← 버튼이에요 (2026-12-20, app/page-header.tsx). */}

@@ -18,7 +18,7 @@ export default function ItemsSkeleton() {
         <p className="row-head">
           <span>자주 사는 물건을 불러오는 중이에요…</span>
         </p>
-        <ol aria-hidden className="rows motion-safe:animate-pulse">
+        <ol aria-hidden className="rows rows-plain motion-safe:animate-pulse">
           {Array.from({ length: 8 }, (_, i) => (
             <li key={i} className="row py-2">
               <span className={`h-3.5 rounded-full bg-paper-2 ${i % 3 === 0 ? "w-20" : i % 3 === 1 ? "w-14" : "w-24"}`} />
