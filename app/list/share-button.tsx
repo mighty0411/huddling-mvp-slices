@@ -93,18 +93,20 @@ export default function ShareButton({
     return (
       <section aria-label="가족에게 묻기" className="flex flex-col gap-3 rounded-xl bg-paper-2 p-4">
         {shared ? (
-          <div className="flex items-center justify-between gap-3">
-            <div className="flex flex-col gap-0.5">
-              <p className="font-semibold">가족에게 물어봤어요</p>
-              <p className="text-sm text-ink-2">가족이 적으면 &lsquo;가족&rsquo;으로 보여요.</p>
-            </div>
+          // 2026-12-20: 버튼을 왼쪽에, 버튼 안에 프로필 아이콘 (사용자 요청)
+          <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={onAsk}
-              className="min-h-12 shrink-0 rounded-xl border border-ink bg-paper px-4 text-sm font-semibold text-ink transition-colors hover:bg-paper-2"
+              className="inline-flex min-h-12 shrink-0 items-center gap-1.5 rounded-xl border border-ink bg-paper pr-4 pl-3 text-sm font-semibold text-ink transition-colors hover:bg-paper-2"
             >
+              <ProfileIcon />
               가족에게 묻기
             </button>
+            <div className="flex min-w-0 flex-col gap-0.5">
+              <p className="font-semibold">가족에게 물어봤어요</p>
+              <p className="text-sm text-ink-2">가족이 적으면 &lsquo;가족&rsquo;으로 보여요.</p>
+            </div>
           </div>
         ) : (
           <>
@@ -117,6 +119,7 @@ export default function ShareButton({
               onClick={onAsk}
               className="btn-primary"
             >
+              <ProfileIcon />
               가족에게 묻기
             </button>
           </>
@@ -156,4 +159,15 @@ function copyOldWay(text: string): boolean {
   }
   document.body.removeChild(box);
   return ok;
+}
+
+// 버튼 안 프로필 아이콘 (원 안에 사람). 글자 색을 따라가요. (2026-12-20)
+function ProfileIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="size-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <circle cx="12" cy="12" r="9.5" />
+      <circle cx="12" cy="10" r="3" />
+      <path d="M6.5 18.5a6.5 6.5 0 0 1 11 0" />
+    </svg>
+  );
 }
