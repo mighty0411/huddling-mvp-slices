@@ -170,11 +170,16 @@ function AlreadyChecked({ trip }: { trip: OpenTrip }) {
         <Link href="/list" className="btn-primary">
           장보기 목록 보기
         </Link>
-        {/* 아직 가족에게 묻지 않았을 때만 보여요 (S6과 같은 버튼). */}
-        {!trip.shared_at && (
-          <ShareButton tripId={trip.id} shareToken={trip.share_token} variant="secondary" />
-        )}
       </div>
+
+      {/* 장보기 목록과 같은 회색 카드 (2026-12-20). 보내기 전: 설명 + 테두리 버튼, 보낸 뒤: '물어봤어요 · 다시 묻기' 한 줄 */}
+      <ShareButton
+        tripId={trip.id}
+        shareToken={trip.share_token}
+        shared={!!trip.shared_at}
+        variant="card"
+        cardButton="secondary"
+      />
 
       <p className="text-[0.8125rem] text-ink-3">
         다음 점검은 &lsquo;장보기 완료&rsquo;를 누른 뒤에 할 수 있어요.

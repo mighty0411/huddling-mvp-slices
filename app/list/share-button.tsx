@@ -14,6 +14,7 @@ export default function ShareButton({
   shareToken,
   variant = "primary",
   shared = false,
+  cardButton = "primary",
 }: {
   tripId: string;
   shareToken: string;
@@ -22,6 +23,8 @@ export default function ShareButton({
   // 점검 화면에서는 '장보기 목록 보기'가 주 버튼이라 테두리 버튼으로 써요.
   // 장보기 목록은 "card": 회색 카드 안에 묶어서 목록과 나눠 보여요.
   variant?: "primary" | "secondary" | "card";
+  // 카드 안 '가족에게 묻기' 버튼 모양. 점검 요약은 '장보기 목록 보기'가 시안이라 테두리 버튼으로 써요 (2026-12-20).
+  cardButton?: "primary" | "secondary";
 }) {
   const [link, setLink] = useState<string | null>(null);
   const [copied, setCopied] = useState<"" | "ok" | "fail">("");
@@ -95,7 +98,11 @@ export default function ShareButton({
               <p className="font-semibold">가족에게 물어보기</p>
               <p className="text-sm text-ink-2">링크를 보내면 가족이 필요한 걸 직접 적어요.</p>
             </div>
-            <button type="button" onClick={onAsk} className="btn-primary">
+            <button
+              type="button"
+              onClick={onAsk}
+              className={cardButton === "primary" ? "btn-primary" : "btn-secondary"}
+            >
               가족에게 묻기
             </button>
           </>
