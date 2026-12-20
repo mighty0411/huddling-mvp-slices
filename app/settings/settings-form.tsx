@@ -369,13 +369,13 @@ export function CardTitle({ n, children }: { n?: number; children: React.ReactNo
 // 카드 제목 아래 내용은 번호 동그라미(20px) + 간격(8px) = 28px 들여서 제목 글자와 같은 줄에서 시작해요 (2026-12-20).
 const CARD_INDENT = "pl-7";
 
-// 카드 오른쪽 '바꾸기' 아이콘 버튼 (2026-12-20: 큰 버튼이 카드를 너무 크게 만들어서). 누르는 자리는 44px.
+// 카드 오른쪽 '바꾸기' 아이콘 버튼 (2026-12-20: 큰 버튼이 카드를 너무 크게 만들어서). 48px = 가이드의 보조 버튼 높이.
 export const EDIT_ICON_BUTTON =
-  "grid size-11 shrink-0 place-items-center self-center rounded-xl border border-line bg-paper text-ink transition-colors hover:bg-paper-2";
+  "grid size-12 shrink-0 place-items-center self-center rounded-xl border border-line bg-paper text-ink transition-colors hover:bg-paper-2";
 
 // 캘린더에 넣어야 할 때의 같은 크기 버튼: 시안 바탕 (시안은 바탕에만, 글자·아이콘은 ink)
 const CALENDAR_NEEDED_BUTTON =
-  "grid size-11 shrink-0 place-items-center self-center rounded-xl border border-ink/80 bg-cyan text-ink transition-colors";
+  "grid size-12 shrink-0 place-items-center self-center rounded-xl border border-ink/80 bg-cyan text-ink transition-colors";
 
 export function PencilIcon() {
   return (

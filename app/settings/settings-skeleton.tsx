@@ -12,7 +12,7 @@ function CardBone({ height, lines, icon = false }: { height: string; lines: stri
         ))}
         {!icon && <span className="mt-auto h-12 rounded-xl bg-line/70" />}
       </div>
-      {icon && <span className="size-11 self-center rounded-xl bg-line/70" />}
+      {icon && <span className="size-12 self-center rounded-xl bg-line/70" />}
     </div>
   );
 }
