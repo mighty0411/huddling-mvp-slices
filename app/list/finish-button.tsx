@@ -95,12 +95,19 @@ export default function FinishButton({
           className="flex flex-col gap-3 px-5 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))]"
         >
           <span aria-hidden className="mx-auto mb-2 h-1 w-10 rounded-full bg-line" />
-          <p id="finish-sheet-title" className="text-lg font-bold">
-            아직 안 담은 물건이 {uncheckedCount}개 있어요. 그래도 끝낼까요?
-          </p>
-          <p className="text-[0.9375rem] text-ink-3">
-            끝내면 안 담은 물건은 다음 장보기로 넘어가지 않아요.
-          </p>
+          {/* 2026-12-21 무드보드: 배치는 그대로, 내용만 '그림 → 굵은 제목 → 회색 설명' 가운데 정렬 (목록 없을 때 카드와 같은 구성) */}
+          <div className="flex flex-col items-center gap-3 text-center">
+            {/* eslint-disable-next-line @next/next/no-img-element -- 작은 그림 하나라 next/image 없이 써요 */}
+            <img src="/oz-smile-192.webp" alt="" width={96} height={96} className="size-24 rounded-full" />
+            <div className="flex flex-col gap-1">
+              <p id="finish-sheet-title" className="text-xl font-bold">
+                아직 안 담은 물건이 {uncheckedCount}개 있어요.
+                <br />
+                그래도 끝낼까요?
+              </p>
+              <p className="text-base text-ink-2 text-balance">끝내면 안 담은 물건은 다음 장보기로 넘어가지 않아요.</p>
+            </div>
+          </div>
           {state?.error && <p className="msg-error">{state.error}</p>}
           {/* 두 버튼을 한 줄에 나란히. 주 버튼(계속 장보기)은 오른쪽 */}
           <div className="mt-2 grid grid-cols-2 gap-3">
