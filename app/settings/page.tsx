@@ -42,7 +42,7 @@ async function Settings() {
 
   // 내 설정과 내 자주 사는 물건 개수만 읽어요. 다른 사람 것은 RLS가 막아요.
   const [{ data: setting, error }, { count: itemCount, error: countError }] = await Promise.all([
-    supabase.from("shopper_settings").select("weekday, shop_time, start_date").maybeSingle(),
+    supabase.from("shopper_settings").select("weekday, shop_time, start_date, calendar_added_for").maybeSingle(),
     supabase.from("frequent_items").select("id", { count: "exact", head: true }),
   ]);
 
@@ -56,7 +56,16 @@ async function Settings() {
       <SettingsSection
         itemCount={itemCount ?? 0}
         today={todayInSeoul()}
-        saved={setting ? { weekday: setting.weekday, time: setting.shop_time, startDate: setting.start_date } : null}
+        saved={
+          setting
+            ? {
+                weekday: setting.weekday,
+                time: setting.shop_time,
+                startDate: setting.start_date,
+                calendarAddedFor: setting.calendar_added_for,
+              }
+            : null
+        }
       />
     </>
   );

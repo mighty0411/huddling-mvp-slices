@@ -81,3 +81,8 @@ export function monthDay(ymd: string) {
   const [, m, d] = ymd.split("-").map(Number);
   return { month: m, day: d };
 }
+
+// 캘린더에 넣은 일정 표시 (예: "5 12:00"). 지금 설정과 같으면 캘린더에 이미 넣은 거예요 (2026-12-20).
+export function calendarKey(weekday: number, time: string): string {
+  return `${weekday} ${time.slice(0, 5)}`;
+}

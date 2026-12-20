@@ -40,7 +40,7 @@
 | `frequent_items` (자주 사는 물건) | `id`, `owner_id`, `name`, `created_at` | S2 |
 | `shopping_trips` (점검 1번 = 장보기 1번, D6) | `id`, `owner_id`, `status`(`open` / `done`), `checked_at`(점검 완료 시각), `share_token`, `shared_at`(공유 버튼 누른 시각), `finished_at`(장보기 완료 시각), `created_at` | S5 |
 | `trip_items` (이번 장보기 목록의 물건) | `id`, `trip_id`, `owner_id`, `name`, `source`(`scan` / `family` / `manual`), `checked`(샀는지), `removed`(뺐는지, S11), `created_at` | S5 |
-| `shopper_settings` (장보는 날·나가는 시간) | `owner_id`, `weekday`, `shop_time`(나가는 시각), `start_date`(첫 장보기 날짜), `updated_at` | S4 (나중) |
+| `shopper_settings` (장보는 날·나가는 시간) | `owner_id`, `weekday`, `shop_time`(나가는 시각), `start_date`(첫 장보기 날짜), `calendar_added_for`(캘린더에 넣은 일정), `updated_at` | S4 (나중) |
 
 - `owner_id`는 Supabase 로그인 사용자 id예요. 익명 로그인 사용자도 id가 있어요 (D1).
 - 장보는 사람 한 명당 `status = open`인 장보기는 **하나만** 있을 수 있어요.
@@ -150,9 +150,11 @@
     - 고른 첫 날짜부터 매주 같은 요일, 나가는 시각에 시작하는 일정 (첫 날짜가 지났으면 가장 가까운 그 요일부터)
     - 30분 전 알림
     - 일정 메모에 점검 화면 주소(`https://(사이트 주소)/check`)
+    - 일정 이름 "챙겨와 · 장보러 나가기 (토요일)", 알림 문구 "30분 뒤 장보러 나가요. 1분 점검하고 가세요" (2026-12-20)
+    - 받을 때 그때의 요일·시각을 `calendar_added_for`에 적어요. ③ 카드 한 줄이 이걸로 바뀌어요 (2026-12-20): 비어 있으면 "아직 캘린더에 넣지 않았어요…", 지금 설정과 다르면 "날을 바꿨어요. 다시 추가하고, 캘린더에 남은 예전 일정은 지워 주세요.", 같으면 "✓ 캘린더에 추가했어요". 넣어야 할 때는 아이콘 버튼이 시안 바탕이에요. (전: '날을 바꿨다면…' 문구가 늘 보였어요)
 - **DB**
-  - 표 `shopper_settings`: `owner_id`(uuid, 한 사람당 한 줄), `weekday`(0~6), `shop_time`(집에서 나가는 시각), `start_date`(첫 장보기 날짜, 2026-12-20 추가), `updated_at`
-  - 마이그레이션: `supabase/migrations/20261220000000_s4_start_date.sql`
+  - 표 `shopper_settings`: `owner_id`(uuid, 한 사람당 한 줄), `weekday`(0~6), `shop_time`(집에서 나가는 시각), `start_date`(첫 장보기 날짜, 2026-12-20 추가), `calendar_added_for`(캘린더에 넣은 요일·시각, 예: '5 12:00', 2026-12-20 추가), `updated_at`
+  - 마이그레이션: `supabase/migrations/20261220000000_s4_start_date.sql`, `supabase/migrations/20261220020000_s4_calendar_added.sql` (2026-12-20 SQL Editor에서 실행함)
 - **권한**: 장보는 사람은 **내 설정만** 보고 바꿀 수 있어요. 캘린더 파일도 내 설정으로만 만들어져요. (새 칸도 기존 RLS 정책이 그대로 지켜요)
 - **완료 조건** (2026-12-20 바뀜)
   - `/settings`에서 이번 주 토요일과 오후 2시를 고르면 "매주 토요일 오후 2시에 나가요. 오후 1시 30분에 점검을 알려 드려요. 첫 알림은 ○월 ○일이에요."가 보이고, 저장하면 카드에 "매주 토요일 오후 2시"가 보이고 새로고침해도 그대로다.

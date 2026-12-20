@@ -12,6 +12,7 @@ import { saveSettings, type SaveState } from "./actions";
 import {
   ALERT_TIMES,
   alertTimeOf,
+  calendarKey,
   WEEKDAYS,
   WEEKDAY_SHORT,
   addDaysYmd,
@@ -22,12 +23,20 @@ import {
   weekdayOf,
 } from "./schedule";
 
-type Saved = { weekday: number; time: string; startDate: string | null } | null;
+type Saved = {
+  weekday: number;
+  time: string;
+  startDate: string | null;
+  // '캘린더에 추가'를 눌렀을 때의 요일·시각 (예: "5 12:00"). 비어 있으면 아직 안 넣음 (2026-12-20)
+  calendarAddedFor?: string | null;
+} | null;
 
 export default function SettingsSection({ saved, today, itemCount }: { saved: Saved; today: string; itemCount: number }) {
   const [changing, setChanging] = useState(false);
   // '캘린더에 추가'를 누른 뒤 안내. 파일만 내려받아져서 화면이 그대로면 반응이 없어 보였어요 (2026-12-20).
   const [calendarHint, setCalendarHint] = useState<"" | "phone" | "pc">("");
+  // 방금 누른 일정. 서버에도 적히지만 화면을 새로 불러오기 전까지 이걸로 보여요.
+  const [addedKey, setAddedKey] = useState<string | null>(null);
 
   // ① 자주 사는 물건 카드 (맨 위). 처음 화면은 아래 날짜 정하기 단계(①②③)와 번호가 겹치지 않게 번호를 빼요.
   const numbered = !!saved;
@@ -59,6 +68,9 @@ export default function SettingsSection({ saved, today, itemCount }: { saved: Sa
   }
 
   const sentence = scheduleSentence(saved.weekday, saved.time);
+  // 캘린더 상태: 아직 안 넣음 / 날을 바꿔서 다시 넣어야 함 / 넣음 (2026-12-20). 늘 보이던 '날을 바꿨다면…' 문구 대신 필요할 때만 알려요.
+  const addedFor = addedKey ?? saved.calendarAddedFor ?? null;
+  const calendarState = !addedFor ? "none" : addedFor === calendarKey(saved.weekday, saved.time) ? "added" : "changed";
   return (
     <>
       {itemsCard}
@@ -98,15 +110,19 @@ export default function SettingsSection({ saved, today, itemCount }: { saved: Sa
             <CardTitle n={3}>캘린더 알림</CardTitle>
             <div className={`flex flex-col gap-1.5 ${CARD_INDENT}`}>
               <p className="text-xl font-bold tracking-[-0.02em]">{timeLabel(alertTimeOf(saved.time))}</p>
-              <p className="text-sm text-ink-2">매주 {WEEKDAYS[saved.weekday]} · 휴대폰 캘린더에 넣기</p>
+              <p className="text-sm text-ink-2">매주 {WEEKDAYS[saved.weekday]} 휴대폰 알림</p>
             </div>
           </div>
           {/* 누르면 캘린더 파일(.ics)을 받아요. 휴대폰에서는 "캘린더에 추가" 창이 떠요. (2026-12-20 ①②와 같은 아이콘 버튼) */}
           <a
             href="/settings/calendar"
             aria-label="캘린더에 추가"
-            className={EDIT_ICON_BUTTON}
-            onClick={() => setCalendarHint(window.matchMedia("(pointer: coarse)").matches ? "phone" : "pc")}
+            // 넣어야 할 때(아직 안 넣음·날 바뀜)는 버튼을 시안으로 칠해 눈에 띄게 해요
+            className={calendarState === "added" ? EDIT_ICON_BUTTON : CALENDAR_NEEDED_BUTTON}
+            onClick={() => {
+              setCalendarHint(window.matchMedia("(pointer: coarse)").matches ? "phone" : "pc");
+              setAddedKey(calendarKey(saved.weekday, saved.time));
+            }}
           >
             <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <rect x="3" y="5" width="18" height="16" rx="2" />
@@ -122,7 +138,7 @@ export default function SettingsSection({ saved, today, itemCount }: { saved: Sa
                 : "캘린더 파일(jangbogi.ics)을 내려받았어요. 파일을 열면 캘린더에 들어가요."}
             </p>
           )}
-          <p className="text-sm text-ink-3">날을 바꿨다면 다시 추가하고, 캘린더에 남은 예전 일정은 지워 주세요.</p>
+          {!calendarHint && <CalendarStatus state={calendarState} />}
         </div>
       </section>
       <p className="text-sm text-ink-2">
@@ -293,6 +309,27 @@ function ScheduleForm({
   );
 }
 
+// ③ 캘린더 알림 카드의 상태 한 줄 (2026-12-20)
+function CalendarStatus({ state }: { state: "none" | "added" | "changed" }) {
+  if (state === "added") {
+    return (
+      <p className="flex items-center gap-1.5 text-sm text-ink-2" data-testid="calendar-status">
+        <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          <path d="M5 12.5l4.5 4.5L19 7.5" />
+        </svg>
+        캘린더에 추가했어요
+      </p>
+    );
+  }
+  return (
+    <p className="text-sm font-semibold text-ink" data-testid="calendar-status">
+      {state === "none"
+        ? "아직 캘린더에 넣지 않았어요. 오른쪽 버튼을 눌러 넣어 주세요."
+        : "날을 바꿨어요. 다시 추가하고, 캘린더에 남은 예전 일정은 지워 주세요."}
+    </p>
+  );
+}
+
 // 장보기 설정 카드 제목: 번호 + 이름 (2026-12-20). 1 물건 → 2 나가는 때 → 3 알림 순서로 읽혀요.
 // 아직 날을 안 정한 처음 화면은 아래 ①②③ 단계와 번호가 겹치지 않게 번호 없이 써요 (n 생략).
 export function CardTitle({ n, children }: { n?: number; children: React.ReactNode }) {
@@ -314,6 +351,10 @@ const CARD_INDENT = "pl-7";
 // 카드 오른쪽 '바꾸기' 아이콘 버튼 (2026-12-20: 큰 버튼이 카드를 너무 크게 만들어서). 누르는 자리는 44px.
 export const EDIT_ICON_BUTTON =
   "grid size-11 shrink-0 place-items-center self-center rounded-xl border border-line bg-paper text-ink transition-colors hover:bg-paper-2";
+
+// 캘린더에 넣어야 할 때의 같은 크기 버튼: 시안 바탕 (시안은 바탕에만, 글자·아이콘은 ink)
+const CALENDAR_NEEDED_BUTTON =
+  "grid size-11 shrink-0 place-items-center self-center rounded-xl border border-ink/80 bg-cyan text-ink transition-colors";
 
 export function PencilIcon() {
   return (
