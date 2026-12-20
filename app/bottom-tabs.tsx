@@ -140,9 +140,9 @@ export default function BottomTabs() {
                     }
                   >
                     {t.icon}
-                    {/* 가족이 넣은 새 물건 점: 아이콘 오른쪽 위, 시스템 빨강 8px + 흰 테두리 */}
+                    {/* 가족이 넣은 새 물건 점: 아이콘 오른쪽 위, 밝은 시스템 빨강(#FF3B30) + 흰 테두리 (2026-12-21) */}
                     {dot && (
-                      <span aria-hidden className="absolute top-0.5 right-3.5 size-2.5 rounded-full border-2 border-paper bg-error" />
+                      <span aria-hidden className="absolute top-0.5 right-3.5 size-2.5 rounded-full border-2 border-paper bg-[#ff3b30]" />
                     )}
                   </span>
                   {t.label}
