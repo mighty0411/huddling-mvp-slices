@@ -134,7 +134,8 @@ function AlreadyChecked({ trip }: { trip: OpenTrip }) {
   return (
     <>
       <section className="flex flex-col gap-1">
-        <p className="text-lg font-bold">이번 장보기는 이미 점검했어요</p>
+        {/* 이미 점검한 날에는 이 문장이 화면 맨 위 설명 한 줄이에요. 그래서 같은 크기(.page-hint, 24px) (2026-12-21) */}
+        <p className="page-hint">이번 장보기는 이미 점검했어요</p>
         {trip.checked_at && (
           <p className="text-[0.9375rem] text-ink-3">{formatTime(trip.checked_at)}에 점검했어요</p>
         )}
