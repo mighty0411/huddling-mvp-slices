@@ -4,6 +4,7 @@
 // - "처음 와서 뭘 해야 할지 모르겠다"는 의견으로 넣었어요. 실제 쓰는 순서대로 3단계.
 // - [알겠어요]를 누르면 바로 사라지고 다시 나오지 않아요.
 // - '봤다'는 표시는 이 휴대폰 브라우저에만 저장해요 (DB 변경 없음, 하단 탭 빨간 점과 같은 방식).
+import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
 
 const SEEN_KEY = "welcome-seen";
@@ -50,6 +51,13 @@ export default function WelcomeCard() {
           </li>
         ))}
       </ol>
+      {/* PRD: 처음 한 번 장보는 날을 정해요. 알림은 장보기 설정에서 받아요 (2026-12-21 사용자 요청으로 한 줄 더함) */}
+      <p className="text-sm text-ink-2">
+        장보는 날을 정하면 나가기 30분 전에 알림을 받아요.{" "}
+        <Link href="/settings" className="inline-flex min-h-11 items-center font-semibold text-ink underline underline-offset-4">
+          장보기 설정
+        </Link>
+      </p>
       <button
         type="button"
         className="btn-secondary"
