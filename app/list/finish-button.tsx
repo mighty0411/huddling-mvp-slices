@@ -93,9 +93,10 @@ export default function FinishButton({
       >
         <form
           action={action}
-          className="flex flex-col gap-3 px-5 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))]"
+          className="flex flex-col gap-3 px-5 pt-3 pb-[max(2.5rem,env(safe-area-inset-bottom))]"
         >
-          <span aria-hidden className="mx-auto mb-7 h-1 w-10 rounded-full bg-line" />
+          {/* 2026-12-21 사용자 요청: 그림 카드와 같은 간격. 위 40px(손잡이 12 + 4 + 12 + 12), 설명→버튼 24px, 아래 40px */}
+          <span aria-hidden className="mx-auto mb-3 h-1 w-10 rounded-full bg-line" />
           {/* 2026-12-21 무드보드: 배치는 그대로, 내용만 '그림 → 굵은 제목 → 회색 설명' 가운데 정렬 (목록 없을 때 카드와 같은 구성) */}
           <div className="flex flex-col items-center gap-5 text-center">
             <SceneArt kind="basket" />
@@ -110,7 +111,7 @@ export default function FinishButton({
           </div>
           {state?.error && <p className="msg-error">{state.error}</p>}
           {/* 두 버튼을 한 줄에 나란히. 주 버튼(계속 장보기)은 오른쪽 */}
-          <div className="mt-7 grid grid-cols-2 gap-3">
+          <div className="mt-3 grid grid-cols-2 gap-3">
             <button type="submit" disabled={pending} className="btn-secondary">
               {pending ? "끝내는 중…" : "그래도 끝내기"}
             </button>

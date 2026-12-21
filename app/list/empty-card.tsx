@@ -1,11 +1,12 @@
 import Link from "next/link";
 import SceneArt, { type SceneKind } from "./scene-art";
 
-// 2026-12-21 간격: 위 40px, 그림→제목 20px, 제목→설명 8px, 설명→버튼 40px
+// 2026-12-21 간격: 위·아래 40px, 그림→제목 20px, 제목→설명 8px, 설명→버튼 24px, 버튼 폭은 글자 길이만큼
+// (같은 날 사용자 요청: 빈 장보기 목록 카드와 같은 간격으로 같은 유형 모두 통일. 전: 설명→버튼 40px · 아래 32px · 버튼 카드 가득)
 // 목록이 없을 때 카드 (2026-12-21 무드보드 바텀시트 구성): 3D 그림 96px · 굵은 제목 · 회색 설명 · 버튼
 export default function EmptyCard({ art, title, desc, href, cta, primary }: { art: SceneKind; title: string; desc: string; href?: string; cta?: string; primary?: boolean }) {
   return (
-    <div className={`panel flex flex-col items-center gap-3 pt-10 text-center ${href && cta ? "pb-8" : "pb-10"}`}>
+    <div className="panel flex flex-col items-center gap-3 py-10 text-center">
       <div className="mb-2">
         <SceneArt kind={art} />
       </div>
@@ -13,9 +14,9 @@ export default function EmptyCard({ art, title, desc, href, cta, primary }: { ar
         <p className="text-xl font-bold">{title}</p>
         <p className="text-base break-keep text-balance text-ink-2">{desc}</p>
       </div>
-      {/* 버튼이 없는 카드(가족 링크의 닫힌·없는 링크)는 아래 여백만 같게 둬요 */}
+      {/* 버튼이 있어도 없어도 위아래 여백은 40px로 같아요 */}
       {href && cta && (
-      <Link href={href} className={`${primary ? "btn-primary" : "btn-secondary"} mt-7 min-h-12 w-full`}>
+      <Link href={href} className={`${primary ? "btn-primary" : "btn-secondary"} mt-3 min-h-12 w-auto`}>
         {cta}
       </Link>
       )}

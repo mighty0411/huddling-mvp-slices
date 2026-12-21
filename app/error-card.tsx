@@ -5,7 +5,7 @@ import SceneArt from "./list/scene-art";
 
 export default function ErrorCard({ retry }: { retry: () => void }) {
   return (
-    <div role="alert" className="panel flex flex-col items-center gap-3 pt-10 pb-8 text-center">
+    <div role="alert" className="panel flex flex-col items-center gap-3 py-10 text-center">
       <div className="mb-2">
         <SceneArt kind="memo" />
       </div>
@@ -13,7 +13,7 @@ export default function ErrorCard({ retry }: { retry: () => void }) {
         <p className="text-xl font-bold">잠깐 문제가 생겼어요</p>
         <p className="text-base break-keep text-balance text-ink-2">다시 시도해도 안 되면 잠시 뒤에 다시 열어 주세요.</p>
       </div>
-      <button type="button" onClick={() => retry()} className="btn-primary mt-7 min-h-12 w-full">
+      <button type="button" onClick={() => retry()} className="btn-primary mt-3 min-h-12 w-auto">
         다시 시도
       </button>
     </div>
