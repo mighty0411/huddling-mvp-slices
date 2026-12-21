@@ -41,11 +41,10 @@ export default function Landing() {
       {/* 첫 화면 */}
       <section className="flex max-w-md flex-col gap-5">
         <div className="flex flex-col gap-3">
-          <p className="text-[0.8125rem] font-semibold text-ink-3">집에서 장을 도맡아 보는 사람을 위해</p>
-          <h1 className="page-title">챙겨와</h1>
-          <p className="text-base text-ink-2">
-            장보러 나가기 직전 1분, 떨어진 물건을 고르고 가족에게 물어서 한 목록으로 챙겨요.
-          </p>
+          {/* 2026-12-22 사용자 결정(시안 A): 이름만으로는 무슨 서비스인지 몰라서 제목은 하는 일, 이름은 위 작은 줄로 */}
+          <p className="text-[0.8125rem] font-semibold text-ink-3">챙겨와 · 집에서 장을 도맡아 보는 사람을 위해</p>
+          <h1 className="page-title">장보기 직전 1분, 빠뜨린 물건 없이 챙겨요</h1>
+          <p className="text-base text-ink-2">떨어진 물건을 고르고, 가족에게 물어서 한 목록으로 장을 봐요.</p>
         </div>
         <Start />
       </section>
