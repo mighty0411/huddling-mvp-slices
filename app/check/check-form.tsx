@@ -60,10 +60,16 @@ export default function CheckForm({ items }: { items: Item[] }) {
 
       {/* 목록에 없는 물건 안내 (2026-12-16): 직접 적기(S9)는 점검 뒤 장보기 목록에서 해요. */}
       {/* '자주 사는 물건 수정' 링크는 2026-12-20 화면 위쪽(안내 문구 옆)으로 옮겼어요 (check/page.tsx). */}
-      <div className="flex flex-col items-start gap-1">
-        <p className="text-[0.875rem] text-ink-3">
-          목록에 없는 물건은 점검 뒤 장보기 목록에서 직접 적을 수 있어요.
-        </p>
+      {/* 2026-12-21 사용자 결정(시안 1): 작은 회색 글씨가 잘 안 보여서, 회색 안내 칸 + 연필 아이콘 + 질문으로 */}
+      <div className="flex items-start gap-3 rounded-xl bg-paper-2 p-4">
+        <svg viewBox="0 0 24 24" className="size-5 shrink-0 text-brand" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          <path d="M4 20h4L19 9l-4-4L4 16v4z" />
+          <path d="M13.5 6.5l4 4" />
+        </svg>
+        <div className="flex flex-col gap-0.5">
+          <p className="font-semibold text-ink">목록에 없는 물건이 있나요?</p>
+          <p className="text-sm text-ink-2">점검을 마친 뒤 장보기 목록에서 직접 적어요.</p>
+        </div>
       </div>
 
       {state?.error && <p className="msg-error">{state.error}</p>}
