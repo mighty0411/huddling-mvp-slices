@@ -3,7 +3,7 @@
 // - 처음 온 사람: ① 장보는 날 고르기 → ② 집에서 나가는 시간 → 저장 → ③ 캘린더에 추가
 // - 이미 정한 사람: '장보는 날' 카드 + 바꾸기, 아래에 캘린더에 추가
 // ① 1주일 줄은 언제나 일~토 순서. '다른 날짜'를 누르면 그 자리에서 한 달 달력으로 바뀌어요 (2026-12-20, 전: 바텀시트).
-//    고른 날부터 2주마다 같은 요일에 알림이 와요 (2026-12-21 바꿈, 전: D15 주 1번).
+//    고른 날부터 매주 같은 요일에 알림이 와요 (D15 주 1번. 2026-12-21 잠깐 2주마다였다가 되돌림).
 // ② 집에서 나가는 시간은 30분 단위. 나가기 30분 전에 점검 알림이 와요 (D14).
 //    점검은 집에서 냉장고를 보며 하는 일이라, 마트 도착이 아니라 '집에서 나가는 때'를 기준으로 해요.
 import { useActionState, useState } from "react";
@@ -185,7 +185,7 @@ function ScheduleForm({
   // inCard: 이미 정한 사람이 ② 카드 안에서 바꿀 때. 큰 단계 제목 대신 작은 이름표, 버튼은 오른쪽에 [취소][저장] (48px).
   inCard?: boolean;
 }) {
-  // 바꿀 때는 다음 장보는 날로 시작해요 (지났으면 2주씩 넘긴 날).
+  // 바꿀 때는 다음 장보는 날로 시작해요 (지났으면 1주씩 넘긴 날).
   const initialDate = saved ? nextShopDate(today, saved.weekday, saved.startDate) : null;
   const savedTime = saved?.time.slice(0, 5) ?? "";
   const [date, setDate] = useState<string | null>(initialDate);
@@ -283,7 +283,7 @@ function ScheduleForm({
             </div>
           )}
         </div>
-        {!inCard && <p className="text-sm text-ink-3">고른 날부터 2주마다 반복해요.</p>}
+        {!inCard && <p className="text-sm text-ink-3">고른 날부터 매주 반복해요.</p>}
       </section>
 
       <section className={`flex flex-col ${inCard ? "gap-2" : "gap-3"}`}>

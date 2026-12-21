@@ -31,11 +31,11 @@ export function alertTimeOf(time: string): string {
   return `${String(Math.floor(mins / 60)).padStart(2, "0")}:${String(mins % 60).padStart(2, "0")}`;
 }
 
-// 장보기는 2주마다 반복해요 (2026-12-21 사용자 결정, 전: 매주)
-export const REPEAT_WEEKS = 2;
-export const REPEAT_LABEL = "2주마다";
+// 장보기는 매주 반복해요 (2026-12-21 사용자 결정: 2주는 알림이 너무 멀어서 다시 매주로. 잠깐 2주마다였어요)
+export const REPEAT_WEEKS = 1;
+export const REPEAT_LABEL = "매주";
 
-// "2주마다 토요일 오후 2시"
+// "매주 토요일 오후 2시"
 export function scheduleSentence(weekday: number, time: string): string {
   return `${REPEAT_LABEL} ${WEEKDAYS[weekday]} ${timeLabel(time)}`;
 }
@@ -80,7 +80,7 @@ export function nextWeekdayFrom(from: string, weekday: number): string {
   return addDaysYmd(from, (weekday - weekdayOf(from) + 7) % 7);
 }
 
-// 다음 장보는 날: 고른 첫 날이 아직 안 지났으면 그 날, 지났으면 그 날부터 2주씩 더한 날 중 가장 가까운 날.
+// 다음 장보는 날: 고른 첫 날이 아직 안 지났으면 그 날, 지났으면 그 날부터 1주씩 더한 날 중 가장 가까운 날.
 // 예전 설정이라 첫 날이 없으면 가장 가까운 그 요일.
 export function nextShopDate(today: string, weekday: number, startDate: string | null): string {
   if (!startDate) return nextWeekdayFrom(today, weekday);
@@ -97,7 +97,8 @@ export function monthDay(ymd: string) {
 }
 
 // 캘린더에 넣은 일정 표시 (예: "5 12:00"). 지금 설정과 같으면 캘린더에 이미 넣은 거예요 (2026-12-20).
-// 2주 반복으로 바뀐 뒤(2026-12-21)에는 앞에 "2w"를 붙여요. 매주 일정을 넣었던 사람에게 '다시 넣기'가 보이게요.
+// 2026-12-21 잠깐 2주 반복일 때는 앞에 "2w"를 붙였어요. 매주로 돌아오며 붙이지 않아요:
+// 그때 2주 일정을 넣은 사람에게는 '다시 넣기'가 보이고, 그 전에 매주 일정을 넣은 사람은 그대로 '추가했어요'예요.
 export function calendarKey(weekday: number, time: string): string {
-  return `2w ${weekday} ${time.slice(0, 5)}`;
+  return `${weekday} ${time.slice(0, 5)}`;
 }
