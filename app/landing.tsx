@@ -3,6 +3,7 @@
 // - 구성: 첫 화면(이름 · 누구를 위한 것 · 무슨 서비스 · 시작하기) → 핵심 기능 3개(slices 핵심 흐름 순서) → 맨 아래 시작하기.
 // - 핵심 기능마다 아이폰 목업: 누르기 → 화면 바뀜 → 결과를 5초 한 바퀴로 반복 (app/landing-demo.tsx).
 // - 제목(h1)은 첫 화면에 하나만. 목업은 그림이라 화면 읽기에서 빠져요.
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import ItemArt from "./item-art";
@@ -37,25 +38,48 @@ const FEATURES = [
 
 export default function Landing() {
   return (
-    <main data-landing className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8 px-5 pt-10 pb-16">
+    <main data-landing className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-[3.75rem] px-5 pt-10 pb-16">
       {/* 첫 화면 */}
-      <section className="flex max-w-md flex-col gap-5">
+      {/* 2026-12-22 사용자 요청: 왼쪽 정렬, 제목 위에 '챙겨와' 로고(제목보다 조금 크게: 휴대폰 36px, PC 56px), 제목 40px 아주 굵게(휴대폰 폭은 28px).
+          제목은 하는 일(시안 A). 로고가 이름을 보여 줘서 작은 줄에서는 이름을 뺐어요 */}
+      {/* 2026-12-22 사용자 요청: 위아래 여백 넉넉하게, PC는 오른쪽에 캐릭터 자리(휴대폰은 글 아래) */}
+      {/* 바탕: 연한 주색을 화면 끝까지 깔아요(그림자+잘라내기 방법이라 가로 스크롤이 생기지 않아요). 위는 헤더에 붙여요 */}
+      <section className="-mt-10 grid items-center gap-6 bg-brand-soft py-8 shadow-[0_0_0_100vmax_var(--color-brand-soft)] [clip-path:inset(0_-100vmax)] md:grid-cols-2 md:gap-8 md:py-[3.75rem]">
+        {/* 설명 문장과 [시작하기] 사이 32px (2026-12-22 사용자 요청, 전 20px) */}
+        <div className="flex flex-col items-start gap-8">
         <div className="flex flex-col gap-3">
-          {/* 2026-12-22 사용자 결정(시안 A): 이름만으로는 무슨 서비스인지 몰라서 제목은 하는 일, 이름은 위 작은 줄로 */}
-          <p className="text-[0.8125rem] font-semibold text-ink-3">챙겨와 · 집에서 장을 도맡아 보는 사람을 위해</p>
-          <h1 className="page-title">장보기 직전 1분, 빠뜨린 물건 없이 챙겨요</h1>
+          <Image src="/logo.png" alt="챙겨와" width={116} height={40} priority className="mb-2 h-9 w-auto self-start md:h-14" />
+          <p className="text-[0.8125rem] font-semibold text-ink-3">집에서 장을 도맡아 보는 사람을 위해</p>
+          <h1 className="text-[1.75rem] leading-tight font-extrabold tracking-[-0.03em] text-balance md:text-[2.5rem]">
+            장보기 직전 1분, 빠뜨린 물건 없이 챙겨요
+          </h1>
           <p className="text-base text-ink-2">떨어진 물건을 고르고, 가족에게 물어서 한 목록으로 장을 봐요.</p>
         </div>
         <Start />
+        </div>
+        {/* 캐릭터 (2026-12-22 사용자 제공 그림). 바탕은 섹션 전체의 연한 주색. 꾸밈 그림이라 화면 읽기에서 빼요 */}
+        <div aria-hidden className="flex aspect-[16/9] w-full items-center justify-center md:aspect-[5/4]">
+          <Image
+            src="/hero-character.webp"
+            alt=""
+            width={618}
+            height={749}
+            priority
+            sizes="(min-width: 768px) 360px, 240px"
+            className="h-full w-auto object-contain md:h-[90%]"
+          />
+        </div>
       </section>
 
       {/* 핵심 기능 3개: PC는 글 왼쪽 · 목업 오른쪽, 휴대폰은 위아래 */}
-      <section aria-label="핵심 기능" className="flex flex-col gap-8">
+      {/* 섹션 사이·기능 소개끼리 60px (2026-12-22 사용자 요청, 전 32px) */}
+      <section aria-label="핵심 기능" className="flex flex-col gap-[3.75rem]">
         {FEATURES.map((f) => (
           <article key={f.title} className="grid items-center gap-5 md:grid-cols-2 md:gap-8">
             <div className="flex flex-col gap-3">
-              <span className={`tag self-start ${f.family ? "tag-family" : "tag-me"}`}>{f.who}</span>
-              <h2 className="text-xl font-bold tracking-[-0.02em]">{f.title}</h2>
+              {/* 2026-12-22 사용자 요청: 배지 글자 14px(앱 안 배지 12px보다 크게), 제목 24px */}
+              <span className={`tag self-start text-sm ${f.family ? "tag-family" : "tag-me"}`}>{f.who}</span>
+              <h2 className="page-title">{f.title}</h2>
               <p className="text-base text-ink-2">
                 {f.desc[0]}
                 <br />
@@ -68,9 +92,20 @@ export default function Landing() {
       </section>
 
       {/* 맨 아래: 시작하기 한 번 더 */}
-      <section className="flex max-w-md flex-col gap-5">
-        <h2 className="text-xl font-bold tracking-[-0.02em]">다음 장보기 전에 1분만 써 보세요</h2>
-        <Start />
+      {/* 2026-12-22 사용자 요청: 위에 회색 선으로 구분, 전체 가운데 정렬, 제목 PC 28px(휴대폰 폭에서는 24px), 보조 문구 16px로 버튼 위 */}
+      <section className="flex flex-col items-center border-t border-line pt-10 text-center">
+        <div className="flex w-full flex-col gap-5 md:max-w-md">
+          <div className="flex flex-col gap-2">
+            <h2 className="text-2xl leading-tight font-bold tracking-[-0.03em] text-balance md:text-[1.75rem]">
+              다음 장보기 전에 1분만 써 보세요
+            </h2>
+            <p className="text-base text-ink-2">가입 없이, 이 휴대폰에서 바로 시작해요.</p>
+          </div>
+          {/* [시작하기] 휴대폰 폭(768px 미만)은 꽉 채우고, PC는 348px(전 448px에서 100px 줄임, 2026-12-22 사용자 요청). 첫 화면 버튼과 같아요 */}
+          <Link href="/start" className="btn-primary self-center md:max-w-[21.75rem]">
+            시작하기
+          </Link>
+        </div>
       </section>
     </main>
   );
@@ -78,11 +113,13 @@ export default function Landing() {
 
 function Start() {
   return (
-    <div className="flex flex-col gap-2">
-      <Link href="/start" className="btn-primary">
+    <div className="flex w-full flex-col gap-4 md:max-w-md">
+      {/* [시작하기] 휴대폰 폭(768px 미만)은 꽉 채우고, PC는 348px(전 448px에서 100px 줄임, 2026-12-22 사용자 요청). 맨 아래 버튼과 같아요 */}
+      <Link href="/start" className="btn-primary md:max-w-[21.75rem]">
         시작하기
       </Link>
-      <p className="text-center text-sm text-ink-3">가입 없이, 이 휴대폰에서 바로 시작해요.</p>
+      {/* 2026-12-22 사용자 요청: 버튼과 16px 띄우고 왼쪽 정렬(첫 화면 글과 같은 줄) */}
+      <p className="text-sm text-ink-3">가입 없이, 이 휴대폰에서 바로 시작해요.</p>
     </div>
   );
 }
