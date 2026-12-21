@@ -40,8 +40,8 @@ export default function SettingsSection({ saved, today, itemCount }: { saved: Sa
   // 방금 누른 일정. 서버에도 적히지만 화면을 새로 불러오기 전까지 이걸로 보여요.
   const [addedKey, setAddedKey] = useState<string | null>(null);
 
-  // ① 자주 사는 물건 카드 (맨 위). 처음 화면은 아래 날짜 정하기 단계(①②③)와 번호가 겹치지 않게 번호를 빼요.
-  const numbered = !!saved;
+  // ① 자주 사는 물건 카드 (맨 위). 2026-12-21부터 처음 화면도 카드 3개라 늘 번호를 붙여요.
+  const numbered = true;
   const itemsCard = (
     <section className="panel flex-row justify-between">
       <div className="flex min-w-0 flex-col gap-3">
@@ -60,11 +60,25 @@ export default function SettingsSection({ saved, today, itemCount }: { saved: Sa
   if (!saved) {
     return (
       <>
-        {itemsCard}
-        <p className="lead">장보는 날과 나가는 시간을 정하면, 나가기 30분 전에 휴대폰 캘린더가 점검을 알려 줘요.</p>
-        <ScheduleForm today={today} saved={null} />
-        <StepTitle n={3}>캘린더에 추가</StepTitle>
-        <p className="-mt-2 text-sm text-ink-3">저장하면 여기서 할 수 있어요.</p>
+        {/* 2026-12-21: 처음 화면도 저장한 뒤와 같은 흰 카드 3개 (전: 회색 바탕 위 ①②③ 단계). ② 카드는 펼친 모양으로 바로 고르고 저장해요. */}
+        <div className="flex flex-col gap-3">
+          {itemsCard}
+          <section className="panel">
+            <CardTitle n={2}>장보러 나가는 때</CardTitle>
+            <ScheduleForm today={today} saved={null} inCard />
+          </section>
+          <section className="panel opacity-40" inert>
+            <CardTitle n={3}>캘린더 알림</CardTitle>
+            <p className={`text-sm text-ink-2 ${CARD_INDENT}`}>저장하면 나가기 30분 전 휴대폰 알림을 캘린더에 넣을 수 있어요.</p>
+          </section>
+        </div>
+        <p className="text-sm text-ink-2">
+          정한 날이 아니어도 언제든{" "}
+          <Link href="/check" className="underline">
+            점검
+          </Link>
+          할 수 있어요.
+        </p>
       </>
     );
   }
@@ -299,9 +313,12 @@ function ScheduleForm({
       {inCard ? (
         // 카드 안 버튼이라 화면 큰 버튼(56px) 대신 가이드의 보조 버튼 높이 48px, 글자 너비만큼, 오른쪽 정렬 (2026-12-20)
         <div className="flex justify-end gap-2">
-          <button type="button" onClick={onCancel} disabled={pending} className="btn-secondary w-auto px-5">
-            취소
-          </button>
+          {/* 처음 화면에는 되돌릴 값이 없어서 '취소'가 없어요 */}
+          {onCancel && (
+            <button type="button" onClick={onCancel} disabled={pending} className="btn-secondary w-auto px-5">
+              취소
+            </button>
+          )}
           <button type="submit" disabled={!ready || pending} className="btn-primary min-h-12 w-auto px-5 text-base">
             {pending ? "저장하는 중…" : "저장"}
           </button>
