@@ -1,0 +1,107 @@
+/* 랜딩 아이폰 목업의 움직임 (클래스 이름은 다른 화면과 겹치지 않게 lp-로 시작해요) (2026-12-22, docs/design.md '랜딩')
+   - 한 바퀴 5초: 1초·2초·3초에 한 번씩 바뀌고(한 동작 0.3초), 4.7초에 처음으로 돌아가요.
+   - 화면에 보일 때만 재생해요: 감싸는 .demo에 data-play="true"가 붙으면 --play가 running이 돼요.
+   - '움직임 줄이기' 설정이면 움직이지 않고, 아래 '기본 값'이 그대로 보여요 = 결과 화면 한 장.
+   이름 규칙: on1 = 1단계에 나타남, off1 = 1단계에 사라짐, mid12 = 1단계에 나타났다 2단계에 사라짐. */
+
+.lp-demo {
+  --play: paused;
+}
+.lp-demo[data-play="true"] {
+  --play: running;
+}
+
+.lp-on1,
+.lp-on2,
+.lp-on3,
+.lp-later3,
+.lp-off1,
+.lp-off2,
+.lp-off3,
+.lp-mid12,
+.lp-mid23,
+.lp-gap12,
+.lp-type1,
+.lp-tap1,
+.lp-tap2,
+.lp-tap3,
+.lp-press2,
+.lp-press3,
+.lp-bar {
+  animation-duration: 5s;
+  animation-timing-function: ease-out;
+  animation-iteration-count: infinite;
+  animation-play-state: var(--play, paused);
+}
+
+/* 기본 값 = 움직임 없이 보이는 결과 화면 */
+.lp-on1 { opacity: 1; animation-name: on1; }
+.lp-on2 { opacity: 1; animation-name: on2; }
+.lp-on3 { opacity: 1; animation-name: on3; }
+.lp-later3 { opacity: 0; animation-name: on3; } /* 결과 화면 한 장에는 안 보여요 */
+.lp-off1 { opacity: 0; animation-name: off1; }
+.lp-off2 { opacity: 0; animation-name: off2; }
+.lp-off3 { opacity: 0; animation-name: off3; }
+.lp-mid12 { opacity: 0; animation-name: mid12; }
+.lp-mid23 { opacity: 0; animation-name: mid23; }
+.lp-gap12 { opacity: 1; animation-name: gap12; }
+.lp-type1 { opacity: 0; animation-name: type1; }
+.lp-tap1 { opacity: 0; animation-name: tap1; }
+.lp-tap2 { opacity: 0; animation-name: tap2; }
+.lp-tap3 { opacity: 0; animation-name: tap3; }
+.lp-press2 { animation-name: press2; }
+.lp-press3 { animation-name: press3; }
+.lp-bar { transform-origin: left; animation-name: bar; }
+
+@keyframes on1 { 0%, 14% { opacity: 0; } 20%, 94% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes on2 { 0%, 34% { opacity: 0; } 40%, 94% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes on3 { 0%, 54% { opacity: 0; } 60%, 94% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes off1 { 0%, 14% { opacity: 1; } 20%, 94% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes off2 { 0%, 34% { opacity: 1; } 40%, 94% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes off3 { 0%, 54% { opacity: 1; } 60%, 94% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes mid12 { 0%, 14% { opacity: 0; } 20%, 34% { opacity: 1; } 40%, 100% { opacity: 0; } }
+@keyframes mid23 { 0%, 34% { opacity: 0; } 40%, 54% { opacity: 1; } 60%, 100% { opacity: 0; } }
+@keyframes gap12 { 0%, 14% { opacity: 1; } 20%, 34% { opacity: 0; } 40%, 100% { opacity: 1; } }
+
+/* 글자를 치는 것처럼 왼쪽부터 보여요 (0.6초) */
+@keyframes type1 {
+  0%, 12% { opacity: 1; clip-path: inset(0 100% 0 0); }
+  24%, 34% { opacity: 1; clip-path: inset(0 0 0 0); }
+  40%, 100% { opacity: 0; clip-path: inset(0 0 0 0); }
+}
+
+/* 손가락 누름 표시: 바뀌기 0.3초 전에 눌러요 */
+@keyframes tap1 {
+  0%, 10% { opacity: 0; transform: scale(0.6); }
+  14% { opacity: 1; transform: scale(1); }
+  22%, 100% { opacity: 0; transform: scale(1.25); }
+}
+@keyframes tap2 {
+  0%, 30% { opacity: 0; transform: scale(0.6); }
+  34% { opacity: 1; transform: scale(1); }
+  42%, 100% { opacity: 0; transform: scale(1.25); }
+}
+@keyframes tap3 {
+  0%, 50% { opacity: 0; transform: scale(0.6); }
+  54% { opacity: 1; transform: scale(1); }
+  62%, 100% { opacity: 0; transform: scale(1.25); }
+}
+
+/* 버튼이 눌리는 느낌 (실제 주 버튼 :active와 같은 0.97) */
+@keyframes press2 { 0%, 32% { transform: scale(1); } 35% { transform: scale(0.97); } 40%, 100% { transform: scale(1); } }
+@keyframes press3 { 0%, 52% { transform: scale(1); } 55% { transform: scale(0.97); } 60%, 100% { transform: scale(1); } }
+
+/* 담은 개수 막대: 0 → 1/3 → 2/3 → 다 담음 */
+@keyframes bar {
+  0%, 14% { transform: scaleX(0); }
+  20%, 34% { transform: scaleX(0.3333); }
+  40%, 54% { transform: scaleX(0.6667); }
+  60%, 94% { transform: scaleX(1); }
+  100% { transform: scaleX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-demo * {
+    animation: none !important;
+  }
+}

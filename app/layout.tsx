@@ -15,9 +15,22 @@ const suit = localFont({
   fallback: ["-apple-system", "BlinkMacSystemFont", "Apple SD Gothic Neo", "Noto Sans KR", "sans-serif"],
 });
 
+// 링크를 공유할 때 보이는 제목 · 설명 · 미리보기 이미지 (2026-12-22, 미리보기 이미지는 app/opengraph-image.tsx)
+const TITLE = "챙겨와 · 장보기 직전 1분 점검";
+const DESCRIPTION = "떨어진 물건을 고르고, 가족에게 묻고, 한 목록으로 장을 봐요. 가입 없이 바로 써요.";
+
 export const metadata: Metadata = {
-  title: "챙겨와 · 장보기 직전 1분 점검",
-  description: "떨어진 물건을 훑고, 가족에게 묻고, 한 목록으로 장을 봐요.",
+  metadataBase: new URL("https://huddling-mvp-slices.vercel.app"),
+  title: TITLE,
+  description: DESCRIPTION,
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    siteName: "챙겨와",
+    locale: "ko_KR",
+    type: "website",
+  },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
 };
 
 export const viewport: Viewport = {
@@ -28,9 +41,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="ko" className={`${suit.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
-        {/* 헤더는 위에 고정돼요 (2026-12-20). 스크롤해도 지금 화면 이름이 보여요. */}
+        {/* 헤더는 위에 고정돼요 (2026-12-20). 스크롤해도 지금 화면 이름이 보여요.
+            2026-12-22: 랜딩(data-landing)에서는 PC 폭에 맞춰 넓어져요. */}
         <header className="sticky top-0 z-20 border-b border-line bg-paper/95 backdrop-blur-sm">
-          <div className="mx-auto flex h-14 w-full max-w-md items-center px-5">
+          <div className="mx-auto flex h-14 w-full max-w-md items-center px-5 [body:has([data-landing])_&]:max-w-5xl">
             {/* 지금 화면 이름을 보여 줘요. 주소를 읽어야 해서 Suspense로 감싸요 (Cache Components 규칙). */}
             <Suspense fallback={<Brand />}>
               <PageHeader />

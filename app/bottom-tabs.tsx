@@ -130,6 +130,8 @@ const tabs = [
 const HIDE_WHEN_PICKING = "[body:has([data-hide-tabs])_&]:hidden";
 
 function isHidden(pathname: string) {
+  // 2026-12-22: 랜딩(/)과 시작하는 중(/start)에도 숨겨요. 아직 계정이 없는 사람이 보는 화면이라서요.
+  if (pathname === "/" || pathname === "/start") return true;
   return pathname.startsWith("/f/") || pathname.startsWith("/drafts");
 }
 
