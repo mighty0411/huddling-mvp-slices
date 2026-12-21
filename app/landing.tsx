@@ -48,7 +48,9 @@ export default function Landing() {
         {/* 설명 문장과 [시작하기] 사이 32px (2026-12-22 사용자 요청, 전 20px) */}
         <div className="flex flex-col items-start gap-8">
         <div className="flex flex-col gap-3">
-          <Image src="/logo.png" alt="챙겨와" width={116} height={40} priority className="mb-2 h-9 w-auto self-start md:h-14" />
+          {/* 로고·캐릭터는 원본 파일 그대로 써요(unoptimized: 줄이거나 압축하지 않음). 2026-12-22 사용자 요청 "크게 늘리지 말고 PC도 그대로".
+              전에는 자동으로 128px 폭으로 줄인 파일을 PC에서 163px로 늘려 보여 줘서 흐릿했어요. */}
+          <Image src="/logo.png" alt="챙겨와" width={349} height={120} priority unoptimized className="mb-2 h-9 w-auto self-start md:h-14" />
           <p className="text-[0.8125rem] font-semibold text-ink-3">집에서 장을 도맡아 보는 사람을 위해</p>
           <h1 className="text-[1.75rem] leading-tight font-extrabold tracking-[-0.03em] text-balance md:text-[2.5rem]">
             장보기 직전 1분, 빠뜨린 물건 없이 챙겨요
@@ -65,7 +67,7 @@ export default function Landing() {
             width={618}
             height={749}
             priority
-            sizes="(min-width: 768px) 360px, 240px"
+            unoptimized
             className="h-full w-auto object-contain md:h-[90%]"
           />
         </div>
