@@ -375,7 +375,8 @@ export function PencilIcon() {
 function StepTitle({ n, children }: { n: number; children: React.ReactNode }) {
   return (
     <h2 className="flex items-center gap-2 text-[1.0625rem] font-bold">
-      <span aria-hidden className="grid size-6 place-content-center rounded-full border-2 border-ink text-xs font-bold">
+      {/* 2026-12-21: 카드 번호와 같은 24px 주색 원 + 흰 숫자 (전: 검은 테두리 원) */}
+      <span aria-hidden className="grid size-6 place-content-center rounded-full bg-brand text-[0.8125rem] font-bold text-white">
         {n}
       </span>
       {children}
