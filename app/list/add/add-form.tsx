@@ -60,7 +60,8 @@ export default function AddForm({ items, inList }: { items: Item[]; inList: stri
                 <ItemArt name={item.name} />
                 {/* 칸이 좁아서 '목록에 있음'은 이름 아래 줄에 둬요 (이름이 중간에 끊기지 않게) */}
                 <span className="flex min-w-0 flex-1 flex-col py-1.5">
-                  <span className="break-words">{item.name}</span>
+                  {/* 2026-12-21: 점검 칸과 같이 긴 이름은 한 줄 말줄임(…) */}
+                  <span className="truncate" title={item.name}>{item.name}</span>
                   {have && <span className="text-xs font-normal">목록에 있음</span>}
                 </span>
               </button>

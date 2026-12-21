@@ -50,7 +50,8 @@ export default function CheckForm({ items }: { items: Item[] }) {
                 </span>
                 {/* 물건 그림 28px (2026-12-21, 시안 B-1) */}
                 <ItemArt name={item.name} />
-                <span className="min-w-0 break-words">{item.name}</span>
+                {/* 2026-12-21 사용자 결정: 이름이 칸보다 길면 한 줄 말줄임(…). 예: 375px 폭에서 '쓰레기봉투'가 두 줄로 꺾였어요. 전체 이름은 title로 */}
+                <span className="min-w-0 truncate" title={item.name}>{item.name}</span>
               </button>
               {on && <input type="hidden" name="item" value={item.id} />}
             </li>
