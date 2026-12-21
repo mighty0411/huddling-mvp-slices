@@ -162,8 +162,9 @@ function AlreadyChecked({ trip, tripCard }: { trip: OpenTrip; tripCard: React.Re
       {/* 점검 뒤 무엇을 할지 알려 줘요 (2026-12-21). 예전 맨 아래 '다음 점검은 장보기 완료 뒤에…' 한 줄은 ④에 담았어요 */}
       <NextSteps />
 
-      {/* 맨 아래 내용이 고정 버튼 줄에 가려지지 않게 빈자리 */}
-      <div aria-hidden className="h-24 flex-none" />
+      {/* 맨 아래 내용이 고정 버튼 줄(말풍선 + 버튼 + 위쪽 흐림)에 가려지지 않게 빈자리.
+          2026-12-22: 96px로는 말풍선이 떠 있을 때 ④ 설명이 가려져서 160px로 늘렸어요. */}
+      <div aria-hidden className="h-40 flex-none" />
 
       {/* 버튼 바로 위 말풍선: 다음 할 일 ①~④는 모두 이 버튼 너머 장보기 목록에서 해요 (2026-12-21 사용자 요청)
           2026-12-21 사용자 결정(시안 A): 다음 장보기 카드가 들어가 버튼이 탭 뒤로 밀려서,

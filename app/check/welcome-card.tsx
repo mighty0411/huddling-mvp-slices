@@ -10,9 +10,9 @@ import { useState, useSyncExternalStore } from "react";
 const SEEN_KEY = "welcome-seen";
 
 const STEPS = [
-  { title: "떨어진 물건 고르기", desc: "아래 목록에서 다 떨어진 것만 눌러요." },
-  { title: "가족에게 빠진 것 묻기", desc: "링크를 보내면 가족이 사 올 것을 넣어 줘요." },
-  { title: "마트에서 담으며 체크", desc: "장보기 목록에서 담을 때마다 눌러요." },
+  { title: "떨어진 물건 고르기", desc: "아래에서 다 떨어진 것만 골라요." },
+  { title: "가족에게 빠진 것 묻기", desc: "장보기 목록 맨 위 카드로 링크를 보내요." },
+  { title: "마트에서 담으며 체크", desc: "담을 때마다 장보기 목록에서 체크해요." },
   // 2026-12-21: 끝내야 다음 점검을 할 수 있다는 걸 처음부터 알 수 있게 (다음 할 일 카드 ④와 같은 문구)
   { title: "장보기 완료 누르기", desc: "끝내야 다음 장보기 때 다시 점검할 수 있어요." },
 ];
@@ -33,20 +33,19 @@ export default function WelcomeCard() {
   if (seen || dismissed) return null;
 
   return (
-    <section className="flex flex-col gap-5 rounded-2xl border border-line bg-paper p-5" aria-labelledby="welcome-title">
-      <div className="flex flex-col gap-1">
-        <p className="text-[0.8125rem] font-semibold text-ink-2">처음 오셨나요?</p>
-        <h2 id="welcome-title" className="text-xl font-bold tracking-[-0.02em]">
-          챙겨와는 이렇게 써요
-        </h2>
-      </div>
+    // 2026-12-22 사용자 결정: 점검 후 '다음 할 일' 카드와 똑같은 모양(제목 하나 20px 굵게 — 다음 장보기 날짜 줄과 같은 글자, 간격 16px, 제목↔설명 4px).
+    // 예전 작은 줄 '처음 오셨나요?'와 20px 제목은 뺐어요.
+    <section className="flex flex-col gap-4 rounded-2xl bg-paper-2 p-5" aria-labelledby="welcome-title">
+      <h2 id="welcome-title" className="text-xl font-bold tracking-[-0.02em]">
+        챙겨와는 이렇게 써요
+      </h2>
       <ol className="flex flex-col gap-4">
         {STEPS.map((s, i) => (
           <li key={s.title} className="flex gap-3">
-            <span aria-hidden className="mt-px grid size-6 shrink-0 place-content-center rounded-full bg-paper-2 text-[0.8125rem] font-bold text-ink">
+            <span aria-hidden className="mt-px grid size-6 shrink-0 place-content-center rounded-full border border-line bg-paper text-[0.8125rem] font-bold text-ink">
               {i + 1}
             </span>
-            <div className="flex flex-col gap-0.5">
+            <div className="flex flex-col gap-1">
               <p className="text-base font-bold">{s.title}</p>
               <p className="text-sm text-ink-2">{s.desc}</p>
             </div>
