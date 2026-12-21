@@ -122,14 +122,9 @@ type OpenTrip = {
 function AlreadyChecked({ trip }: { trip: OpenTrip }) {
   // S11: 장보기 목록에서 뺀 물건은 세지 않아요.
   const items = trip.trip_items.filter((i) => !i.removed);
-  const count = (source: OpenTrip["trip_items"][number]["source"]) =>
-    items.filter((i) => i.source === source).length;
-  const stats = [
-    // 자주 사는 물건에서 고른 것(점검 + 장보기 목록의 '자주 사는 물건에서 고르기'). 2026-12-21 '점검에서 고름'에서 바꿈
-    { label: "자주 사는 물건", value: count("scan") },
-    { label: "가족이 넣음", value: count("family") },
-    { label: "직접 적음", value: count("manual") },
-  ];
+  // 2026-12-21 사용자 결정: 숫자 3칸(자주 사는 물건·가족이 넣음·직접 적음)은 보고 할 일이 없고 장보기 목록에도 있어서 뺐어요.
+  // 가족이 답했다는 것만 한 줄로 남겨요 (가족이 넣은 게 없으면 줄도 없어요).
+  const family = items.filter((i) => i.source === "family").length;
   const total = items.length;
   const done = items.filter((i) => i.checked).length;
 
@@ -141,17 +136,8 @@ function AlreadyChecked({ trip }: { trip: OpenTrip }) {
         {trip.checked_at && (
           <p className="text-[0.9375rem] text-ink-3">{formatTime(trip.checked_at)}에 점검했어요</p>
         )}
+        {family > 0 && <p className="text-[0.9375rem] font-semibold text-ink-2">가족이 {family}개 넣었어요</p>}
       </section>
-
-      <ul className="grid grid-cols-3 gap-2">
-        {stats.map((s) => (
-          // 2026-12-21 사용자 요청: 회색 칸이 많아 다 중요해 보여서, 숫자 칸은 흰 바탕 + 회색(line) 1px 선. 회색 면은 '다음 할 일' 카드만
-          <li key={s.label} className="flex flex-col gap-1 rounded-xl border border-line bg-paper px-3 py-4">
-            <span className="text-[1.625rem] leading-none font-bold tabular-nums">{s.value}</span>
-            <span className="text-[0.8125rem] font-semibold text-ink-2">{s.label}</span>
-          </li>
-        ))}
-      </ul>
 
       <section className="flex flex-col gap-2">
         <p className="flex items-center justify-between text-[0.8125rem] font-semibold text-ink-3">
