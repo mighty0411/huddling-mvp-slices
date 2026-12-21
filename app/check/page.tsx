@@ -9,6 +9,7 @@ import CheckForm from "./check-form";
 import CheckSkeleton from "./check-skeleton";
 import WelcomeCard from "./welcome-card";
 import NextSteps from "./next-steps";
+import NextTip from "./next-tip";
 import NextTripCard, { type LastTrip, type NextTrip } from "./next-trip-card";
 import { todayInSeoul } from "@/app/settings/schedule";
 
@@ -59,8 +60,20 @@ async function Check() {
     return <LoadError href="/check" />;
   }
 
+  // 카드 정보를 못 읽어도 점검은 할 수 있어야 해서, 실패하면 카드만 빼요 (오류 화면 아님).
+  const next: NextTrip = setting
+    ? { weekday: setting.weekday, time: setting.shop_time, startDate: setting.start_date }
+    : null;
+  const done = doneTrips?.[0] as { finished_at: string; trip_items: { checked: boolean; removed: boolean }[] } | undefined;
+  const last: LastTrip = done
+    ? { finishedAt: done.finished_at, bought: done.trip_items.filter((i) => i.checked && !i.removed).length }
+    : null;
+
+  // 2026-12-21 사용자 요청 "점검 전·후 통일": 이미 점검한 화면도 맨 위에 같은 '다음 장보기' 카드로 시작해요.
+  const tripCard = <NextTripCard next={next} last={last} today={todayInSeoul()} />;
+
   if (openTrips.length > 0) {
-    return <AlreadyChecked trip={openTrips[0] as OpenTrip} />;
+    return <AlreadyChecked trip={openTrips[0] as OpenTrip} tripCard={tripCard} />;
   }
 
   // 기본 20개는 위에서 함께 넣었어요 (S2·S3 함수: 처음 한 번만 넣고, 그 뒤로는 아무것도 안 해요).
@@ -76,19 +89,10 @@ async function Check() {
     return <LoadError href="/check" />;
   }
 
-  // 카드 정보를 못 읽어도 점검은 할 수 있어야 해서, 실패하면 카드만 빼요 (오류 화면 아님).
-  const next: NextTrip = setting
-    ? { weekday: setting.weekday, time: setting.shop_time, startDate: setting.start_date }
-    : null;
-  const done = doneTrips?.[0] as { finished_at: string; trip_items: { checked: boolean; removed: boolean }[] } | undefined;
-  const last: LastTrip = done
-    ? { finishedAt: done.finished_at, bought: done.trip_items.filter((i) => i.checked && !i.removed).length }
-    : null;
-
   return (
     <div className="flex flex-col gap-5" data-hide-tabs>
       {/* 다음 장보기 카드 (2026-12-21 사용자 결정, 시안 A). 처음 온 사람(설정·기록 둘 다 없음)은 안 보여요 */}
-      <NextTripCard next={next} last={last} today={todayInSeoul()} />
+      {tripCard}
       {/* 처음 온 사람에게만 보이는 안내 카드 (2026-12-21) */}
       <WelcomeCard />
       {/* 할 일 한 줄, 그 아래 '자주 사는 물건 더하기·빼기' (2026-12-20, 2026-12-21 '수정'에서 바꿈: 여기서 더할 수 있다는 게 안 보였어요). 이미 점검한 날에는 요약 화면이 맨 위 문장으로 대신해요. */}
@@ -119,7 +123,7 @@ type OpenTrip = {
 // 이미 점검한 상태: 이번 장보기 요약 (읽기만 해요, DB는 바꾸지 않아요).
 // S5 약속 "이번 장보기는 이미 점검했어요" + "장보기 목록 보기"는 그대로예요.
 // 가족에게 묻기는 장보기 목록에만 둬요 (2026-12-20: 두 곳에 있으면 어디서 눌러야 할지 헷갈려서).
-function AlreadyChecked({ trip }: { trip: OpenTrip }) {
+function AlreadyChecked({ trip, tripCard }: { trip: OpenTrip; tripCard: React.ReactNode }) {
   // S11: 장보기 목록에서 뺀 물건은 세지 않아요.
   const items = trip.trip_items.filter((i) => !i.removed);
   // 2026-12-21 사용자 결정: 숫자 3칸(자주 사는 물건·가족이 넣음·직접 적음)은 보고 할 일이 없고 장보기 목록에도 있어서 뺐어요.
@@ -130,6 +134,7 @@ function AlreadyChecked({ trip }: { trip: OpenTrip }) {
 
   return (
     <>
+      {tripCard}
       <section className="flex flex-col gap-1">
         {/* 이미 점검한 날에는 이 문장이 화면 맨 위 설명 한 줄이에요. 그래서 같은 크기(.page-hint, 24px) (2026-12-21) */}
         <p className="page-hint">이번 장보기는 이미 점검했어요</p>
@@ -159,10 +164,7 @@ function AlreadyChecked({ trip }: { trip: OpenTrip }) {
 
       {/* 버튼 바로 위 말풍선: 다음 할 일 ①~④는 모두 이 버튼 너머 장보기 목록에서 해요 (2026-12-21 사용자 요청) */}
       <div className="flex flex-col items-center gap-2">
-        <p className="relative rounded-lg bg-ink/90 px-3 py-2 text-[0.8125rem] font-semibold text-paper">
-          다음 할 일은 여기서 해요
-          <span aria-hidden className="absolute top-full left-1/2 -ml-1.5 border-x-[6px] border-t-[6px] border-x-transparent border-t-ink/90" />
-        </p>
+        <NextTip />
         <Link href="/list" className="btn-primary">
           장보기 목록 보기
         </Link>
