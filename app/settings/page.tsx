@@ -2,8 +2,9 @@
 // 처음: ① 장보는 날 고르기 → ② 집에서 나가는 시간 → 저장 → ③ 캘린더에 추가
 // 저장됨: 같은 모양 회색 카드 3개 (2026-12-20) - 자주 사는 물건 · 장보러 나가는 때 · 캘린더 알림
 import { Suspense } from "react";
+import NeedStart from "@/app/need-start";
+import LoadError from "@/app/load-error";
 import { PAGE_HINTS } from "@/app/page-hints";
-import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import SettingsSection from "./settings-form";
 import { todayInSeoul } from "./schedule";
@@ -29,15 +30,7 @@ async function Settings() {
   } = await supabase.auth.getUser();
 
   if (!user) {
-    return (
-      <p>
-        먼저{" "}
-        <Link href="/" className="underline">
-          처음 화면
-        </Link>
-        에서 시작해 주세요.
-      </p>
-    );
+    return <NeedStart />;
   }
 
   // 내 설정과 내 자주 사는 물건 개수만 읽어요. 다른 사람 것은 RLS가 막아요.
@@ -47,7 +40,7 @@ async function Settings() {
   ]);
 
   if (error || countError) {
-    return <p className="msg-error">불러오지 못했어요. 새로고침해 주세요.</p>;
+    return <LoadError href="/settings" />;
   }
 
   // 오늘 날짜는 한국 날짜로 서버에서 정해서 넘겨요 (화면과 서버가 같은 날을 보게).

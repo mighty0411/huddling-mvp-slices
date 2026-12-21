@@ -1,7 +1,8 @@
 "use client";
 // S7. 가족 화면의 입력 칸 (D3: 추가만, 내가 방금 넣은 물건만 보여 줘요)
 // "방금 넣은 물건"은 서버에서 다시 읽지 않고 이 화면이 기억만 해요.
-import { useActionState, useEffect, useState } from "react";
+import { useActionState, useState } from "react";
+import Toast from "@/app/toast";
 import { addFamilyItem, type AddResult } from "./actions";
 
 const MESSAGES: Record<Exclude<AddResult, "added">, string> = {
@@ -70,25 +71,8 @@ export default function FamilyForm({ token }: { token: string }) {
         </div>
       )}
       {/* 결과 알림은 아래 토스트로 (design.md 패턴 4, 2026-12-21: 전에는 초록 글자). 오류는 칸 아래 빨간 글자 그대로 */}
-      {toast > 0 && <Toast key={toast} message="넣었어요" />}
+      {toast > 0 && <Toast key={toast} message="넣었어요" bottom="screen" />}
     </div>
   );
 }
 
-// 가족 화면에는 하단 탭이 없어서 화면 맨 아래(안전 여백 위 16px)에 떠요. 2.5초 뒤 사라져요.
-export function Toast({ message }: { message: string }) {
-  const [show, setShow] = useState(true);
-  useEffect(() => {
-    const t = setTimeout(() => setShow(false), 2500);
-    return () => clearTimeout(t);
-  }, []);
-  if (!show) return null;
-  return (
-    <p
-      role="status"
-      className="fixed inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-30 mx-auto max-w-md rounded-xl bg-ink/90 px-4 py-3 text-[0.9375rem] text-paper"
-    >
-      {message}
-    </p>
-  );
-}

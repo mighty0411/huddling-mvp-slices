@@ -1,8 +1,9 @@
 // S2. 장보는 사람이 기본 자주 사는 물건 20개를 받는다 (docs/slices.md)
 // S3. 물건마다 "빼기" 버튼, 맨 위 입력 칸 + "더하기" 버튼 (D9: 추가·삭제만). 2026-12-20: 최신순 + 빼기 취소 (items-list.tsx)
 import { Suspense } from "react";
+import NeedStart from "@/app/need-start";
+import LoadError from "@/app/load-error";
 import { PAGE_HINTS } from "@/app/page-hints";
-import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import AddForm from "./add-form";
 import ItemsList from "./items-list";
@@ -30,15 +31,7 @@ async function Items() {
 
   // 로그인(S1)은 처음 화면에서 해요.
   if (!user) {
-    return (
-      <p>
-        먼저{" "}
-        <Link href="/" className="underline">
-          처음 화면
-        </Link>
-        에서 시작해 주세요.
-      </p>
-    );
+    return <NeedStart />;
   }
 
   // 먼저 기본 20개 넣기를 불러요. DB 함수가 "내 물건이 0개일 때만" 넣어요.
@@ -48,7 +41,7 @@ async function Items() {
   const items = seedError ? null : await loadItems(supabase);
 
   if (!items) {
-    return <p className="msg-error">불러오지 못했어요. 새로고침해 주세요.</p>;
+    return <LoadError href="/items" />;
   }
 
   return (

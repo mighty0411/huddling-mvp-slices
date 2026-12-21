@@ -3,6 +3,7 @@
 // 더한 뒤 "OO을 더했어요" 안내를 보여 줘요 (2026-12-16). 2026-12-20부터 새 물건은 목록 맨 위에 보여요 (최신순).
 import { useActionState, useState } from "react";
 import { addFrequentItem, type AddResult } from "./actions";
+import Toast from "@/app/toast";
 
 const MESSAGES: Record<Exclude<AddResult, "added" | "duplicate">, string> = {
   invalid: "1~30자로 적어 주세요",
@@ -22,6 +23,8 @@ export default function AddForm() {
   const [name, setName] = useState("");
   const [addedName, setAddedName] = useState<string | null>(null);
   const [duplicateName, setDuplicateName] = useState<string | null>(null);
+  // 더할 때마다 숫자를 올려서 매번 새 토스트로 떠요 (2026-12-21)
+  const [toast, setToast] = useState(0);
 
   const [result, action, pending] = useActionState<AddResult | null>(async () => {
     const clean = name.trim();
@@ -33,6 +36,7 @@ export default function AddForm() {
     if (r === "added") {
       setName("");
       setAddedName(clean);
+      setToast((n) => n + 1);
     }
     return r;
   }, null);
@@ -49,7 +53,6 @@ export default function AddForm() {
           value={name}
           onChange={(e) => {
             setName(e.target.value);
-            setAddedName(null);
           }}
           placeholder="고등어"
           autoComplete="off"
@@ -68,10 +71,9 @@ export default function AddForm() {
           )}
         </button>
       </div>
-      {result === "added" && addedName && (
-        <p role="status" className="msg-success">
-          {addedName}{objectParticle(addedName)} 더했어요. 목록 맨 위에 있어요.
-        </p>
+      {/* 결과 알림은 하단 탭 위 토스트로 (2026-12-21, 전: 초록 글자). 오류는 칸 아래 빨간 글자 그대로 */}
+      {toast > 0 && addedName && (
+        <Toast key={toast} message={`${addedName}${objectParticle(addedName)} 더했어요. 목록 맨 위에 있어요.`} bottom="tabs" />
       )}
       {result === "duplicate" && duplicateName && (
         <p role="alert" className="msg-error">

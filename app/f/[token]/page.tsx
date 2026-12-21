@@ -2,15 +2,17 @@
 // 로그인 없이 열려요. 이름·전화번호·주소는 묻지 않아요 (지킬 것 3).
 // 링크가 열렸는지(열림 / 닫힘 / 없음)만 확인하고, 목록 내용은 보여 주지 않아요 (D3).
 import { Suspense } from "react";
+import LoadError from "@/app/load-error";
 import { createClient } from "@/lib/supabase/server";
 import FamilyForm from "./family-form";
+import FamilySkeleton from "./family-skeleton";
 import EmptyCard from "@/app/list/empty-card";
 
 export default function FamilyPage({ params }: PageProps<"/f/[token]">) {
   return (
     <main className="page">
       {/* 주소의 링크 코드와 DB는 요청할 때만 알 수 있어서 Suspense로 감싸요 (Cache Components 규칙). */}
-      <Suspense fallback={<p className="loading">불러오는 중…</p>}>
+      <Suspense fallback={<FamilySkeleton />}>
         <Family params={params} />
       </Suspense>
     </main>
@@ -23,7 +25,7 @@ async function Family({ params }: { params: PageProps<"/f/[token]">["params"] })
   const { data: status, error } = await supabase.rpc("family_link_status", { token });
 
   if (error) {
-    return <p className="msg-error">불러오지 못했어요. 새로고침해 주세요.</p>;
+    return <LoadError href={`/f/${token}`} />;
   }
   if (status === "missing") {
     return (

@@ -1,5 +1,7 @@
 // S5. 장보는 사람이 자주 사는 물건을 훑고 점검을 완료한다 (docs/slices.md)
 import { Suspense } from "react";
+import NeedStart from "@/app/need-start";
+import LoadError from "@/app/load-error";
 import { PAGE_HINTS } from "@/app/page-hints";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
@@ -21,15 +23,6 @@ export default function CheckPage() {
   );
 }
 
-// 불러오기에 실패했을 때: 지금 화면을 처음부터 다시 불러와요 (2026-12-16, '장보기 목록으로' 대신).
-function Retry() {
-  return (
-    <a href="/check" className="btn-secondary">
-      다시 불러오기
-    </a>
-  );
-}
-
 async function Check() {
   const supabase = await createClient();
   const {
@@ -37,15 +30,7 @@ async function Check() {
   } = await supabase.auth.getUser();
 
   if (!user) {
-    return (
-      <p>
-        먼저{" "}
-        <Link href="/" className="underline">
-          처음 화면
-        </Link>
-        에서 시작해 주세요.
-      </p>
-    );
+    return <NeedStart />;
   }
 
   // 진행 중인 장보기가 있으면 새로 점검하지 않아요 (한 사람당 하나).
@@ -60,12 +45,7 @@ async function Check() {
   ]);
 
   if (tripError) {
-    return (
-      <div className="flex flex-col gap-5">
-        <p className="msg-error">불러오지 못했어요.</p>
-        <Retry />
-      </div>
-    );
+    return <LoadError href="/check" />;
   }
 
   if (openTrips.length > 0) {
@@ -82,12 +62,7 @@ async function Check() {
         .order("id");
 
   if (itemsError || !items) {
-    return (
-      <div className="flex flex-col gap-5">
-        <p className="msg-error">불러오지 못했어요.</p>
-        <Retry />
-      </div>
-    );
+    return <LoadError href="/check" />;
   }
 
   return (

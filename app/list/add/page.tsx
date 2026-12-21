@@ -1,8 +1,9 @@
 // 장보기 중에 '자주 사는 물건에서 고르기' (/list/add, 2026-12-20)
 // 점검 화면과 같은 고르기 칸이에요. 이미 목록에 있는 물건은 흐리게 '목록에 있음'.
 import { Suspense } from "react";
+import NeedStart from "@/app/need-start";
+import LoadError from "@/app/load-error";
 import { PAGE_HINTS } from "@/app/page-hints";
-import Link from "next/link";
 import EmptyCard from "../empty-card";
 import { createClient } from "@/lib/supabase/server";
 import AddForm from "./add-form";
@@ -27,15 +28,7 @@ async function Add() {
   } = await supabase.auth.getUser();
 
   if (!user) {
-    return (
-      <p>
-        먼저{" "}
-        <Link href="/" className="underline">
-          처음 화면
-        </Link>
-        에서 시작해 주세요.
-      </p>
-    );
+    return <NeedStart />;
   }
 
   const [{ data: items, error: itemsError }, { data: trips, error: tripError }] = await Promise.all([
@@ -44,14 +37,7 @@ async function Add() {
   ]);
 
   if (itemsError || tripError || !items || !trips) {
-    return (
-      <div className="flex flex-col gap-5">
-        <p className="msg-error">불러오지 못했어요.</p>
-        <a href="/list/add" className="btn-secondary">
-          다시 불러오기
-        </a>
-      </div>
-    );
+    return <LoadError href="/list/add" />;
   }
 
   // 진행 중인 장보기가 없으면 더할 곳이 없어요: 점검부터.

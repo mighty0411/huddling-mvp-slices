@@ -6,6 +6,8 @@
 // S10: 맨 아래 "장보기 완료" 버튼. 끝낸 직후(?done=1)에는 "수고했어요!" 안내.
 // 2026-12-20: 목록 아래 "자주 사는 물건에서 고르기"(/list/add, 더한 뒤 ?added=N 안내), S11: 물건마다 빼기(⊖) + 되돌리기.
 import { Suspense } from "react";
+import NeedStart from "@/app/need-start";
+import LoadError from "@/app/load-error";
 import Link from "next/link";
 import EmptyCard from "./empty-card";
 import { createClient } from "@/lib/supabase/server";
@@ -36,15 +38,7 @@ async function List({ searchParams }: { searchParams: PageProps<"/list">["search
   } = await supabase.auth.getUser();
 
   if (!user) {
-    return (
-      <p>
-        먼저{" "}
-        <Link href="/" className="underline">
-          처음 화면
-        </Link>
-        에서 시작해 주세요.
-      </p>
-    );
+    return <NeedStart />;
   }
 
   // 내 진행 중(open) 장보기와 그 물건을 함께 읽어요. 다른 사람 것은 RLS가 막아요.
@@ -55,7 +49,7 @@ async function List({ searchParams }: { searchParams: PageProps<"/list">["search
     .limit(1);
 
   if (error) {
-    return <p className="msg-error">불러오지 못했어요. 새로고침해 주세요.</p>;
+    return <LoadError href="/list" />;
   }
 
   const { done, added, at } = await searchParams;
