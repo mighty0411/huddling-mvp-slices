@@ -33,7 +33,7 @@ export default function WelcomeCard() {
   if (seen || dismissed) return null;
 
   return (
-    <section className="flex flex-col gap-5 rounded-2xl bg-paper-2 p-5" aria-labelledby="welcome-title">
+    <section className="flex flex-col gap-5 rounded-2xl border border-line bg-paper p-5" aria-labelledby="welcome-title">
       <div className="flex flex-col gap-1">
         <p className="text-[0.8125rem] font-semibold text-ink-2">처음 오셨나요?</p>
         <h2 id="welcome-title" className="text-xl font-bold tracking-[-0.02em]">
@@ -43,7 +43,7 @@ export default function WelcomeCard() {
       <ol className="flex flex-col gap-4">
         {STEPS.map((s, i) => (
           <li key={s.title} className="flex gap-3">
-            <span aria-hidden className="mt-px grid size-6 shrink-0 place-content-center rounded-full bg-paper text-[0.8125rem] font-bold text-ink">
+            <span aria-hidden className="mt-px grid size-6 shrink-0 place-content-center rounded-full bg-paper-2 text-[0.8125rem] font-bold text-ink">
               {i + 1}
             </span>
             <div className="flex flex-col gap-0.5">

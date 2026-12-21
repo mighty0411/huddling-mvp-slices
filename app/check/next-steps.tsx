@@ -10,14 +10,14 @@ const STEPS: { title: string; desc?: string }[] = [
 
 export default function NextSteps() {
   return (
-    <section className="flex flex-col gap-4 rounded-2xl bg-paper-2 p-5" aria-labelledby="next-steps-title">
+    <section className="flex flex-col gap-4 rounded-2xl border border-line bg-paper p-5" aria-labelledby="next-steps-title">
       <h2 id="next-steps-title" className="text-base font-bold">
         다음 할 일
       </h2>
       <ol className="flex flex-col gap-4">
         {STEPS.map((s, i) => (
           <li key={s.title} className="flex gap-3">
-            <span aria-hidden className="mt-px grid size-6 shrink-0 place-content-center rounded-full bg-paper text-[0.8125rem] font-bold text-ink">
+            <span aria-hidden className="mt-px grid size-6 shrink-0 place-content-center rounded-full bg-paper-2 text-[0.8125rem] font-bold text-ink">
               {i + 1}
             </span>
             <div className="flex flex-col gap-1">

@@ -37,7 +37,7 @@ export default function NextTripCard({ next, last, today }: { next: NextTrip; la
             <p className="text-[0.8125rem] font-semibold text-ink-3">다음 장보기</p>
             <p className="text-xl font-bold tracking-[-0.02em]">{date}</p>
           </div>
-          <span className="tag mt-0.5 shrink-0 bg-paper font-semibold">{until}</span>
+          <span className="tag mt-0.5 shrink-0 bg-paper-2 font-semibold">{until}</span>
         </div>
       ) : (
         // ③ 날을 아직 안 정함: 알림을 받도록 장보기 설정으로 이끌어요 (점검을 잊지 않게 하는 게 가장 먼저 확인할 가정)
