@@ -4,6 +4,7 @@
 import { Suspense } from "react";
 import { createClient } from "@/lib/supabase/server";
 import FamilyForm from "./family-form";
+import EmptyCard from "@/app/list/empty-card";
 
 export default function FamilyPage({ params }: PageProps<"/f/[token]">) {
   return (
@@ -26,18 +27,13 @@ async function Family({ params }: { params: PageProps<"/f/[token]">["params"] })
   }
   if (status === "missing") {
     return (
-      <div className="panel">
-        <p className="text-lg font-bold">링크를 다시 확인해 주세요</p>
-        <p className="lead">받은 메시지의 링크를 그대로 눌러 주세요.</p>
-      </div>
+      // 2026-12-21: 장보기 목록의 그림 카드와 같은 모양 (가족은 다음에 할 일이 없어서 버튼 없음)
+      <EmptyCard art="memo" title="링크를 다시 확인해 주세요" desc="받은 메시지의 링크를 그대로 눌러 주세요." />
     );
   }
   if (status !== "open") {
     return (
-      <div className="panel">
-        <p className="text-lg font-bold">이번 장보기는 끝났어요</p>
-        <p className="lead">다음 장보기 때 새 링크를 받으면 다시 넣을 수 있어요.</p>
-      </div>
+      <EmptyCard art="bag" title="이번 장보기는 끝났어요" desc="다음 장보기 때 새 링크를 받으면 다시 넣을 수 있어요." />
     );
   }
 
