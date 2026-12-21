@@ -123,7 +123,8 @@ function AlreadyChecked({ trip }: { trip: OpenTrip }) {
 
       <ul className="grid grid-cols-3 gap-2">
         {stats.map((s) => (
-          <li key={s.label} className="flex flex-col gap-1 rounded-xl bg-paper-2 px-3 py-4">
+          // 2026-12-21 사용자 요청: 회색 칸이 많아 다 중요해 보여서, 숫자 칸은 흰 바탕 + 회색(line) 1px 선. 회색 면은 '다음 할 일' 카드만
+          <li key={s.label} className="flex flex-col gap-1 rounded-xl border border-line bg-paper px-3 py-4">
             <span className="text-[1.625rem] leading-none font-bold tabular-nums">{s.value}</span>
             <span className="text-[0.8125rem] font-semibold text-ink-2">{s.label}</span>
           </li>
