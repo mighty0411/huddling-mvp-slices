@@ -22,7 +22,7 @@ export default function ManualForm({ tripId, aside }: { tripId: string; aside?: 
 
   return (
     <form action={action} className="flex flex-col gap-2">
-      <label htmlFor="manual-name" className="row-head">
+      <label htmlFor="manual-name" className="row-head text-sm">
         빠진 물건 더하기
       </label>
       <div className="flex gap-2">
