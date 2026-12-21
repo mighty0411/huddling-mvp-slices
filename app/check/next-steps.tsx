@@ -1,5 +1,5 @@
 // 점검 후 화면의 '다음 할 일' 안내 (2026-12-21 사용자 요청: 점검 뒤에 무엇을 할지 몰라서)
-// 처음 안내 카드와 같은 모양(번호 24px 주색 원 + 굵은 제목 + 설명). 점검 뒤 남은 순서 4가지.
+// 처음 안내 카드와 같은 모양(번호 24px 흰 원 + 검은 숫자, 2026-12-21: 주색 원에서 바꿈. 파란색은 버튼에만 + 굵은 제목 + 설명). 점검 뒤 남은 순서 4가지.
 // 2026-12-21: 제목만 남겨 짧게 했다가, 같은 날 사용자 요청으로 "너무 짧아져서" 각 단계 설명을 다시 넣었어요.
 const STEPS: { title: string; desc?: string }[] = [
   { title: "떨어진 물건 더 고르기", desc: "빠뜨린 건 '장보기 목록 보기'에서 더 골라요." },
@@ -17,7 +17,7 @@ export default function NextSteps() {
       <ol className="flex flex-col gap-4">
         {STEPS.map((s, i) => (
           <li key={s.title} className="flex gap-3">
-            <span aria-hidden className="mt-px grid size-6 shrink-0 place-content-center rounded-full bg-brand text-[0.8125rem] font-bold text-white">
+            <span aria-hidden className="mt-px grid size-6 shrink-0 place-content-center rounded-full bg-paper text-[0.8125rem] font-bold text-ink">
               {i + 1}
             </span>
             <div className="flex flex-col gap-1">

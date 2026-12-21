@@ -43,7 +43,7 @@ export default function WelcomeCard() {
       <ol className="flex flex-col gap-4">
         {STEPS.map((s, i) => (
           <li key={s.title} className="flex gap-3">
-            <span aria-hidden className="mt-px grid size-6 shrink-0 place-content-center rounded-full bg-brand text-[0.8125rem] font-bold text-white">
+            <span aria-hidden className="mt-px grid size-6 shrink-0 place-content-center rounded-full bg-paper text-[0.8125rem] font-bold text-ink">
               {i + 1}
             </span>
             <div className="flex flex-col gap-0.5">
