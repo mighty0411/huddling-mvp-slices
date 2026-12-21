@@ -162,12 +162,20 @@ function AlreadyChecked({ trip, tripCard }: { trip: OpenTrip; tripCard: React.Re
       {/* 점검 뒤 무엇을 할지 알려 줘요 (2026-12-21). 예전 맨 아래 '다음 점검은 장보기 완료 뒤에…' 한 줄은 ④에 담았어요 */}
       <NextSteps />
 
-      {/* 버튼 바로 위 말풍선: 다음 할 일 ①~④는 모두 이 버튼 너머 장보기 목록에서 해요 (2026-12-21 사용자 요청) */}
-      <div className="flex flex-col items-center gap-2">
-        <NextTip />
-        <Link href="/list" className="btn-primary">
-          장보기 목록 보기
-        </Link>
+      {/* 맨 아래 내용이 고정 버튼 줄에 가려지지 않게 빈자리 */}
+      <div aria-hidden className="h-24 flex-none" />
+
+      {/* 버튼 바로 위 말풍선: 다음 할 일 ①~④는 모두 이 버튼 너머 장보기 목록에서 해요 (2026-12-21 사용자 요청)
+          2026-12-21 사용자 결정(시안 A): 다음 장보기 카드가 들어가 버튼이 탭 뒤로 밀려서,
+          장보기 목록의 [장보기 완료] 줄처럼 하단 탭 바로 위에 고정해요. 위쪽은 흰색으로 부드럽게 흐려져요.
+          탭 위 둥근 모서리 틈이 비지 않게 16px 더 아래(탭 뒤)까지 늘리고, 그만큼 pb-4를 줘요. */}
+      <div className="fixed inset-x-0 bottom-[calc(2.9375rem+max(0.5rem,env(safe-area-inset-bottom)))] z-10 bg-gradient-to-t from-paper from-70% to-paper/0 pb-4">
+        <div className="mx-auto flex max-w-md flex-col items-center gap-2 px-5 pt-6 pb-2.5">
+          <NextTip />
+          <Link href="/list" className="btn-primary">
+            장보기 목록 보기
+          </Link>
+        </div>
       </div>
     </>
   );
