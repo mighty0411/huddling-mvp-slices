@@ -10,7 +10,6 @@ export default function NotFound() {
         desc="주소를 다시 확인하거나 점검 화면으로 가 주세요."
         href="/check"
         cta="점검으로 가기"
-        primary
       />
     </main>
   );

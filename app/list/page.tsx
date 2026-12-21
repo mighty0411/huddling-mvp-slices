@@ -64,7 +64,6 @@ async function List({ searchParams }: { searchParams: PageProps<"/list">["search
           desc="다음 장보기 때 다시 점검해요."
           href="/check"
           cta="점검하러 가기"
-          primary={false}
         />
       );
     }
@@ -75,7 +74,6 @@ async function List({ searchParams }: { searchParams: PageProps<"/list">["search
         desc="점검에서 고른 물건이 장보기 목록이 돼요."
         href="/check"
         cta="점검하러 가기"
-        primary
       />
     );
   }
