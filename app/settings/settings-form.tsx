@@ -73,8 +73,9 @@ export default function SettingsSection({ saved, today, itemCount }: { saved: Sa
           </section>
         </div>
         <p className="text-sm text-ink-2">
-          정한 날이 아니어도 언제든{" "}
-          <Link href="/check" className="underline">
+          {/* '점검' 링크는 글자 모양 그대로, 위아래 누르는 자리만 44px로 키워요 (2026-12-21) */}
+        정한 날이 아니어도 언제든{" "}
+          <Link href="/check" className="-my-3 inline-block py-3 underline underline-offset-4">
             점검
           </Link>
           할 수 있어요.
@@ -162,7 +163,7 @@ export default function SettingsSection({ saved, today, itemCount }: { saved: Sa
       </div>
       <p className="text-sm text-ink-2">
         정한 날이 아니어도 언제든{" "}
-        <Link href="/check" className="underline">
+        <Link href="/check" className="-my-3 inline-block py-3 underline underline-offset-4">
           점검
         </Link>
         할 수 있어요.

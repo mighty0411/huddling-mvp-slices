@@ -6,6 +6,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import CheckSkeleton from "@/app/check/check-skeleton";
 
 export default function StartSession() {
   const router = useRouter();
@@ -40,18 +41,18 @@ export default function StartSession() {
 
   if (status === "error") {
     return (
-      <div className="panel w-full text-center">
-        <p className="msg-error">다시 시도해 주세요</p>
-        <button
-          type="button"
-          onClick={start}
-          className="btn-primary"
-        >
+      // 2026-12-21: 다른 화면의 '불러오기 실패'(app/load-error.tsx)와 같은 모양: 빨간 글자 + 보조 버튼
+      <div className="flex flex-col gap-5">
+        <p role="alert" className="msg-error">
+          다시 시도해 주세요
+        </p>
+        <button type="button" onClick={start} className="btn-secondary">
           다시 시도
         </button>
       </div>
     );
   }
 
-  return <p className="loading text-center">준비하고 있어요…</p>;
+  // 2026-12-21: 글자만 두지 않고 곧 나올 점검 화면의 뼈대를 보여 줘요 (design.md 화면 패턴 9)
+  return <CheckSkeleton />;
 }

@@ -5,12 +5,13 @@ import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import StartSession from "./start-session";
+import CheckSkeleton from "./check/check-skeleton";
 
 export default function Home() {
   return (
     <main className="page">
       {/* 로그인 정보(쿠키)는 요청할 때만 알 수 있어서 Suspense로 감싸요 (Cache Components 규칙). */}
-      <Suspense fallback={<p className="loading text-center">준비하고 있어요…</p>}>
+      <Suspense fallback={<CheckSkeleton />}>
         <Session />
       </Suspense>
     </main>

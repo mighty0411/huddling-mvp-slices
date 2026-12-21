@@ -8,6 +8,7 @@ import { useEffect, useOptimistic, useState, useTransition } from "react";
 import { removeFrequentItem, restoreFrequentItem, type RemovedItem } from "./actions";
 import { particle } from "./add-form";
 import ItemArt from "../item-art";
+import EmptyCard from "../list/empty-card";
 
 export type FrequentItem = { id: string; name: string };
 
@@ -59,7 +60,8 @@ export default function ItemsList({ items }: { items: FrequentItem[] }) {
       </p>
       {failed && <p className="msg-error">{failed}</p>}
       {optimistic.length === 0 ? (
-        <p className="panel lead">자주 사는 물건을 더해 주세요</p>
+        // 2026-12-21: 장보기 목록의 빈 카드와 같은 그림 카드. 더하기는 바로 위 입력 칸이 맡아서 버튼 없음
+        <EmptyCard art="empty" title="자주 사는 물건을 더해 주세요" desc="위 칸에 이름을 적으면 점검 때 훑어볼 수 있어요." />
       ) : (
         <ol className="rows rows-plain">
           {optimistic.map((item) => (
