@@ -96,10 +96,8 @@ async function List({ searchParams }: { searchParams: PageProps<"/list">["search
     <>
       {/* 가족에게 묻기는 회색 카드 하나로 묶어 목록과 나눠요. 보낸 뒤엔 한 줄로 작아져요 (2026-12-20). */}
       <ShareButton tripId={trip.id} shareToken={trip.share_token} shared={!!trip.shared_at} variant="card" />
-      {/* 고른 게 이미 다 있을 때만 글로 알려요. 더한 개수는 '물건' 옆 동그라미로 (ItemList) */}
-      {added === "0" && <p role="status" className="text-sm font-medium text-ink-2">고른 물건은 이미 목록에 있어요.</p>}
       {/* 비었을 때 안내도 ItemList가 보여 줘요 (마지막 물건을 빼도 '되돌리기'가 남게). */}
-      <ItemList tripId={trip.id} added={typeof added === "string" && /^\d+$/.test(added) ? Number(added) : 0} items={items.map(({ id, name, source, checked }) => ({ id, name, source, checked }))} />
+      <ItemList tripId={trip.id} note={typeof added !== "string" || !/^\d+$/.test(added) ? null : added === "0" ? "고른 물건은 이미 목록에 있어요." : `${added}개를 목록에 더했어요.`} items={items.map(({ id, name, source, checked }) => ({ id, name, source, checked }))} />
       {/* 목록 아래는 두 묶음 (2026-12-20: 버튼이 다 같아 보여서 뭘 할지 몰랐어요)
           1) 빠진 물건 더하기 (하고 싶을 때만): 이름 적기 + 오른쪽 작은 링크 '자주 사는 물건에서 고르기'
           2) '장보기 완료'는 하단 탭 위 고정 줄로 옮겼어요 (ItemList → FinishButton) */}

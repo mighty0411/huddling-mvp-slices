@@ -18,7 +18,7 @@ export type ListItem = {
 
 type Change = { type: "check"; id: string; checked: boolean } | { type: "remove"; id: string };
 
-export default function ItemList({ tripId, items, added = 0 }: { tripId: string; items: ListItem[]; added?: number }) {
+export default function ItemList({ tripId, items, note = null }: { tripId: string; items: ListItem[]; note?: string | null }) {
   const [optimistic, apply] = useOptimistic(items, (state, change: Change) =>
     change.type === "check"
       ? state.map((it) => (it.id === change.id ? { ...it, checked: change.checked } : it))
@@ -28,6 +28,16 @@ export default function ItemList({ tripId, items, added = 0 }: { tripId: string;
   const [failed, setFailed] = useState<string | null>(null);
   // 방금 뺀 물건 (되돌리기 안내에 보여 줘요)
   const [removed, setRemovedItem] = useState<ListItem | null>(null);
+
+  // 자주 사는 물건에서 더하고 돌아왔을 때 토스트 (2026-12-21: '물건 +N' 글자 대신).
+  // 2.5초 뒤 사라지고, 새로고침해도 다시 뜨지 않게 주소의 ?added=… 를 지워요.
+  const [toast, setToast] = useState<string | null>(note);
+  useEffect(() => {
+    if (!note) return;
+    window.history.replaceState(null, "", window.location.pathname);
+    const t = setTimeout(() => setToast(null), 2500);
+    return () => clearTimeout(t);
+  }, [note]);
 
   // 취소 안내는 3초 뒤 사라져요 (2026-12-20: 5초 → 3초. **가정**: 3초면 누를 수 있어요).
   useEffect(() => {
@@ -74,19 +84,7 @@ export default function ItemList({ tripId, items, added = 0 }: { tripId: string;
       {optimistic.length > 0 && (
         // 담은 개수는 아래 고정 줄로 옮겼어요 (2026-12-20)
         <p className="row-head">
-          {/* 자주 사는 물건에서 방금 더한 개수: '물건' 옆 주색 글자 +N (2026-12-21 사용자 요청: 동그라미 없이 글자만) */}
-          <span className="flex items-center gap-1.5">
-            물건
-            {added > 0 && (
-              <span
-                role="status"
-                aria-label={`${added}개를 목록에 더했어요`}
-                className="font-bold text-brand"
-              >
-                +{added}
-              </span>
-            )}
-          </span>
+          <span>물건</span>
           <span>넣은 사람</span>
         </p>
       )}
@@ -145,6 +143,15 @@ export default function ItemList({ tripId, items, added = 0 }: { tripId: string;
             );
           })}
         </ol>
+      )}
+      {toast && !removed && (
+        // 물건을 뺄 때 토스트와 같은 자리·모양 (취소 버튼만 없어요)
+        <p
+          role="status"
+          className="fixed inset-x-4 bottom-[calc(8.75rem+max(0.5rem,env(safe-area-inset-bottom)))] z-20 mx-auto max-w-md rounded-xl bg-ink/90 px-4 py-3 text-[0.9375rem] text-paper"
+        >
+          {toast}
+        </p>
       )}
       {removed && (
         // 하단 탭(63px + 아래 여백)과 장보기 완료 줄(65px) 위에 떠요. 화면 양옆 간격은 16px (2026-12-20)
