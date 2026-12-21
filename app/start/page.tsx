@@ -5,12 +5,13 @@ import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import StartSession from "../start-session";
-import CheckSkeleton from "../check/check-skeleton";
+import Splash from "./splash";
 
 export default function StartPage() {
   return (
     <main className="page">
-      <Suspense fallback={<CheckSkeleton />}>
+      {/* 로그인 정보를 읽는 동안에도 같은 시작 화면(고양이)을 보여 줘요. 이미 로그인한 사람은 아주 잠깐 보이고 점검으로 가요. */}
+      <Suspense fallback={<Splash />}>
         <Session />
       </Suspense>
     </main>
