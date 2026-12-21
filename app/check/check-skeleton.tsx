@@ -9,7 +9,7 @@ export default function CheckSkeleton({ showHint = true }: { showHint?: boolean 
   return (
     // 하단 탭은 불러오는 동안에도 그대로 보여요 (2026-12-16 결정). 탭은 물건 고르는 화면이 나올 때만 숨어요.
     <div className="flex flex-col gap-5" role="status" aria-live="polite">
-      {/* 할 일 한 줄은 불러오기 전에도 그대로 보여요. 그 아래 '자주 사는 물건 수정' 링크 자리 (2026-12-20) */}
+      {/* 할 일 한 줄은 불러오기 전에도 그대로 보여요. 그 아래 '자주 사는 물건 더하기·빼기' 링크 자리 (2026-12-20) */}
       <div className="flex flex-col items-start gap-1">
         {showHint && <p className="page-hint">{PAGE_HINTS.check}</p>}
         <span className="flex min-h-11 items-center">
@@ -27,7 +27,7 @@ export default function CheckSkeleton({ showHint = true }: { showHint?: boolean 
             </li>
           ))}
         </ul>
-        {/* 안내 문구(휴대폰에서 두 줄). '자주 사는 물건 수정' 링크 자리는 맨 위로 옮겼어요 (2026-12-20) */}
+        {/* 안내 문구(휴대폰에서 두 줄). '자주 사는 물건 더하기·빼기' 링크 자리는 맨 위로 옮겼어요 (2026-12-20) */}
         <div className="flex flex-col gap-2.5 py-0.5">
           <span className="h-3.5 w-full rounded-full bg-paper-2" />
           <span className="h-3.5 w-16 rounded-full bg-paper-2" />

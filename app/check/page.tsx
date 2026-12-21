@@ -94,7 +94,7 @@ async function Check() {
     <div className="flex flex-col gap-5" data-hide-tabs>
       {/* 처음 온 사람에게만 보이는 안내 카드 (2026-12-21) */}
       <WelcomeCard />
-      {/* 할 일 한 줄, 그 아래 '자주 사는 물건 수정' (2026-12-20). 이미 점검한 날에는 요약 화면이 맨 위 문장으로 대신해요. */}
+      {/* 할 일 한 줄, 그 아래 '자주 사는 물건 더하기·빼기' (2026-12-20, 2026-12-21 '수정'에서 바꿈: 여기서 더할 수 있다는 게 안 보였어요). 이미 점검한 날에는 요약 화면이 맨 위 문장으로 대신해요. */}
       <div className="flex flex-col items-start gap-1">
         <p className="page-hint">{PAGE_HINTS.check}</p>
         <Link
@@ -105,7 +105,7 @@ async function Check() {
             <path d="M4 20h4L18.5 9.5a2.12 2.12 0 0 0-3-3L5 17v3z" />
             <path d="M13.5 6.5l3 3" />
           </svg>
-          자주 사는 물건 수정
+          자주 사는 물건 더하기·빼기
         </Link>
       </div>
       <CheckForm items={items as { id: string; name: string }[]} />

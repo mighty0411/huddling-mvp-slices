@@ -59,7 +59,7 @@ export default function CheckForm({ items }: { items: Item[] }) {
       </ul>
 
       {/* 목록에 없는 물건 안내 (2026-12-16): 직접 적기(S9)는 점검 뒤 장보기 목록에서 해요. */}
-      {/* '자주 사는 물건 수정' 링크는 2026-12-20 화면 위쪽(안내 문구 옆)으로 옮겼어요 (check/page.tsx). */}
+      {/* '자주 사는 물건 더하기·빼기' 링크는 2026-12-20 화면 위쪽(안내 문구 옆)으로 옮겼어요 (check/page.tsx). */}
       {/* 2026-12-21 사용자 결정(시안 1): 작은 회색 글씨가 잘 안 보여서, 회색 안내 칸 + 연필 아이콘 + 질문으로 */}
       <div className="flex items-start gap-3 rounded-xl bg-paper-2 p-4">
         <svg viewBox="0 0 24 24" className="size-5 shrink-0 text-brand" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
