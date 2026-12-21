@@ -8,7 +8,7 @@ const STEPS: { title: string; desc?: string }[] = [
   { title: "장보기 완료 누르기", desc: "끝내야 다음 장보기 때 다시 점검할 수 있어요." },
 ];
 
-// 2026-12-22 사용자 결정: 다른 카드는 흰 바탕 + 테두리로 바꿨지만, 이 카드만 회색 바탕 + 흰 번호 원으로 둬요
+// 2026-12-22 사용자 결정: 다른 카드는 흰 바탕 + 테두리로 바꿨지만, 이 카드만 회색 바탕 + 흰 번호 원(연한 회색 테두리)으로 둬요
 export default function NextSteps() {
   return (
     <section className="flex flex-col gap-4 rounded-2xl bg-paper-2 p-5" aria-labelledby="next-steps-title">
@@ -18,7 +18,7 @@ export default function NextSteps() {
       <ol className="flex flex-col gap-4">
         {STEPS.map((s, i) => (
           <li key={s.title} className="flex gap-3">
-            <span aria-hidden className="mt-px grid size-6 shrink-0 place-content-center rounded-full bg-paper text-[0.8125rem] font-bold text-ink">
+            <span aria-hidden className="mt-px grid size-6 shrink-0 place-content-center rounded-full border border-line bg-paper text-[0.8125rem] font-bold text-ink">
               {i + 1}
             </span>
             <div className="flex flex-col gap-1">
