@@ -8,6 +8,7 @@ import { setRemoved } from "./remove-actions";
 import FinishButton from "./finish-button";
 import ItemArt from "../item-art";
 import SceneArt from "./scene-art";
+import Link from "next/link";
 
 export type ListItem = {
   id: string;
@@ -80,15 +81,21 @@ export default function ItemList({ tripId, items }: { tripId: string; items: Lis
       )}
       {failed && <p className="msg-error">{failed}</p>}
       {optimistic.length === 0 ? (
-        // 2026-12-21: 다른 그림 카드와 같은 구성 (3D 그림 → 20px 제목 → 16px 설명). 버튼은 바로 아래 더하기 칸이 대신해요.
-        <div className="panel flex flex-col items-center gap-3 pt-10 pb-10 text-center">
+        // 2026-12-21: 다른 그림 카드와 같은 구성 (3D 그림 → 20px 제목 → 16px 설명 → 버튼).
+        // 같은 날 사용자 요청으로 맨 아래 '자주 사는 물건에서 고르기' 48px 보조 버튼을 넣었어요 (설명→버튼 24px: 40px은 멀어 보여서 사용자 요청으로 줄임, 아래 32px).
+        // 주 버튼(56px)은 아래 고정 '장보기 완료'라 겹치지 않게 보조 버튼이에요.
+        <div className="panel flex flex-col items-center gap-3 pt-10 pb-8 text-center">
           <div className="mb-2">
             <SceneArt kind="empty" />
           </div>
           <div className="flex flex-col gap-2">
             <p className="text-xl font-bold">아직 물건이 없어요</p>
-            <p className="text-base text-ink-2">아래에서 직접 적거나 자주 사는 물건에서 고르세요.</p>
+            {/* 2026-12-21: 버튼이 생겨서 버튼(자주 사는 물건) → 아래 입력 칸(직접 적기) 순서로 문구를 바꿨어요 */}
+            <p className="text-base break-keep text-balance text-ink-2">자주 사는 물건에서 고르거나, 아래 칸에 직접 적어요.</p>
           </div>
+          <Link href="/list/add" className="btn-secondary mt-3 min-h-12 w-full">
+            자주 사는 물건에서 고르기
+          </Link>
         </div>
       ) : (
         <ol className="rows rows-plain">

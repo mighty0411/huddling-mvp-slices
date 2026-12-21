@@ -91,7 +91,8 @@ export default function ShareButton({
 
   if (variant === "card") {
     return (
-      <section aria-label="가족에게 묻기" className="flex flex-col gap-3 rounded-2xl bg-paper p-4">
+      // 2026-12-21 사용자 요청: 문구를 줄이고 카드 가로 폭을 글자 길이만큼만 (self-start + w-fit, 화면보다 넓어지진 않아요)
+      <section aria-label="가족에게 묻기" className="flex w-fit max-w-full flex-col gap-3 self-start rounded-2xl bg-paper p-4">
         {/* 카드 전체가 버튼 (2026-12-21 사용자 결정): 글을 눌러도, 오즈를 눌러도 링크를 복사해요 */}
         <button
           type="button"
@@ -99,12 +100,10 @@ export default function ShareButton({
           className="group -m-4 flex items-center justify-between gap-3 rounded-2xl p-4 text-left ring-ink transition-shadow hover:ring-1"
         >
           <span className="flex min-w-0 flex-col gap-0.5">
-            <span className="font-semibold">{shared ? "가족에게 물어봤어요" : "가족에게 뭐 사 올까요? 물어보세요."}</span>
-            <span className="text-sm text-ink-2">
-              {shared ? "가족이 적으면 ‘가족’으로 보여요. 누르면 링크를 다시 복사해요." : "링크를 보내면 가족이 필요한 걸 직접 적어요."}
-            </span>
+            <span className="font-semibold">{shared ? "가족에게 물어봤어요" : "가족에게 뭐 살지 묻기"}</span>
+            <span className="text-sm text-ink-2">{shared ? "누르면 링크를 다시 복사해요" : "링크를 보내면 가족이 적어요"}</span>
           </span>
-          <AskRound />
+          <AskRound spin={!shared} />
         </button>
         {linkBox}
       </section>
@@ -145,10 +144,21 @@ function copyOldWay(text: string): boolean {
 
 // 가족에게 묻기 원형 그림 (2026-12-21 사용자 결정, 시안 ③): 48px 회색 점선 원 + 가운데 +.
 // "비어 있는 가족 자리에 사람을 더한다"는 뜻. 누르는 건 카드 전체 버튼이라, 이건 그림만 보여 줘요.
-function AskRound() {
+// 2026-12-21 사용자 요청: 누르도록 이끌려고 점선 원만 천천히 돌아요 (한 바퀴 6초, 가운데 +는 그대로).
+// 링크를 보낸 뒤(spin=false)에는 멈춰요. '움직임 줄이기'를 켠 휴대폰에서도 멈춰 있어요.
+function AskRound({ spin }: { spin: boolean }) {
   return (
     <svg aria-hidden viewBox="0 0 48 48" className="size-12 shrink-0">
-      <circle cx="24" cy="24" r="22.5" fill="none" stroke="#A1A6B3" strokeWidth="1.6" strokeDasharray="4 3.5" />
+      <circle
+        cx="24"
+        cy="24"
+        r="22.5"
+        fill="none"
+        stroke="#A1A6B3"
+        strokeWidth="1.6"
+        strokeDasharray="4 3.5"
+        className={spin ? "origin-center [transform-box:fill-box] motion-safe:animate-[spin_6s_linear_infinite]" : undefined}
+      />
       <path d="M24 16.5v15M16.5 24h15" stroke="#6B7080" strokeWidth="2" strokeLinecap="round" />
     </svg>
   );
