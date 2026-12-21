@@ -10,7 +10,7 @@ const STEPS = [
 
 export default function NextSteps() {
   return (
-    <section className="flex flex-col gap-4 rounded-xl bg-paper-2 p-5" aria-labelledby="next-steps-title">
+    <section className="flex flex-col gap-4 rounded-2xl bg-paper-2 p-5" aria-labelledby="next-steps-title">
       <h2 id="next-steps-title" className="text-base font-bold">
         다음 할 일
       </h2>

@@ -4,7 +4,7 @@
 // icon: 오른쪽 작은 연필 버튼 자리(①②), 없으면 아래 큰 버튼 자리(③)
 function CardBone({ height, lines, icon = false }: { height: string; lines: string[]; icon?: boolean }) {
   return (
-    <div className={`flex justify-between gap-3 rounded-xl bg-paper p-5 ${height}`}>
+    <div className={`flex justify-between gap-3 rounded-2xl bg-paper p-5 ${height}`}>
       <div className="flex flex-1 flex-col gap-3">
         <span className="h-4 w-24 rounded-full bg-line/70" />
         {lines.map((w, i) => (

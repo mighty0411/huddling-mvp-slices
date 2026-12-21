@@ -33,7 +33,7 @@ export default function WelcomeCard() {
   if (seen || dismissed) return null;
 
   return (
-    <section className="flex flex-col gap-5 rounded-xl bg-paper-2 p-5" aria-labelledby="welcome-title">
+    <section className="flex flex-col gap-5 rounded-2xl bg-paper-2 p-5" aria-labelledby="welcome-title">
       <div className="flex flex-col gap-1">
         <p className="text-[0.8125rem] font-semibold text-ink-2">처음 오셨나요?</p>
         <h2 id="welcome-title" className="text-xl font-bold tracking-[-0.02em]">

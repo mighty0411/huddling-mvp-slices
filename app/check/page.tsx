@@ -148,7 +148,7 @@ function AlreadyChecked({ trip }: { trip: OpenTrip }) {
 
       <ul className="grid grid-cols-3 gap-2">
         {stats.map((s) => (
-          <li key={s.label} className="flex flex-col gap-1 rounded-[14px] bg-paper-2 px-3 py-4">
+          <li key={s.label} className="flex flex-col gap-1 rounded-xl bg-paper-2 px-3 py-4">
             <span className="text-[1.625rem] leading-none font-bold tabular-nums">{s.value}</span>
             <span className="text-[0.8125rem] font-semibold text-ink-2">{s.label}</span>
           </li>

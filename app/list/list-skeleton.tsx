@@ -4,7 +4,7 @@
 export default function ListSkeleton() {
   return (
     <div className="flex flex-col gap-5" role="status" aria-live="polite">
-      <div aria-hidden className="h-14 rounded-xl bg-paper-2 motion-safe:animate-pulse" />
+      <div aria-hidden className="h-14 rounded-2xl bg-paper-2 motion-safe:animate-pulse" />
       <div className="flex flex-col gap-2">
         <p className="row-head">
           <span>장보기 목록을 불러오는 중이에요…</span>

@@ -88,7 +88,7 @@ export default function ItemsList({ items }: { items: FrequentItem[] }) {
         // 하단 탭 위에 떠요. 화면 양옆 간격 16px (장보기 목록 안내와 같아요)
         <div
           role="status"
-          className="fixed inset-x-4 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-20 mx-auto flex max-w-md items-center justify-between gap-3 rounded-[14px] bg-ink/90 py-2 pr-2 pl-4 text-[0.9375rem] text-white"
+          className="fixed inset-x-4 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-20 mx-auto flex max-w-md items-center justify-between gap-3 rounded-xl bg-ink/90 py-2 pr-2 pl-4 text-[0.9375rem] text-white"
         >
           <span className="min-w-0 break-words">{removed.name} 뺐어요</span>
           <button

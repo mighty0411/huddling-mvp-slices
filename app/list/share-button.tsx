@@ -76,12 +76,12 @@ export default function ShareButton({
       <p
         role="status"
         // 아래 '장보기 완료' 줄 바로 위 (빼기 '취소' 토스트와 같은 자리)
-        className="fixed inset-x-4 bottom-[calc(8.75rem+max(0.5rem,env(safe-area-inset-bottom)))] z-20 mx-auto max-w-md rounded-[14px] bg-ink/90 px-4 py-3 text-[0.9375rem] text-white"
+        className="fixed inset-x-4 bottom-[calc(8.75rem+max(0.5rem,env(safe-area-inset-bottom)))] z-20 mx-auto max-w-md rounded-xl bg-ink/90 px-4 py-3 text-[0.9375rem] text-white"
       >
         링크를 복사했어요. 카톡에 붙여 넣어 보내세요.
       </p>
     ) : copied === "fail" && link ? (
-      <div role="alert" className={`flex flex-col gap-2 rounded-xl p-4 ${variant === "card" ? "bg-paper-2" : "bg-paper"}`}>
+      <div role="alert" className={`flex flex-col gap-2 rounded-2xl p-4 ${variant === "card" ? "bg-paper-2" : "bg-paper"}`}>
         <p className="msg-error">복사하지 못했어요. 아래 링크를 길게 눌러 복사해 주세요.</p>
         <p data-testid="share-link" className="break-all text-sm text-ink-2 select-all">
           {link}
@@ -91,12 +91,12 @@ export default function ShareButton({
 
   if (variant === "card") {
     return (
-      <section aria-label="가족에게 묻기" className="flex flex-col gap-3 rounded-xl bg-paper p-4">
+      <section aria-label="가족에게 묻기" className="flex flex-col gap-3 rounded-2xl bg-paper p-4">
         {/* 카드 전체가 버튼 (2026-12-21 사용자 결정): 글을 눌러도, 오즈를 눌러도 링크를 복사해요 */}
         <button
           type="button"
           onClick={onAsk}
-          className="group -m-4 flex items-center justify-between gap-3 rounded-xl p-4 text-left ring-ink transition-shadow hover:ring-1"
+          className="group -m-4 flex items-center justify-between gap-3 rounded-2xl p-4 text-left ring-ink transition-shadow hover:ring-1"
         >
           <span className="flex min-w-0 flex-col gap-0.5">
             <span className="font-semibold">{shared ? "가족에게 물어봤어요" : "가족에게 뭐 사 올까요? 물어보세요."}</span>
