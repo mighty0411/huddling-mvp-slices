@@ -9,6 +9,8 @@ import CheckForm from "./check-form";
 import CheckSkeleton from "./check-skeleton";
 import WelcomeCard from "./welcome-card";
 import NextSteps from "./next-steps";
+import NextTripCard, { type LastTrip, type NextTrip } from "./next-trip-card";
+import { todayInSeoul } from "@/app/settings/schedule";
 
 export default function CheckPage() {
   return (
@@ -35,13 +37,22 @@ async function Check() {
 
   // 진행 중인 장보기가 있으면 새로 점검하지 않아요 (한 사람당 하나).
   // 기다리는 시간을 줄이려고, 진행 중 장보기 읽기와 기본 물건 넣기(처음 한 번만 실제로 넣어요)를 동시에 해요.
-  const [{ data: openTrips, error: tripError }, { error: seedError }] = await Promise.all([
+  // 2026-12-21: 맨 위 '다음 장보기' 카드용으로 장보기 설정과 가장 최근에 끝낸 장보기도 함께 읽어요 (내 것만, RLS).
+  const [{ data: openTrips, error: tripError }, { error: seedError }, { data: setting }, { data: doneTrips }] = await Promise.all([
     supabase
       .from("shopping_trips")
       .select("id, checked_at, trip_items(source, checked, removed)")
       .eq("status", "open")
       .limit(1),
     supabase.rpc("seed_default_frequent_items"),
+    supabase.from("shopper_settings").select("weekday, shop_time, start_date").maybeSingle(),
+    supabase
+      .from("shopping_trips")
+      .select("finished_at, trip_items(checked, removed)")
+      .eq("status", "done")
+      .not("finished_at", "is", null)
+      .order("finished_at", { ascending: false })
+      .limit(1),
   ]);
 
   if (tripError) {
@@ -65,8 +76,19 @@ async function Check() {
     return <LoadError href="/check" />;
   }
 
+  // 카드 정보를 못 읽어도 점검은 할 수 있어야 해서, 실패하면 카드만 빼요 (오류 화면 아님).
+  const next: NextTrip = setting
+    ? { weekday: setting.weekday, time: setting.shop_time, startDate: setting.start_date }
+    : null;
+  const done = doneTrips?.[0] as { finished_at: string; trip_items: { checked: boolean; removed: boolean }[] } | undefined;
+  const last: LastTrip = done
+    ? { finishedAt: done.finished_at, bought: done.trip_items.filter((i) => i.checked && !i.removed).length }
+    : null;
+
   return (
     <div className="flex flex-col gap-5" data-hide-tabs>
+      {/* 다음 장보기 카드 (2026-12-21 사용자 결정, 시안 A). 처음 온 사람(설정·기록 둘 다 없음)은 안 보여요 */}
+      <NextTripCard next={next} last={last} today={todayInSeoul()} />
       {/* 처음 온 사람에게만 보이는 안내 카드 (2026-12-21) */}
       <WelcomeCard />
       {/* 할 일 한 줄, 그 아래 '자주 사는 물건 더하기·빼기' (2026-12-20, 2026-12-21 '수정'에서 바꿈: 여기서 더할 수 있다는 게 안 보였어요). 이미 점검한 날에는 요약 화면이 맨 위 문장으로 대신해요. */}
