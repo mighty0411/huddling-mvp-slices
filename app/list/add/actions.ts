@@ -45,5 +45,6 @@ export async function addFromFrequent(_prev: AddState, formData: FormData): Prom
     if (error) return { error: "더하지 못했어요. 다시 눌러 주세요." };
   }
 
-  redirect(`/list?added=${rows.length}`);
+  // at: 더할 때마다 새 토스트가 뜨게 하는 표시 (같은 개수를 두 번 더해도 다시 떠요)
+  redirect(`/list?added=${rows.length}&at=${Date.now()}`);
 }

@@ -12,6 +12,7 @@ import { createClient } from "@/lib/supabase/server";
 import ShareButton from "./share-button";
 import ItemList, { type ListItem } from "./item-list";
 import ManualForm from "./manual-form";
+import AddedToast from "./added-toast";
 import ListSkeleton from "./list-skeleton";
 import { PAGE_HINTS } from "../page-hints";
 
@@ -57,7 +58,7 @@ async function List({ searchParams }: { searchParams: PageProps<"/list">["search
     return <p className="msg-error">불러오지 못했어요. 새로고침해 주세요.</p>;
   }
 
-  const { done, added } = await searchParams;
+  const { done, added, at } = await searchParams;
   const trip = trips[0];
   if (!trip) {
     // S10: 방금 장보기를 끝냈으면 인사와 다음 점검 링크를 보여 줘요.
@@ -97,7 +98,15 @@ async function List({ searchParams }: { searchParams: PageProps<"/list">["search
       {/* 가족에게 묻기는 회색 카드 하나로 묶어 목록과 나눠요. 보낸 뒤엔 한 줄로 작아져요 (2026-12-20). */}
       <ShareButton tripId={trip.id} shareToken={trip.share_token} shared={!!trip.shared_at} variant="card" />
       {/* 비었을 때 안내도 ItemList가 보여 줘요 (마지막 물건을 빼도 '되돌리기'가 남게). */}
-      <ItemList tripId={trip.id} note={typeof added !== "string" || !/^\d+$/.test(added) ? null : added === "0" ? "고른 물건은 이미 목록에 있어요." : `${added}개를 목록에 더했어요.`} items={items.map(({ id, name, source, checked }) => ({ id, name, source, checked }))} />
+      <ItemList tripId={trip.id} items={items.map(({ id, name, source, checked }) => ({ id, name, source, checked }))} />
+      {/* 자주 사는 물건에서 더하고 돌아왔을 때 토스트 (2026-12-21). 화면이 예전 상태를 기억해도
+          key가 바뀌면 새로 떠요 */}
+      {typeof added === "string" && /^\d+$/.test(added) && (
+        <AddedToast
+          key={`${added}-${typeof at === "string" ? at : ""}`}
+          message={added === "0" ? "고른 물건은 이미 목록에 있어요." : `${added}개를 목록에 더했어요.`}
+        />
+      )}
       {/* 목록 아래는 두 묶음 (2026-12-20: 버튼이 다 같아 보여서 뭘 할지 몰랐어요)
           1) 빠진 물건 더하기 (하고 싶을 때만): 이름 적기 + 오른쪽 작은 링크 '자주 사는 물건에서 고르기'
           2) '장보기 완료'는 하단 탭 위 고정 줄로 옮겼어요 (ItemList → FinishButton) */}
