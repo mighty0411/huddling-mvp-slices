@@ -103,7 +103,11 @@ export default function ShareButton({
             <span className="font-semibold">{shared ? "가족에게 물어봤어요" : "가족에게 뭐 살지 물어보세요"}</span>
             <span className="text-sm text-ink-2">{shared ? "누르면 링크를 다시 복사해요" : "링크를 보내면 가족이 적어요"}</span>
           </span>
-          <AskRound spin={!shared} />
+          {/* 2026-12-21 사용자 결정(시안 A): 점선 원 아래 '보내기' 글자로 누르면 무엇을 하는지 알려 줘요 */}
+          <span className="flex shrink-0 flex-col items-center gap-1">
+            <AskRound pulse={!shared} />
+            <span className="text-[0.8125rem] font-semibold text-ink-3">보내기</span>
+          </span>
         </button>
         {linkBox}
       </section>
@@ -144,11 +148,14 @@ function copyOldWay(text: string): boolean {
 
 // 가족에게 묻기 원형 그림 (2026-12-21 사용자 결정, 시안 ③): 48px 회색 점선 원 + 가운데 +.
 // "비어 있는 가족 자리에 사람을 더한다"는 뜻. 누르는 건 카드 전체 버튼이라, 이건 그림만 보여 줘요.
-// 2026-12-21 사용자 요청: 누르도록 이끌려고 점선 원만 천천히 돌아요 (한 바퀴 6초, 가운데 +는 그대로).
-// 링크를 보낸 뒤(spin=false)에는 멈춰요. '움직임 줄이기'를 켠 휴대폰에서도 멈춰 있어요.
-function AskRound({ spin }: { spin: boolean }) {
+// 2026-12-21 사용자 요청: 누르도록 이끄는 움직임. 처음엔 점선이 돌았는데, 같은 날 "돌지 말고 가끔 커지는 모션만"으로 바꿨어요.
+// 4초에 한 번 원 전체(회색·점선·+)가 8% 커졌다 돌아와요 (app/globals.css의 ask-pulse).
+// 링크를 보낸 뒤(pulse=false)에는 멈춰요. '움직임 줄이기'를 켠 휴대폰에서도 멈춰 있어요.
+function AskRound({ pulse }: { pulse: boolean }) {
   return (
-    <svg aria-hidden viewBox="0 0 48 48" className="size-12 shrink-0">
+    <svg aria-hidden viewBox="0 0 48 48" className={`size-12 shrink-0 ${pulse ? "motion-safe:animate-[ask-pulse_4s_ease-in-out_infinite]" : ""}`}>
+      {/* 2026-12-21 사용자 요청: 원 안을 연한 회색(paper-2)으로 채워요 */}
+      <circle cx="24" cy="24" r="22.5" className="fill-paper-2" />
       <circle
         cx="24"
         cy="24"
@@ -156,8 +163,9 @@ function AskRound({ spin }: { spin: boolean }) {
         fill="none"
         stroke="#A1A6B3"
         strokeWidth="1.6"
-        strokeDasharray="4 3.5"
-        className={spin ? "origin-center [transform-box:fill-box] motion-safe:animate-[spin_6s_linear_infinite]" : undefined}
+        // 둘레를 144로 보고 4+4씩 = 점선 18칸이 고르게 딱 떨어져요 (전 4 3.5는 한 곳에 잘린 점선이 생겼어요).
+        pathLength={144}
+        strokeDasharray="4 4"
       />
       <path d="M24 16.5v15M16.5 24h15" stroke="#6B7080" strokeWidth="2" strokeLinecap="round" />
     </svg>

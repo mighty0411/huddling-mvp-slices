@@ -206,6 +206,21 @@
   }
 }
 
+/* 가족에게 묻기 원: 4초에 한 번 살짝 커졌다 돌아와요 (2026-12-21). 대부분은 가만히 있어요 */
+@keyframes ask-pulse {
+  0%,
+  70%,
+  100% {
+    transform: scale(1);
+  }
+  80% {
+    transform: scale(1.08);
+  }
+  90% {
+    transform: scale(0.98);
+  }
+}
+
 @keyframes sheet-up {
   from {
     transform: translateY(100%);
