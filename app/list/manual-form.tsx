@@ -8,7 +8,7 @@ const MESSAGES: Record<Exclude<ManualResult, "added">, string> = {
   error: "적지 못했어요. 다시 눌러 주세요.",
 };
 
-// aside: 제목 줄 오른쪽에 둘 것 (장보기 목록에서는 '자주 사는 물건에서 고르기' 링크, 2026-12-20)
+// aside: 입력 칸 아래 오른쪽에 둘 것 (장보기 목록에서는 '자주 사는 물건에서 고르기' 링크, 2026-12-20)
 export default function ManualForm({ tripId, aside }: { tripId: string; aside?: ReactNode }) {
   const [name, setName] = useState("");
 
@@ -22,12 +22,9 @@ export default function ManualForm({ tripId, aside }: { tripId: string; aside?: 
 
   return (
     <form action={action} className="flex flex-col gap-2">
-      <div className="flex items-center justify-between gap-3">
-        <label htmlFor="manual-name" className="row-head">
-          빠진 물건 더하기
-        </label>
-        {aside}
-      </div>
+      <label htmlFor="manual-name" className="row-head">
+        빠진 물건 더하기
+      </label>
       <div className="flex gap-2">
         <input
           id="manual-name"
@@ -56,6 +53,8 @@ export default function ManualForm({ tripId, aside }: { tripId: string; aside?: 
           {MESSAGES[result]}
         </p>
       )}
+      {/* 2026-12-21: 제목 줄 오른쪽 → 입력 칸 아래 오른쪽으로 내렸어요 (빈 목록 안내 '아래에서 직접 적거나 자주 사는 물건에서 고르세요' 순서와 같게) */}
+      {aside && <div className="flex justify-end">{aside}</div>}
     </form>
   );
 }
