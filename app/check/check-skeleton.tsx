@@ -6,11 +6,26 @@ import { PAGE_HINTS } from "@/app/page-hints";
 // 이미 점검한 날에는 요약 화면이 나와서 모양이 바뀌어요. 장보기 전 점검이 이 화면의 본래 일이라 고르는 화면에 맞췄어요 (2026-12-16 결정).
 // 천천히 옅어졌다 진해지는 움직임만 써요. '움직임 줄이기'를 켠 휴대폰에서는 멈춰 있어요.
 // showHint: 점검 화면은 할 일 한 줄·링크·안내 칸을 여기서 보여 줘요. 더 고르기(/list/add)는 그 화면에 없어서 false로 불러요.
-export default function CheckSkeleton({ showHint = true }: { showHint?: boolean }) {
+// showTripCard: 점검 화면(/check)만 맨 위 '다음 장보기' 카드 자리를 보여 줘요 (2026-12-21 사용자 요청: 다 불러올 때 목록이 밀리지 않게).
+//   처음 화면(/)은 새로 온 사람이라 카드가 없어서 false예요.
+export default function CheckSkeleton({ showHint = true, showTripCard = false }: { showHint?: boolean; showTripCard?: boolean }) {
   return (
     // 하단 탭은 불러오는 동안에도 그대로 보여요 (2026-12-16 결정). 탭은 물건 고르는 화면이 나올 때만 숨어요.
     <div className="flex flex-col gap-5" role="status" aria-live="polite">
       <span className="sr-only">자주 사는 물건을 불러오는 중이에요…</span>
+      {showTripCard && (
+        // '다음 장보기' 카드 자리 (next-trip-card.tsx와 같은 크기: 작은 제목 → 20px 날짜 + 배지 → 지난번 한 줄). 아래 32px 띄움
+        <div aria-hidden className="panel mb-3 gap-4 motion-safe:animate-pulse">
+          <div className="flex items-start justify-between gap-3">
+            <div className="flex flex-col gap-1">
+              <span className="flex h-5 items-center"><span className="h-3 w-16 rounded-full bg-line/70" /></span>
+              <span className="flex h-7 items-center"><span className="h-5 w-52 rounded-full bg-line/70" /></span>
+            </div>
+            <span className="mt-0.5 h-6 w-12 rounded-full bg-line/70" />
+          </div>
+          <span className="flex h-5 items-center"><span className="h-3.5 w-56 max-w-full rounded-full bg-line/70" /></span>
+        </div>
+      )}
       {showHint && (
         // 할 일 한 줄은 불러오기 전에도 그대로 보여요. 그 아래 '자주 사는 물건 더하기·빼기' 링크 자리 (연필 + 글자)
         <div className="flex flex-col items-start gap-1">

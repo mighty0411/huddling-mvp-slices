@@ -18,7 +18,7 @@ export default function CheckPage() {
       {/* 화면 제목(h1)은 맨 위 헤더에 있어요 (app/page-header.tsx). */}
       {/* 로그인 정보(쿠키)와 DB는 요청할 때만 알 수 있어서 Suspense로 감싸요 (Cache Components 규칙). */}
       {/* 불러오는 동안은 점검 화면 모양의 뼈대를 보여 줘요 (check-skeleton.tsx). */}
-      <Suspense fallback={<CheckSkeleton />}>
+      <Suspense fallback={<CheckSkeleton showTripCard />}>
         <Check />
       </Suspense>
     </main>
