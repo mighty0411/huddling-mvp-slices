@@ -5,6 +5,7 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import CheckForm from "./check-form";
 import CheckSkeleton from "./check-skeleton";
+import WelcomeCard from "./welcome-card";
 
 export default function CheckPage() {
   return (
@@ -90,6 +91,8 @@ async function Check() {
 
   return (
     <div className="flex flex-col gap-5" data-hide-tabs>
+      {/* 처음 온 사람에게만 보이는 안내 카드 (2026-12-21) */}
+      <WelcomeCard />
       {/* 할 일 한 줄, 그 아래 '자주 사는 물건 수정' (2026-12-20). 이미 점검한 날에는 요약 화면이 맨 위 문장으로 대신해요. */}
       <div className="flex flex-col items-start gap-1">
         <p className="page-hint">{PAGE_HINTS.check}</p>
