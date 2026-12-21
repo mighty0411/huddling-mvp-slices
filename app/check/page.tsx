@@ -173,10 +173,10 @@ function AlreadyChecked({ trip }: { trip: OpenTrip }) {
       {/* 점검 뒤 무엇을 할지 알려 줘요 (2026-12-21). 예전 맨 아래 '다음 점검은 장보기 완료 뒤에…' 한 줄은 ④에 담았어요 */}
       <NextSteps />
 
-      {/* 버튼 바로 위 말풍선으로 '다음 할 일 ①'을 이 버튼에서 한다고 알려 줘요 (2026-12-21 사용자 요청) */}
+      {/* 버튼 바로 위 말풍선: 다음 할 일 ①~④는 모두 이 버튼 너머 장보기 목록에서 해요 (2026-12-21 사용자 요청) */}
       <div className="flex flex-col items-center gap-2">
         <p className="relative rounded-lg bg-ink/90 px-3 py-2 text-[0.8125rem] font-semibold text-paper">
-          여기서 물건을 더 골라요
+          다음 할 일은 여기서 해요
           <span aria-hidden className="absolute top-full left-1/2 -ml-1.5 border-x-[6px] border-t-[6px] border-x-transparent border-t-ink/90" />
         </p>
         <Link href="/list" className="btn-primary">
