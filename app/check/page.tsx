@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 import CheckForm from "./check-form";
 import CheckSkeleton from "./check-skeleton";
 import WelcomeCard from "./welcome-card";
+import NextSteps from "./next-steps";
 
 export default function CheckPage() {
   return (
@@ -127,7 +128,8 @@ function AlreadyChecked({ trip }: { trip: OpenTrip }) {
   const count = (source: OpenTrip["trip_items"][number]["source"]) =>
     items.filter((i) => i.source === source).length;
   const stats = [
-    { label: "점검에서 고름", value: count("scan") },
+    // 자주 사는 물건에서 고른 것(점검 + 장보기 목록의 '자주 사는 물건에서 고르기'). 2026-12-21 '점검에서 고름'에서 바꿈
+    { label: "자주 사는 물건", value: count("scan") },
     { label: "가족이 넣음", value: count("family") },
     { label: "직접 적음", value: count("manual") },
   ];
@@ -168,15 +170,19 @@ function AlreadyChecked({ trip }: { trip: OpenTrip }) {
         </div>
       </section>
 
-      <div className="flex flex-col gap-3">
+      {/* 점검 뒤 무엇을 할지 알려 줘요 (2026-12-21). 예전 맨 아래 '다음 점검은 장보기 완료 뒤에…' 한 줄은 ④에 담았어요 */}
+      <NextSteps />
+
+      {/* 버튼 바로 위 말풍선으로 '다음 할 일 ①'을 이 버튼에서 한다고 알려 줘요 (2026-12-21 사용자 요청) */}
+      <div className="flex flex-col items-center gap-2">
+        <p className="relative rounded-lg bg-ink/90 px-3 py-2 text-[0.8125rem] font-semibold text-paper">
+          여기서 물건을 더 골라요
+          <span aria-hidden className="absolute top-full left-1/2 -ml-1.5 border-x-[6px] border-t-[6px] border-x-transparent border-t-ink/90" />
+        </p>
         <Link href="/list" className="btn-primary">
           장보기 목록 보기
         </Link>
       </div>
-
-      <p className="text-[0.8125rem] text-ink-3">
-        다음 점검은 &lsquo;장보기 완료&rsquo;를 누른 뒤에 할 수 있어요.
-      </p>
     </>
   );
 }
