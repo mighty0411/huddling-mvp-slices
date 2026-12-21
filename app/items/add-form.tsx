@@ -43,7 +43,7 @@ export default function AddForm() {
 
   return (
     <form action={action} className="flex flex-col gap-2">
-      <label htmlFor="frequent-name" className="row-head text-sm">
+      <label htmlFor="frequent-name" className="row-head text-sm text-ink-2">
         자주 사는 물건 더하기
       </label>
       <div className="flex gap-2">
