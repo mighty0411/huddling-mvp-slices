@@ -7,7 +7,6 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import CheckForm from "./check-form";
 import CheckSkeleton from "./check-skeleton";
-import WelcomeCard from "./welcome-card";
 import NextSteps from "./next-steps";
 import NextTip from "./next-tip";
 import NextTripCard, { type LastTrip, type NextTrip } from "./next-trip-card";
@@ -69,7 +68,7 @@ async function Check() {
     ? { finishedAt: done.finished_at, bought: done.trip_items.filter((i) => i.checked && !i.removed).length }
     : null;
 
-  // 점검 전(맨 위)과 이미 점검한 화면(장보기 순서 아래)이 같은 '다음 장보기' 카드를 써요.
+  // 점검 전(맨 위)과 이미 점검한 화면(담음 막대 아래)이 같은 '다음 장보기' 카드를 써요.
   // 점검한 뒤에는 오늘 장보기를 '다음'으로 보여 주지 않아요 (checked).
   const checked = openTrips.length > 0;
   const tripCard = <NextTripCard next={next} last={last} today={todayInSeoul()} checked={checked} />;
@@ -93,10 +92,10 @@ async function Check() {
 
   return (
     <div className="flex flex-col gap-5" data-hide-tabs>
+      {/* 지금 단계: 1 / 3 물건 고르기 (2026-12-22) */}
+      <NextSteps now={0} />
       {/* 다음 장보기 카드 (2026-12-21 사용자 결정, 시안 A). 처음 온 사람(설정·기록 둘 다 없음)은 안 보여요 */}
       {tripCard}
-      {/* 처음 온 사람에게만 보이는 안내 카드 (2026-12-21) */}
-      <WelcomeCard />
       {/* 할 일 한 줄, 그 아래 '자주 사는 물건 더하기·빼기' (2026-12-20, 2026-12-21 '수정'에서 바꿈: 여기서 더할 수 있다는 게 안 보였어요). 이미 점검한 날에는 요약 화면이 맨 위 문장으로 대신해요. */}
       <div className="flex flex-col items-start gap-1">
         <p className="page-hint">{PAGE_HINTS.check}</p>
@@ -136,6 +135,8 @@ function AlreadyChecked({ trip, tripCard }: { trip: OpenTrip; tripCard: React.Re
 
   return (
     <>
+      {/* 지금 단계: 2 / 3 물건 체크. 다 담으면 3 / 3 장보기 완료 (2026-12-22) */}
+      <NextSteps now={total > 0 && done === total ? 2 : 1} />
       <section className="flex flex-col gap-1">
         {/* 이미 점검한 날에는 이 문장이 화면 맨 위 설명 한 줄이에요. 그래서 같은 크기(.page-hint, 24px) (2026-12-21) */}
         <p className="page-hint">이번 장보기는 이미 점검했어요</p>
@@ -158,10 +159,8 @@ function AlreadyChecked({ trip, tripCard }: { trip: OpenTrip; tripCard: React.Re
             style={{ width: total ? `${(done / total) * 100}%` : "0%" }}
           />
         </div>
+        <p className="text-sm text-ink-2">장보기를 끝내야 다음에 또 점검할 수 있어요.</p>
       </section>
-
-      {/* 장보기 순서. 다 담으면 '장보기 완료'가 지금 할 단계예요 (2026-12-22: 4단계 목록이 길다는 의견으로 줄임) */}
-      <NextSteps allDone={total > 0 && done === total} />
 
       {/* 이번 장보기 이야기가 끝난 뒤에 다음 장보기 카드 (2026-12-22: 맨 위에서 여기로 옮김) */}
       {tripCard}

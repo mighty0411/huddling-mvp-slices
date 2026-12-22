@@ -43,8 +43,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col">
         {/* 헤더는 위에 고정돼요 (2026-12-20). 스크롤해도 지금 화면 이름이 보여요.
             2026-12-22: 랜딩(data-landing)에서는 PC 폭에 맞춰 넓어져요. */}
-        <header className="sticky top-0 z-20 border-b border-line bg-paper/95 backdrop-blur-sm">
-          <div className="mx-auto flex h-14 w-full max-w-md items-center px-5 [body:has([data-landing])_&]:max-w-5xl">
+        {/* 높이 48px, 아래 선 없음 (2026-12-22 사용자 요청) */}
+        <header className="sticky top-0 z-20 bg-paper/95 backdrop-blur-sm">
+          <div className="mx-auto flex h-12 w-full max-w-md items-center px-5 [body:has([data-landing])_&]:max-w-5xl">
             {/* 지금 화면 이름을 보여 줘요. 주소를 읽어야 해서 Suspense로 감싸요 (Cache Components 규칙). */}
             <Suspense fallback={<Brand />}>
               <PageHeader />

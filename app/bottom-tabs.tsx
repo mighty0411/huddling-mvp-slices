@@ -9,6 +9,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
+import SettingsIcon from "./settings-icon";
 
 // 가족이 넣은 새 물건 점 (2026-12-21)
 // - 진행 중 장보기에 가족이 넣은 물건 중, 장보기 목록을 마지막으로 본 뒤에 들어온 게 있으면 탭에 빨간 점.
@@ -113,14 +114,7 @@ const tabs = [
         <circle cx="9.5" cy="15" r="2.1" fill="currentColor" stroke="#fff" strokeWidth={1.9} />
       </svg>
     ),
-    off: (
-      <svg {...line}>
-        <rect x="3" y="3.5" width="18" height="17" rx="4" />
-        <path d="M6.8 9h10.4M6.8 15h10.4" />
-        <circle cx="14.5" cy="9" r="2" fill="#fff" />
-        <circle cx="9.5" cy="15" r="2" fill="#fff" />
-      </svg>
-    ),
+    off: <SettingsIcon />,
   },
 ];
 

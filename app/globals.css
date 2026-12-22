@@ -240,5 +240,4 @@
 body:has(.page-tinted:not([style*="display: none"])) header,
 body:has(main:not([style*="display: none"]) .need-start) header {
   background-color: rgb(244 245 249 / 0.95);
-  border-color: transparent;
 }

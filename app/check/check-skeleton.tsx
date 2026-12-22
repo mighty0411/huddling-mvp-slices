@@ -13,6 +13,16 @@ export default function CheckSkeleton({ showHint = true, showTripCard = false }:
     // 하단 탭은 불러오는 동안에도 그대로 보여요 (2026-12-16 결정). 탭은 물건 고르는 화면이 나올 때만 숨어요.
     <div className="flex flex-col gap-5" role="status" aria-live="polite">
       <span className="sr-only">자주 사는 물건을 불러오는 중이에요…</span>
+      {/* 점검 화면(/check)만 맨 위 진행 막대 자리 (next-steps.tsx와 같은 크기: 8px 막대 → 8px → 14px 글자) */}
+      {showTripCard && (
+        <div aria-hidden className="-mt-4 mb-3 flex flex-col gap-2 motion-safe:animate-pulse">
+          <span className="h-2 rounded-full bg-paper-2" />
+          <span className="flex h-5 items-center justify-between">
+            <span className="h-3.5 w-14 rounded-full bg-paper-2" />
+            <span className="h-3.5 w-20 rounded-full bg-paper-2" />
+          </span>
+        </div>
+      )}
       {showTripCard && (
         // '다음 장보기' 카드 자리 (next-trip-card.tsx와 같은 크기: 작은 제목 → 20px 날짜 + 배지 → 지난번 한 줄). 아래 32px 띄움
         <div aria-hidden className="panel mb-3 gap-4 motion-safe:animate-pulse">

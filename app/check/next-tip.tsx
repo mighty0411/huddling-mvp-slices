@@ -2,7 +2,7 @@
 
 // 점검 후 화면 [장보기 목록 보기] 버튼 위 말풍선 "다음 할 일은 여기서 해요" (2026-12-21).
 // 2026-12-21 사용자 요청: 오른쪽 X로 닫을 수 있어요. 한 번 닫으면 이 휴대폰 브라우저에서는 다시 안 나와요
-// (처음 안내 카드와 같은 방식, DB 변경 없음).
+// (DB 변경 없음).
 import { useState, useSyncExternalStore } from "react";
 
 const CLOSED_KEY = "next-tip-closed";
