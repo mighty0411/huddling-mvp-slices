@@ -10,10 +10,10 @@ export default function GlobalError({ error, retry }: { error: unknown; retry: (
     console.error(error);
   }, [error]);
   return (
-    <html lang="ko">
-      <body>
+    <html lang="ko" className="h-full">
+      <body className="flex min-h-full flex-col">
         <title>챙겨와 · 장보기 직전 1분 점검</title>
-        <main className="page page-tinted">
+        <main className="page">
           <ErrorCard retry={retry} />
         </main>
       </body>

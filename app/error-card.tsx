@@ -5,7 +5,7 @@ import SceneArt from "./list/scene-art";
 
 export default function ErrorCard({ retry }: { retry: () => void }) {
   return (
-    <div role="alert" className="panel flex flex-col items-center gap-3 py-10 text-center">
+    <div role="alert" className="panel full-scene flex flex-col items-center gap-3 py-10 text-center">
       <div className="mb-2">
         <SceneArt kind="memo" />
       </div>

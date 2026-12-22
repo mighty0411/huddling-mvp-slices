@@ -1,7 +1,7 @@
-// 담음 도넛 (2026-12-22). 점검 화면 카드(80px)와 장보기 목록 아래 줄(28px)이 같이 써요.
-// 담은 만큼 ink, 나머지는 paper-2. 두께는 지름의 1/10 (작은 것은 잘 보이게 4px).
-export default function Donut({ done, total, size }: { done: number; total: number; size: 28 | 80 }) {
-  const stroke = size === 80 ? 8 : 4;
+// 담음 도넛 (2026-12-22). 점검 화면 담음 카드(80px)만 써요. 장보기 목록 아래 줄은 긴 막대예요.
+// 담은 만큼 ink, 나머지는 paper-2. 두께는 지름의 1/10.
+export default function Donut({ done, total, size }: { done: number; total: number; size: number }) {
+  const stroke = size / 10;
   const r = (size - stroke) / 2;
   const length = 2 * Math.PI * r;
   const ratio = total ? done / total : 0;

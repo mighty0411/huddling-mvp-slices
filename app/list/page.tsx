@@ -21,10 +21,7 @@ import { PAGE_HINTS } from "../page-hints";
 export default function ListPage({ searchParams }: PageProps<"/list">) {
   return (
     <main className="page page-tinted">
-      {/* 화면 제목(h1)은 맨 위 헤더에 있어요 (app/page-header.tsx). 그 아래 내용 맨 위에 할 일 한 줄. */}
-      <div className="page-head">
-        <p className="page-hint">{PAGE_HINTS.list}</p>
-      </div>
+      {/* 화면 제목(h1)은 맨 위 헤더에 있어요 (app/page-header.tsx). */}
       {/* 로그인 정보(쿠키)와 DB는 요청할 때만 알 수 있어서 Suspense로 감싸요 (Cache Components 규칙). */}
       <Suspense fallback={<ListSkeleton />}>
         <List searchParams={searchParams} />
@@ -89,6 +86,10 @@ async function List({ searchParams }: { searchParams: PageProps<"/list">["search
 
   return (
     <>
+      {/* 할 일 한 줄은 장보기 중일 때만. '수고했어요!'·'먼저 점검을 해 주세요' 카드에는 맞지 않는 말이라 없어요 (2026-12-22 사용자 요청) */}
+      <div className="page-head">
+        <p className="page-hint">{PAGE_HINTS.list}</p>
+      </div>
       {/* 가족에게 묻기는 회색 카드 하나로 묶어 목록과 나눠요. 보낸 뒤엔 한 줄로 작아져요 (2026-12-20). */}
       <ShareButton tripId={trip.id} shareToken={trip.share_token} shared={!!trip.shared_at} variant="card" />
       {/* 비었을 때 안내도 ItemList가 보여 줘요 (마지막 물건을 빼도 '되돌리기'가 남게). */}

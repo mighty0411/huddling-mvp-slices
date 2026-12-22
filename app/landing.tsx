@@ -6,7 +6,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import Donut from "./donut";
 import ItemArt from "./item-art";
 import SettingsIcon from "./settings-icon";
 import PhoneDemo from "./landing-demo";
@@ -309,23 +308,20 @@ function ListDemo() {
         </ol>
         {/* 실제로는 하단 탭 위에 붙은 줄이에요 (design.md 패턴 14). 목업은 아래를 잘라서 목록 바로 아래에 둬요 */}
         <div className="flex items-center gap-3 rounded-2xl bg-paper p-4">
-          <div className="flex-1 text-sm font-bold">
-            <Swap
-              items={(
-                [
-                  ["lp-off1", 0],
-                  ["lp-mid12", 1],
-                  ["lp-mid23", 2],
-                  ["lp-on3", 3],
-                ] as const
-              ).map(([cls, n]) => [
-                cls,
-                <span key={n} className="flex items-center gap-2">
-                  <Donut done={n} total={3} size={28} />
-                  {n === 3 ? "다 담았어요" : `${n} / 3 담음`}
-                </span>,
-              ])}
-            />
+          <div className="flex flex-1 flex-col gap-2">
+            <span className="text-sm font-bold">
+              <Swap
+                items={[
+                  ["lp-off1", "0 / 3 담음"],
+                  ["lp-mid12", "1 / 3 담음"],
+                  ["lp-mid23", "2 / 3 담음"],
+                  ["lp-on3", "다 담았어요"],
+                ]}
+              />
+            </span>
+            <span className="h-1.5 overflow-hidden rounded-full bg-paper-2">
+              <span className="lp-bar block h-full rounded-full bg-ink" />
+            </span>
           </div>
           <span className="btn-primary min-h-12 w-auto px-4 text-base">장보기 완료</span>
         </div>

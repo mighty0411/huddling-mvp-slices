@@ -1,10 +1,10 @@
 // 없는 주소를 열었을 때 (2026-12-21). Next.js 기본 영어 화면 대신 우리 그림 카드를 보여 줘요.
-// 2026-12-22 사용자 요청: 다른 빈 화면과 같은 회색 바탕 + 테두리 없는 흰 카드 (page-tinted).
+// 2026-12-22 사용자 요청: 다른 그림 안내와 같은 흰 바탕 + 세로 가운데 (full-scene).
 import EmptyCard from "./list/empty-card";
 
 export default function NotFound() {
   return (
-    <main className="page page-tinted">
+    <main className="page">
       <EmptyCard
         art="memo"
         title="없는 화면이에요"

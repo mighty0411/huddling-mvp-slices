@@ -171,8 +171,7 @@
   /* 회색 바탕 화면 (2026-12-21, 토스처럼): 점검·장보기 목록·장보기 설정·자주 사는 물건에 <main className="page page-tinted">.
      화면 바탕과 맨 위 헤더를 paper-2 회색으로, 그 안 카드(.panel)는 흰색으로 바꿔 카드가 떠 보이게 해요.
      Next.js는 다른 탭으로 옮겨도 앞 화면을 display:none으로 숨겨 남겨 둬요. 숨은 화면은 빼고 봐요. */
-  body:has(.page-tinted:not([style*="display: none"])),
-  body:has(main:not([style*="display: none"]) .need-start) {
+  body:has(.page-tinted:not([style*="display: none"])) {
     @apply bg-paper-2;
   }
   /* 회색 바탕 화면에서는 흰 카드가 바탕색만으로 구분돼서 테두리를 빼요 (2026-12-22 사용자 결정:
@@ -180,10 +179,17 @@
   .page-tinted .panel {
     @apply border-0 bg-paper;
   }
-  /* '먼저 시작해 주세요'(app/need-start.tsx)는 어느 화면이든 장보기 목록 '수고했어요'와 같은 모양 (2026-12-22 사용자 요청: 같은 유형 통일):
-     회색 바탕 + 맨 위 헤더 회색(위 body:has 규칙) + 테두리 없는 흰 카드. 흰 바탕 화면이어도 이 카드가 보이면 회색이 돼요. */
-  .need-start {
-    @apply border-0 bg-paper;
+  /* 그림 안내만 있는 화면 (2026-12-22 사용자 요청): 먼저 시작·먼저 점검·수고했어요·없는 화면·오류·닫힌 링크.
+     어느 화면이든 바탕과 헤더가 흰색이고, 그림 안내는 테두리 없이 헤더와 하단 탭 사이 세로 가운데에 와요.
+     이때 맨 위 '할 일 한 줄'(.page-head)은 맞지 않는 말이라 숨겨요. */
+  .full-scene {
+    @apply my-auto border-0 bg-paper;
+  }
+  main:has(.full-scene) .page-head {
+    @apply hidden;
+  }
+  body:has(main:not([style*="display: none"]) .full-scene) {
+    @apply bg-paper;
   }
 
   /* 메시지 */
@@ -242,9 +248,12 @@
 
 /* 회색 바탕 화면(장보기 목록·설정)의 맨 위 헤더도 회색으로 (2026-12-21). 헤더에 붙은 Tailwind 글자(bg-paper/95)보다 앞서도록
    층(@layer) 밖에 둬요. */
-body:has(.page-tinted:not([style*="display: none"])) header,
-body:has(main:not([style*="display: none"]) .need-start) header {
+body:has(.page-tinted:not([style*="display: none"])) header {
   background-color: rgb(244 245 249 / 0.95);
+}
+/* 그림 안내만 있는 화면(.full-scene)은 헤더도 흰색 */
+body:has(main:not([style*="display: none"]) .full-scene) header {
+  background-color: rgb(255 255 255 / 0.95);
 }
 
 /* 물건 고르는 중(지금 보이는 화면에 data-hide-tabs가 있을 때): 하단 탭은 숨기고, 헤더 설정 아이콘은 보여요.

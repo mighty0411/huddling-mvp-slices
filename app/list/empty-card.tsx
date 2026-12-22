@@ -5,10 +5,11 @@ import SceneArt, { type SceneKind } from "./scene-art";
 // (같은 날 사용자 요청: 빈 장보기 목록 카드와 같은 간격으로 같은 유형 모두 통일. 전: 설명→버튼 40px · 아래 32px · 버튼 카드 가득)
 // 목록이 없을 때 카드 (2026-12-21 무드보드 바텀시트 구성): 3D 그림 96px · 굵은 제목 · 회색 설명 · 버튼
 // 2026-12-22 사용자 요청 "버튼 통일": 그림 카드 버튼은 모두 테두리 버튼(btn-secondary, 48px). primary는 이제 아무 곳도 안 써요.
-// className: 카드에 더할 클래스 (2026-12-22: '먼저 시작해 주세요'는 need-start로 어느 화면이든 회색 바탕 + 테두리 없는 흰 카드)
-export default function EmptyCard({ art, title, desc, href, cta, primary, className = "" }: { art: SceneKind; title: string; desc: string; href?: string; cta?: string; primary?: boolean; className?: string }) {
+// 2026-12-22 사용자 요청: 그림 안내만 있는 화면은 흰 바탕 + 세로 가운데 (full-scene, app/globals.css).
+// inCard: 다른 내용 사이에 끼는 빈 목록만 흰 카드 그대로 둬요 (자주 사는 물건 화면).
+export default function EmptyCard({ art, title, desc, href, cta, primary, inCard = false }: { art: SceneKind; title: string; desc: string; href?: string; cta?: string; primary?: boolean; inCard?: boolean }) {
   return (
-    <div className={`panel ${className} flex flex-col items-center gap-3 py-10 text-center`}>
+    <div className={`panel ${inCard ? "" : "full-scene"} flex flex-col items-center gap-3 py-10 text-center`}>
       <div className="mb-2">
         <SceneArt kind={art} />
       </div>
