@@ -13,7 +13,7 @@ const STEPS = [
   { title: "떨어진 물건 고르기", desc: "아래에서 다 떨어진 것만 골라요." },
   { title: "가족에게 빠진 것 묻기", desc: "장보기 목록 맨 위 카드로 링크를 보내요." },
   { title: "마트에서 담으며 체크", desc: "담을 때마다 장보기 목록에서 체크해요." },
-  // 2026-12-21: 끝내야 다음 점검을 할 수 있다는 걸 처음부터 알 수 있게 (다음 할 일 카드 ④와 같은 문구)
+  // 2026-12-21: 끝내야 다음 점검을 할 수 있다는 걸 처음부터 알 수 있게
   { title: "장보기 완료 누르기", desc: "끝내야 다음 장보기 때 다시 점검할 수 있어요." },
 ];
 
@@ -33,7 +33,7 @@ export default function WelcomeCard() {
   if (seen || dismissed) return null;
 
   return (
-    // 2026-12-22 사용자 결정: 점검 후 '다음 할 일' 카드와 똑같은 모양(제목 하나 20px 굵게 — 다음 장보기 날짜 줄과 같은 글자, 간격 16px, 제목↔설명 4px).
+    // 2026-12-22 사용자 결정: 제목 하나(20px 굵게 — 다음 장보기 날짜 줄과 같은 글자, 간격 16px, 제목↔설명 4px).
     // 예전 작은 줄 '처음 오셨나요?'와 20px 제목은 뺐어요.
     <section className="flex flex-col gap-4 rounded-2xl bg-paper-2 p-5" aria-labelledby="welcome-title">
       <h2 id="welcome-title" className="text-xl font-bold tracking-[-0.02em]">
