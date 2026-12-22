@@ -39,10 +39,10 @@ export default function AddForm({ items, inList }: { items: Item[]; inList: stri
                 // 2026-12-21: 점검 칸과 같은 모양 (흰 카드, 고르면 주색 테두리, 동그라미 체크, 물건 그림)
                 className={`flex min-h-14 w-full items-center gap-2 rounded-xl border px-3 text-left font-medium transition-colors ${
                   have
-                    ? "cursor-not-allowed border-line bg-paper-2 text-ink-3"
+                    ? "cursor-not-allowed border-transparent bg-disabled-bg text-ink-3"
                     : on
                       ? "border-brand bg-paper text-ink ring-1 ring-brand"
-                      : "border-line bg-paper hover:bg-paper-2"
+                      : "border-transparent bg-paper hover:border-line"
                 }`}
               >
                 <span
@@ -73,8 +73,8 @@ export default function AddForm({ items, inList }: { items: Item[]; inList: stri
 
       {state?.error && <p className="msg-error">{state.error}</p>}
 
-      <div className="sticky bottom-0 -mx-5 flex flex-col gap-1 bg-gradient-to-t from-paper from-70% to-paper/0 px-5 pt-6 pb-4">
-        <button type="submit" disabled={pending || picked.size === 0} className="btn-primary disabled:opacity-40">
+      <div className="sticky bottom-0 -mx-5 flex flex-col gap-1 bg-gradient-to-t from-paper-2 from-70% to-paper-2/0 px-5 pt-6 pb-4">
+        <button type="submit" disabled={pending || picked.size === 0} className="btn-primary disabled:bg-line disabled:text-ink-3">
           {pending ? "더하는 중…" : `목록에 더하기 (${picked.size}개)`}
         </button>
         <Link

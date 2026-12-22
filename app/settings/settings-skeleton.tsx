@@ -31,7 +31,7 @@ export default function SettingsSkeleton() {
           <CardBone height="h-[178px]" lines={["w-32", "w-40", "w-full"]} icon />
         </div>
         {/* 안내 한 줄 */}
-        <span className="h-4 w-52 rounded-full bg-paper-2" />
+        <span className="h-4 w-52 rounded-full bg-line/70" />
       </div>
     </>
   );

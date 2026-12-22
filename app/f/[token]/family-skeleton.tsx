@@ -6,12 +6,14 @@ export default function FamilySkeleton() {
     <div className="flex flex-col gap-5" role="status" aria-live="polite">
       <span className="sr-only">불러오는 중이에요…</span>
       <div aria-hidden className="flex flex-col gap-5 motion-safe:animate-pulse">
-        <span className="flex h-[2.0625rem] items-center">
-          <span className="h-6 w-40 rounded-full bg-paper-2" />
-        </span>
-        <span className="flex h-6 items-center">
-          <span className="h-3.5 w-52 rounded-full bg-paper-2" />
-        </span>
+        <div className="page-head">
+          <span className="flex h-[2.0625rem] items-center">
+            <span className="h-6 w-40 rounded-full bg-paper-2" />
+          </span>
+          <span className="flex h-6 items-center">
+            <span className="h-3.5 w-52 rounded-full bg-paper-2" />
+          </span>
+        </div>
         <div className="flex flex-col gap-3">
           <span className="h-13 rounded-xl border border-line bg-paper" />
           <span className="h-14 rounded-xl bg-paper-2" />

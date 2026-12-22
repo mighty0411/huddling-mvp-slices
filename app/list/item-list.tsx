@@ -70,6 +70,8 @@ export default function ItemList({ tripId, items }: { tripId: string; items: Lis
     });
   }
 
+  const checkedCount = optimistic.filter((it) => it.checked).length;
+
   return (
     <div className="flex flex-col gap-2">
       {optimistic.length > 0 && (
@@ -160,7 +162,7 @@ export default function ItemList({ tripId, items }: { tripId: string; items: Lis
       )}
       <FinishButton
         tripId={tripId}
-        checkedCount={optimistic.filter((it) => it.checked).length}
+        checkedCount={checkedCount}
         total={optimistic.length}
       />
     </div>

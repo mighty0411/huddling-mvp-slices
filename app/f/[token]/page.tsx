@@ -41,8 +41,10 @@ async function Family({ params }: { params: PageProps<"/f/[token]">["params"] })
 
   return (
     <>
-      <h1 className="page-title">뭐 사 올까요?</h1>
-      <p className="lead">필요한 물건 이름을 적어 주세요.</p>
+      <div className="page-head">
+        <h1 className="page-title">뭐 사 올까요?</h1>
+        <p className="lead">필요한 물건 이름을 적어 주세요.</p>
+      </div>
       <FamilyForm token={token} />
     </>
   );

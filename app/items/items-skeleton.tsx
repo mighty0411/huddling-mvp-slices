@@ -7,7 +7,7 @@ export default function ItemsSkeleton() {
       {/* 더하기 칸 자리 (이름표 + 입력 칸 + 더하기 버튼) */}
       <div aria-hidden className="flex flex-col gap-2 motion-safe:animate-pulse">
         <span className="flex h-[19.5px] items-center px-1">
-          <span className="h-3 w-28 rounded-full bg-paper-2" />
+          <span className="h-3 w-28 rounded-full bg-line/70" />
         </span>
         <div className="flex gap-2">
           <span className="h-13 min-w-0 flex-1 rounded-xl border border-line" />

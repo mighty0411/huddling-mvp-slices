@@ -31,8 +31,9 @@ export default function CheckForm({ items }: { items: Item[] }) {
                 aria-pressed={on}
                 onClick={() => toggle(item.id)}
                 // 2026-12-21 무드보드(세탁 카드): 칸은 늘 흰 카드. 고르면 주색 테두리(2px)로만 표시해요.
+                // 2026-12-22 사용자 요청: 회색 바탕이라 안 고른 칸은 테두리 없음
                 className={`flex min-h-14 w-full items-center gap-2 rounded-xl border px-3 text-left font-medium transition-colors ${
-                  on ? "border-brand bg-paper text-ink ring-1 ring-brand" : "border-line bg-paper hover:bg-paper-2"
+                  on ? "border-brand bg-paper text-ink ring-1 ring-brand" : "border-transparent bg-paper hover:border-line"
                 }`}
               >
                 {/* 체크박스 (2026-12-21 사용자 결정): 동그라미. 안 고름 = 회색 선만, 고름 = 주색으로 채운 동그라미 + 흰 체크 */}
@@ -61,21 +62,22 @@ export default function CheckForm({ items }: { items: Item[] }) {
 
       {/* 목록에 없는 물건 안내 (2026-12-16): 직접 적기(S9)는 점검 뒤 장보기 목록에서 해요. */}
       {/* '자주 사는 물건 더하기·빼기' 링크는 2026-12-20 화면 위쪽(안내 문구 옆)으로 옮겼어요 (check/page.tsx). */}
-      {/* 2026-12-21 사용자 결정(시안 1): 작은 회색 글씨가 잘 안 보여서, 회색 안내 칸 + 연필 아이콘 + 질문으로 */}
-      <div className="flex items-start gap-3 rounded-xl bg-paper-2 p-4">
-        <svg viewBox="0 0 24 24" className="size-5 shrink-0 text-brand" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-          <path d="M4 20h4L19 9l-4-4L4 16v4z" />
-          <path d="M13.5 6.5l4 4" />
-        </svg>
-        <div className="flex flex-col gap-0.5">
-          <p className="font-semibold text-ink">목록에 없는 물건이 있나요?</p>
-          <p className="text-sm text-ink-2">점검을 마친 뒤 장보기 목록에서 직접 적어요.</p>
-        </div>
+      {/* 2026-12-22 사용자 요청: 다음 장보기 카드와 같은 모양 (.panel, 굵은 제목 → 작은 회색 아이콘 + 14px 한 줄).
+          전(2026-12-21): 12px 모서리 칸 + 왼쪽 파란 연필 */}
+      <div className="panel gap-1">
+        <p className="font-bold">목록에 없는 물건이 있나요?</p>
+        <p className="flex items-start gap-1.5 text-sm text-ink-2">
+          <svg viewBox="0 0 24 24" className="mt-0.5 size-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <path d="M4 20h4L18.5 9.5a2.12 2.12 0 0 0-3-3L5 17v3z" />
+            <path d="M13.5 6.5l3 3" />
+          </svg>
+          점검을 마친 뒤 장보기 목록에서 직접 적어요.
+        </p>
       </div>
 
       {state?.error && <p className="msg-error">{state.error}</p>}
 
-      <div className="sticky bottom-0 -mx-5 bg-gradient-to-t from-paper from-70% to-paper/0 px-5 pt-6 pb-4">
+      <div className="sticky bottom-0 -mx-5 bg-gradient-to-t from-paper-2 from-70% to-paper-2/0 px-5 pt-6 pb-4">
         <button type="submit" disabled={pending} className="btn-primary">
           {pending ? "저장하는 중…" : `점검 완료 (${picked.size}개 고름)`}
         </button>

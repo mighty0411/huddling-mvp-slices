@@ -11,8 +11,10 @@ import CheckSkeleton from "@/app/check/check-skeleton";
 
 export default function AddPage() {
   return (
-    <main className="page">
-      <p className="page-hint">{PAGE_HINTS.listAdd}</p>
+    <main className="page page-tinted">
+      <div className="page-head">
+        <p className="page-hint">{PAGE_HINTS.listAdd}</p>
+      </div>
       {/* 로그인 정보(쿠키)와 DB는 요청할 때만 알 수 있어서 Suspense로 감싸요 (Cache Components 규칙). */}
       <Suspense fallback={<CheckSkeleton showHint={false} />}>
         <Add />

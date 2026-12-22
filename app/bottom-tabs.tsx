@@ -121,7 +121,8 @@ const tabs = [
 // 점검 화면에서 물건 고르는 중(data-hide-tabs가 있을 때)에만 숨겨요.
 // 2026-12-20 고침: Next.js는 다른 탭으로 옮겨 가도 앞 화면(점검)을 안 보이게 남겨 둬요.
 // 그래서 '화면 어딘가에 있으면'만 보면 장보기 목록에서도 탭이 사라졌어요. 이제 지금 주소가 /check일 때만 봐요.
-const HIDE_WHEN_PICKING = "[body:has([data-hide-tabs])_&]:hidden";
+// 2026-12-22 고침: 더 고르기(/list/add)에 들렀다 점검으로 오면, 숨어 있는 그 화면 때문에 탭이 사라졌어요. 보이는 화면만 봐요 (globals.css).
+const HIDE_WHEN_PICKING = "hide-when-picking";
 
 function isHidden(pathname: string) {
   // 2026-12-22: 랜딩(/)과 시작하는 중(/start)에도 숨겨요. 아직 계정이 없는 사람이 보는 화면이라서요.

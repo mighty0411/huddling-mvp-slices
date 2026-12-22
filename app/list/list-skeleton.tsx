@@ -4,7 +4,14 @@
 export default function ListSkeleton() {
   return (
     <div className="flex flex-col gap-5" role="status" aria-live="polite">
-      <div aria-hidden className="h-14 rounded-2xl bg-paper-2 motion-safe:animate-pulse" />
+      {/* 가족에게 묻기 카드 자리 (실제와 같은 높이) */}
+      <div aria-hidden className="flex h-28 items-center justify-between rounded-2xl bg-paper p-5 motion-safe:animate-pulse">
+        <span className="flex flex-col gap-2">
+          <span className="h-4 w-44 rounded-full bg-paper-2" />
+          <span className="h-3.5 w-36 rounded-full bg-paper-2" />
+        </span>
+        <span className="size-12 rounded-full bg-paper-2" />
+      </div>
       <div className="flex flex-col gap-2">
         <p className="row-head">
           <span>장보기 목록을 불러오는 중이에요…</span>

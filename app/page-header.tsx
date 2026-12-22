@@ -45,7 +45,7 @@ function SettingsLink() {
     <Link
       href="/settings"
       aria-label="장보기 설정"
-      className="-mr-2.5 ml-auto hidden size-11 place-items-center rounded-xl text-ink transition-colors hover:bg-paper-2 [body:has([data-hide-tabs])_&]:grid"
+      className="-mr-2.5 show-when-picking ml-auto size-11 place-items-center rounded-xl text-ink transition-colors hover:bg-paper-2"
     >
       <SettingsIcon boxed={false} />
     </Link>

@@ -26,8 +26,7 @@
 .lp-tap2,
 .lp-tap3,
 .lp-press2,
-.lp-press3,
-.lp-bar {
+.lp-press3 {
   animation-duration: 5s;
   animation-timing-function: ease-out;
   animation-iteration-count: infinite;
@@ -51,7 +50,6 @@
 .lp-tap3 { opacity: 0; animation-name: tap3; }
 .lp-press2 { animation-name: press2; }
 .lp-press3 { animation-name: press3; }
-.lp-bar { transform-origin: left; animation-name: bar; }
 
 @keyframes on1 { 0%, 14% { opacity: 0; } 20%, 94% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes on2 { 0%, 34% { opacity: 0; } 40%, 94% { opacity: 1; } 100% { opacity: 0; } }
@@ -90,15 +88,6 @@
 /* 버튼이 눌리는 느낌 (실제 주 버튼 :active와 같은 0.97) */
 @keyframes press2 { 0%, 32% { transform: scale(1); } 35% { transform: scale(0.97); } 40%, 100% { transform: scale(1); } }
 @keyframes press3 { 0%, 52% { transform: scale(1); } 55% { transform: scale(0.97); } 60%, 100% { transform: scale(1); } }
-
-/* 담은 개수 막대: 0 → 1/3 → 2/3 → 다 담음 */
-@keyframes bar {
-  0%, 14% { transform: scaleX(0); }
-  20%, 34% { transform: scaleX(0.3333); }
-  40%, 54% { transform: scaleX(0.6667); }
-  60%, 94% { transform: scaleX(1); }
-  100% { transform: scaleX(0); }
-}
 
 @media (prefers-reduced-motion: reduce) {
   .lp-demo * {

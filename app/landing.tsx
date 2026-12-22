@@ -6,7 +6,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import Donut from "./donut";
 import ItemArt from "./item-art";
+import SettingsIcon from "./settings-icon";
 import PhoneDemo from "./landing-demo";
 
 const FEATURES = [
@@ -16,7 +18,7 @@ const FEATURES = [
     title: "떨어진 물건만 눌러서 골라요",
     desc: ["자주 사는 물건 20개가 미리 들어 있어요.", "훑어보고 다 떨어진 것만 누르면 끝이에요."],
     demo: <CheckDemo />,
-    tinted: false,
+    tinted: true,
   },
   {
     who: "가족",
@@ -129,7 +131,7 @@ function Start() {
 /* ───────── 목업 안의 화면 (실제 화면과 같은 클래스·크기, 375px 기준) ───────── */
 
 function Header({ children }: { children: ReactNode }) {
-  return <div className="flex h-14 items-center border-b border-line px-5 text-[1.0625rem] font-bold">{children}</div>;
+  return <div className="flex h-12 items-center justify-between px-5 text-[1.0625rem] font-bold">{children}</div>;
 }
 
 // 손가락 누름 표시 (위치는 화면 375px 기준, 상태 표시줄 아래부터. 2026-12-22 실제 칸 가운데를 재서 맞춤)
@@ -171,16 +173,17 @@ function CheckDemo() {
   const picks: Record<string, string> = { 계란: "lp-on1", 대파: "lp-on2" };
   return (
     <div className="relative">
-      <Header>점검</Header>
-      <div className="flex flex-col gap-5 px-5 pt-6">
-        <div className="flex flex-col gap-1">
-          <p className="page-hint">장보기 전에 떨어진 물건을 골라요.</p>
-          <p className="text-sm text-ink-2 underline underline-offset-4">자주 사는 물건 더하기·빼기</p>
-        </div>
+      <Header>
+        점검
+        <SettingsIcon boxed={false} />
+      </Header>
+      <div className="flex flex-col gap-5 px-5 pt-2">
+        <p className="page-hint mb-3">장보기 전에 떨어진 물건을 골라요.</p>
         <div className="flex flex-col gap-4">
+          <p className="text-sm text-ink-2 underline underline-offset-4">자주 사는 물건 더하기·빼기</p>
           <ul className="grid grid-cols-2 gap-2">
             {items.map((name) => (
-              <li key={name} className="relative flex min-h-14 items-center gap-2 rounded-xl border border-line bg-paper px-3 font-medium">
+              <li key={name} className="relative flex min-h-14 items-center gap-2 rounded-xl border border-transparent bg-paper px-3 font-medium">
                 {picks[name] && <span className={`${picks[name]} absolute -inset-px rounded-xl border-2 border-brand`} />}
                 <span className="relative size-7 shrink-0 rounded-full border-2 border-line bg-paper">
                   {picks[name] && <Check className={`${picks[name]} -inset-0.5`} />}
@@ -205,8 +208,8 @@ function CheckDemo() {
       {/* 점검 완료 뒤: 장보기 목록 (회색 바탕 화면) */}
       <div className="lp-later3 absolute inset-0 h-[812px] bg-paper-2">
         <Header>장보기 목록</Header>
-        <div className="flex flex-col gap-5 px-5 pt-6">
-          <p className="page-hint">더 고르고, 담을 때마다 체크해요.</p>
+        <div className="flex flex-col gap-5 px-5 pt-2">
+          <p className="page-hint mb-3">더 고르고, 담을 때마다 체크해요.</p>
           <ol className="rows rows-plain">
             {["계란", "대파"].map((name) => (
               <li key={name} className="row">
@@ -227,13 +230,13 @@ function CheckDemo() {
 function FamilyDemo() {
   return (
     <div className="relative h-[540px]">
-      <div className="flex h-14 items-center gap-2 border-b border-line px-5">
+      <div className="flex h-12 items-center gap-2 px-5">
         <span className="size-3 rounded-full bg-brand" />
         <span className="text-[0.9375rem] font-bold tracking-[-0.02em]">챙겨와</span>
         <span className="text-[0.8125rem] text-ink-2">장보기 직전 1분 점검</span>
       </div>
-      <div className="flex flex-col gap-5 px-5 pt-6">
-        <div className="flex flex-col gap-2">
+      <div className="flex flex-col gap-5 px-5 pt-2">
+        <div className="page-head">
           <p className="page-title">뭐 사 올까요?</p>
           <p className="lead">필요한 물건 이름을 적어 주세요.</p>
         </div>
@@ -258,11 +261,11 @@ function FamilyDemo() {
           </ul>
         </div>
       </div>
-      <p className="lp-on2 absolute inset-x-4 top-[404px] rounded-xl bg-ink/90 px-4 py-3 text-[0.9375rem] text-paper">
+      <p className="lp-on2 absolute inset-x-4 top-[388px] rounded-xl bg-ink/90 px-4 py-3 text-[0.9375rem] text-paper">
         넣었어요
       </p>
-      <Tap className="lp-tap1" x={188} y={191} />
-      <Tap className="lp-tap2" x={188} y={257} />
+      <Tap className="lp-tap1" x={188} y={175} />
+      <Tap className="lp-tap2" x={188} y={241} />
     </div>
   );
 }
@@ -278,9 +281,9 @@ function ListDemo() {
   return (
     <div className="relative h-[760px] bg-paper-2">
       <Header>장보기 목록</Header>
-      <div className="flex flex-col gap-5 px-5 pt-6">
-        <p className="page-hint">더 고르고, 담을 때마다 체크해요.</p>
-        <div className="flex items-center justify-between gap-3 rounded-2xl bg-paper p-4">
+      <div className="flex flex-col gap-5 px-5 pt-2">
+        <p className="page-hint mb-3">더 고르고, 담을 때마다 체크해요.</p>
+        <div className="flex items-center justify-between gap-3 rounded-2xl bg-paper p-5">
           <span className="flex flex-col gap-0.5">
             <span className="font-semibold">가족에게 물어봤어요</span>
             <span className="text-sm text-ink-2">누르면 링크를 다시 복사해요</span>
@@ -306,27 +309,30 @@ function ListDemo() {
         </ol>
         {/* 실제로는 하단 탭 위에 붙은 줄이에요 (design.md 패턴 14). 목업은 아래를 잘라서 목록 바로 아래에 둬요 */}
         <div className="flex items-center gap-3 rounded-2xl bg-paper p-4">
-          <div className="flex flex-1 flex-col gap-2">
-            <span className="text-sm font-bold">
-              <Swap
-                items={[
-                  ["lp-off1", "0 / 3 담음"],
-                  ["lp-mid12", "1 / 3 담음"],
-                  ["lp-mid23", "2 / 3 담음"],
-                  ["lp-on3", "다 담았어요"],
-                ]}
-              />
-            </span>
-            <span className="h-1.5 overflow-hidden rounded-full bg-paper-2">
-              <span className="lp-bar block h-full rounded-full bg-ink" />
-            </span>
+          <div className="flex-1 text-sm font-bold">
+            <Swap
+              items={(
+                [
+                  ["lp-off1", 0],
+                  ["lp-mid12", 1],
+                  ["lp-mid23", 2],
+                  ["lp-on3", 3],
+                ] as const
+              ).map(([cls, n]) => [
+                cls,
+                <span key={n} className="flex items-center gap-2">
+                  <Donut done={n} total={3} size={28} />
+                  {n === 3 ? "다 담았어요" : `${n} / 3 담음`}
+                </span>,
+              ])}
+            />
           </div>
           <span className="btn-primary min-h-12 w-auto px-4 text-base">장보기 완료</span>
         </div>
       </div>
-      <Tap className="lp-tap1" x={50} y={267} />
-      <Tap className="lp-tap2" x={50} y={371} />
-      <Tap className="lp-tap3" x={50} y={319} />
+      <Tap className="lp-tap1" x={50} y={263} />
+      <Tap className="lp-tap2" x={50} y={367} />
+      <Tap className="lp-tap3" x={50} y={315} />
     </div>
   );
 }

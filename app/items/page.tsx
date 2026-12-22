@@ -13,7 +13,9 @@ export default function ItemsPage() {
   return (
     <main className="page page-tinted">
       {/* 화면 제목(h1)은 맨 위 헤더에 있어요 (app/page-header.tsx). 그 아래 내용 맨 위에 할 일 한 줄. */}
-      <p className="page-hint">{PAGE_HINTS.items}</p>
+      <div className="page-head">
+        <p className="page-hint">{PAGE_HINTS.items}</p>
+      </div>
       {/* 돌아가는 길은 맨 위 헤더의 ← 버튼이에요 (2026-12-20, app/page-header.tsx). */}
       {/* 로그인 정보(쿠키)와 DB는 요청할 때만 알 수 있어서 Suspense로 감싸요 (Cache Components 규칙). */}
       <Suspense fallback={<ItemsSkeleton />}>

@@ -92,12 +92,12 @@ export default function ShareButton({
   if (variant === "card") {
     return (
       // 2026-12-21: 글자 길이만큼 좁혔다가, 같은 날 사용자 요청으로 다시 화면 가로 가득
-      <section aria-label="가족에게 묻기" className="flex flex-col gap-3 rounded-2xl bg-paper p-4">
+      <section aria-label="가족에게 묻기" className="flex flex-col gap-3 rounded-2xl bg-paper p-5">
         {/* 카드 전체가 버튼 (2026-12-21 사용자 결정): 글을 눌러도, 오즈를 눌러도 링크를 복사해요 */}
         <button
           type="button"
           onClick={onAsk}
-          className="group -m-4 flex items-center justify-between gap-3 rounded-2xl p-4 text-left ring-ink transition-shadow hover:ring-1"
+          className="group -m-5 flex items-center justify-between gap-3 rounded-2xl p-5 text-left ring-ink transition-shadow hover:ring-1"
         >
           <span className="flex min-w-0 flex-col gap-0.5">
             <span className="font-semibold">{shared ? "가족에게 물어봤어요" : "가족에게 뭐 살지 물어보세요"}</span>
