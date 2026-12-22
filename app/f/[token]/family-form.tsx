@@ -2,6 +2,7 @@
 // S7. 가족 화면의 입력 칸 (D3: 추가만, 내가 방금 넣은 물건만 보여 줘요)
 // "방금 넣은 물건"은 서버에서 다시 읽지 않고 이 화면이 기억만 해요.
 import { useActionState, useState } from "react";
+import ItemArt from "@/app/item-art";
 import Toast from "@/app/toast";
 import { addFamilyItem, type AddResult } from "./actions";
 
@@ -60,10 +61,12 @@ export default function FamilyForm({ token }: { token: string }) {
             <span>방금 넣은 물건</span>
             <span>{added.length}개</span>
           </p>
-          <ul data-testid="just-added" className="rows">
+          {/* 2026-12-22 사용자 요청: 장보기 목록과 같은 모양 (물건 그림, 줄 사이 선 없음, 한 줄 56px). 흰 바탕이라 바깥 테두리만 남겨요 */}
+          <ul data-testid="just-added" className="rows rows-plain border">
             {added.map((item, i) => (
-              <li key={i} className="row">
-                <span className="min-w-0 flex-1 break-words">{item}</span>
+              <li key={i} className="row py-3.5">
+                <ItemArt name={item} />
+                <span className="min-w-0 flex-1 font-medium break-words">{item}</span>
                 <span className="tag tag-family">가족</span>
               </li>
             ))}

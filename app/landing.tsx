@@ -254,15 +254,16 @@ function FamilyDemo() {
             <span>방금 넣은 물건</span>
             <span>1개</span>
           </p>
-          <ul className="rows">
-            <li className="row">
-              <span className="flex-1">참기름</span>
+          <ul className="rows rows-plain border">
+            <li className="row py-3.5">
+              <ItemArt name="참기름" />
+              <span className="flex-1 font-medium">참기름</span>
               <span className="tag tag-family">가족</span>
             </li>
           </ul>
         </div>
       </div>
-      <p className="lp-on2 absolute inset-x-4 top-[388px] rounded-xl bg-ink/90 px-4 py-3 text-[0.9375rem] text-paper">
+      <p className="lp-on2 absolute inset-x-4 top-[408px] rounded-xl bg-ink/90 px-4 py-3 text-[0.9375rem] text-paper">
         넣었어요
       </p>
       <Tap className="lp-tap1" x={188} y={175} />
