@@ -10,7 +10,7 @@ export default function Error({ error, retry }: { error: unknown; retry: () => v
     console.error(error);
   }, [error]);
   return (
-    <main className="page">
+    <main className="page page-tinted">
       <ErrorCard retry={retry} />
     </main>
   );

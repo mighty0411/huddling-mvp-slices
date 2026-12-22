@@ -13,7 +13,7 @@ export default function GlobalError({ error, retry }: { error: unknown; retry: (
     <html lang="ko">
       <body>
         <title>챙겨와 · 장보기 직전 1분 점검</title>
-        <main className="page">
+        <main className="page page-tinted">
           <ErrorCard retry={retry} />
         </main>
       </body>

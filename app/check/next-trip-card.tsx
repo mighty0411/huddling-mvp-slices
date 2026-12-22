@@ -7,24 +7,27 @@
 //   ② 날만 있음 → 다음 장보기만
 //   ③ 지난번만 있음 → "장보는 날을 정하면…" + [정하기](장보기 설정으로)
 //   ④ 둘 다 있음 → 다음 장보기 + 지난번 한 줄
+// 날짜는 "2026.12.29(화) 오후 2:00" 형식 (2026-12-22 사용자 요청). 오늘이면 "오늘 오후 2:00".
+// 점검을 마친 뒤(checked)에는 오늘이 장보는 날이어도 오늘은 '이번' 장보기라, 내일부터 찾아 그다음 날짜를 보여 줘요 (2026-12-22 사용자 결정).
 // 날짜 줄은 누르는 곳이 아니에요 (2026-12-21 사용자 결정: 바꾸는 일은 드물고, 점검 중에 화면을 떠나지 않게).
 import Link from "next/link";
-import { monthDay, nextShopDate, timeLabel, WEEKDAYS } from "@/app/settings/schedule";
+import { addDaysYmd, dateLabel, nextShopDate, timeLabel, ymdInSeoul } from "@/app/settings/schedule";
 
 export type NextTrip = { weekday: number; time: string; startDate: string | null } | null;
 export type LastTrip = { finishedAt: string; bought: number } | null;
 
-export default function NextTripCard({ next, last, today }: { next: NextTrip; last: LastTrip; today: string }) {
+type Props = { next: NextTrip; last: LastTrip; today: string; checked?: boolean };
+
+export default function NextTripCard({ next, last, today, checked = false }: Props) {
   if (!next && !last) return null;
 
   let date = "";
   let until = "";
   if (next) {
-    const ymd = nextShopDate(today, next.weekday, next.startDate);
+    const ymd = nextShopDate(checked ? addDaysYmd(today, 1) : today, next.weekday, next.startDate);
     const days = Math.round((Date.parse(ymd) - Date.parse(today)) / 86400000);
-    const { month, day } = monthDay(ymd);
     const time = timeLabel(next.time);
-    date = days === 0 ? `오늘 ${time}` : `${month}월 ${day}일 ${WEEKDAYS[next.weekday]} ${time}`;
+    date = days === 0 ? `오늘 ${time}` : `${dateLabel(ymd)} ${time}`;
     until = days === 0 ? "오늘" : days === 1 ? "내일" : `${days}일 뒤`;
   }
 
@@ -32,12 +35,13 @@ export default function NextTripCard({ next, last, today }: { next: NextTrip; la
   return (
     <section className="panel mb-3 gap-4" aria-label="다음 장보기">
       {next ? (
-        <div className="flex items-start justify-between gap-3">
-          <div className="flex flex-col gap-1">
+        // 배지는 이름표 줄에 둬요. 날짜가 카드 너비를 다 써서 휴대폰에서도 한 줄에 들어가요 (2026-12-22)
+        <div className="flex flex-col gap-1">
+          <div className="flex items-center justify-between gap-3">
             <p className="text-[0.8125rem] font-semibold text-ink-3">다음 장보기</p>
-            <p className="text-xl font-bold tracking-[-0.02em]">{date}</p>
+            <span className="tag -my-1 shrink-0 bg-paper-2 font-semibold">{until}</span>
           </div>
-          <span className="tag mt-0.5 shrink-0 bg-paper-2 font-semibold">{until}</span>
+          <p className="text-xl font-bold tracking-[-0.02em]">{date}</p>
         </div>
       ) : (
         // ③ 날을 아직 안 정함: 알림을 받도록 장보기 설정으로 이끌어요 (점검을 잊지 않게 하는 게 가장 먼저 확인할 가정)
@@ -64,11 +68,8 @@ export default function NextTripCard({ next, last, today }: { next: NextTrip; la
   );
 }
 
-// "지난번 12월 19일엔 물건 7개를 샀어요." (산 물건이 없으면 "지난번 12월 19일에 장을 봤어요.")
+// "지난번 2026.12.19(토)에 물건 7개를 샀어요." (산 물건이 없으면 "지난번 2026.12.19(토)에 장을 봤어요.")
 function lastSentence(last: NonNullable<LastTrip>) {
-  const ymd = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit" }).format(
-    new Date(last.finishedAt),
-  );
-  const { month, day } = monthDay(ymd);
-  return last.bought > 0 ? `지난번 ${month}월 ${day}일엔 물건 ${last.bought}개를 샀어요.` : `지난번 ${month}월 ${day}일에 장을 봤어요.`;
+  const date = dateLabel(ymdInSeoul(new Date(last.finishedAt)));
+  return last.bought > 0 ? `지난번 ${date}에 물건 ${last.bought}개를 샀어요.` : `지난번 ${date}에 장을 봤어요.`;
 }

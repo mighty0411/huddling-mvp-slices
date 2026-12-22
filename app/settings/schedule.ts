@@ -11,14 +11,17 @@ export const ALERT_TIMES = Array.from({ length: 36 }, (_, i) => {
   return `${String(Math.floor(mins / 60)).padStart(2, "0")}:${mins % 60 === 0 ? "00" : "30"}`;
 });
 
-// "10:00:00" 또는 "10:00" → "오전 10시", "12:30" → "오후 12시 30분", "14:00" → "오후 2시"
-// 2026-12-21: 낮 12시 → 오후 12시 (목록에서 낮·오후가 섞여 보여서 오전·오후 두 가지로만)
+// 앱의 날짜·시간 글자는 모두 "2026.12.26(토) 오후 2:00" 형식 (2026-12-22 사용자 요청). 아래 두 함수로만 만들어요.
+// "14:00" 또는 "14:00:00" → "오후 2:00", "12:30" → "오후 12:30" (낮 12시도 오후)
+// 오전·오후와 숫자 사이는 줄이 바뀌지 않는 빈칸이라, 자리가 좁아도 시간이 갈라지지 않아요.
 export function timeLabel(time: string): string {
   const [h, m] = time.split(":").map(Number);
-  const tail = m ? ` ${m}분` : "";
-  const ampm = h < 12 ? "오전" : "오후";
-  const hour12 = h % 12 === 0 ? 12 : h % 12;
-  return `${ampm} ${hour12}시${tail}`;
+  return `${h < 12 ? "오전" : "오후"}\u00a0${h % 12 || 12}:${String(m).padStart(2, "0")}`;
+}
+
+// "2026-12-26" → "2026.12.26(토)"
+export function dateLabel(ymd: string): string {
+  return `${ymd.replaceAll("-", ".")}(${WEEKDAY_SHORT[weekdayOf(ymd)]})`;
 }
 
 // 점검 알림은 나가는 시간 몇 분 전 (D14)
@@ -35,7 +38,7 @@ export function alertTimeOf(time: string): string {
 export const REPEAT_WEEKS = 1;
 export const REPEAT_LABEL = "매주";
 
-// "매주 토요일 오후 2시"
+// "매주 토요일 오후 2:00"
 export function scheduleSentence(weekday: number, time: string): string {
   return `${REPEAT_LABEL} ${WEEKDAYS[weekday]} ${timeLabel(time)}`;
 }
@@ -44,12 +47,17 @@ export function scheduleSentence(weekday: number, time: string): string {
 
 // 오늘 한국 날짜 (서버가 어느 나라에 있어도 같아요)
 export function todayInSeoul(): string {
+  return ymdInSeoul(new Date());
+}
+
+// 어떤 때든 한국 날짜 "2026-12-26"으로
+export function ymdInSeoul(at: Date): string {
   return new Intl.DateTimeFormat("en-CA", {
     timeZone: "Asia/Seoul",
     year: "numeric",
     month: "2-digit",
     day: "2-digit",
-  }).format(new Date());
+  }).format(at);
 }
 
 export function isYmd(s: string): boolean {

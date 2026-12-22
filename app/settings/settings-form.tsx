@@ -17,6 +17,7 @@ import {
   WEEKDAYS,
   WEEKDAY_SHORT,
   addDaysYmd,
+  dateLabel,
   monthDay,
   nextShopDate,
   REPEAT_LABEL,
@@ -227,7 +228,7 @@ function ScheduleForm({
           <p className="text-xl font-bold tracking-[-0.02em]">{ready ? scheduleSentence(weekdayOf(date), time) : "날과 시간을 골라 주세요"}</p>
           {ready && (
             <p className="text-sm text-ink-2">
-              {monthDay(date).month}월 {monthDay(date).day}일부터 · {timeLabel(alertTimeOf(time))} 알림
+              {dateLabel(date)}부터 · {timeLabel(alertTimeOf(time))} 알림
             </p>
           )}
         </div>
@@ -301,7 +302,7 @@ function ScheduleForm({
           <>
             <b className="font-bold">{scheduleSentence(weekdayOf(date), time)}</b>에 나가요.{" "}
             <span className="text-ink-2">
-              {timeLabel(alertTimeOf(time))}에 점검을 알려 드려요. 첫 알림은 {monthDay(date).month}월 {monthDay(date).day}일이에요.
+              {timeLabel(alertTimeOf(time))}에 점검을 알려 드려요. 첫 알림은 {dateLabel(date)}이에요.
             </span>
           </>
         ) : (
@@ -455,7 +456,6 @@ function MonthCalendar({ selected, today, onPick }: { selected: string | null; t
   const cells = Array.from({ length: 42 }, (_, i) => addDaysYmd(start, i));
   const inView = (d: string) => d.slice(0, 7) === view.slice(0, 7);
   const rows = inView(cells[35]) ? 6 : 5;
-  const { month } = monthDay(view);
   const arrow =
     "grid size-11 place-content-center rounded-full text-ink-2 transition-colors hover:bg-paper-2 disabled:text-ink-3/40 disabled:hover:bg-transparent";
   return (
@@ -467,7 +467,7 @@ function MonthCalendar({ selected, today, onPick }: { selected: string | null; t
           </svg>
         </button>
         <p className="font-bold" aria-live="polite">
-          {view.slice(0, 4)}년 {month}월
+          {view.slice(0, 7).replace("-", ".")}
         </p>
         <button type="button" aria-label="다음 달" onClick={() => moveMonth(1)} className={arrow}>
           <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>

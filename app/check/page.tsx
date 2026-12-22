@@ -11,7 +11,7 @@ import WelcomeCard from "./welcome-card";
 import NextSteps from "./next-steps";
 import NextTip from "./next-tip";
 import NextTripCard, { type LastTrip, type NextTrip } from "./next-trip-card";
-import { todayInSeoul } from "@/app/settings/schedule";
+import { dateLabel, timeLabel, todayInSeoul, ymdInSeoul } from "@/app/settings/schedule";
 
 export default function CheckPage() {
   return (
@@ -69,10 +69,12 @@ async function Check() {
     ? { finishedAt: done.finished_at, bought: done.trip_items.filter((i) => i.checked && !i.removed).length }
     : null;
 
-  // 2026-12-21 사용자 요청 "점검 전·후 통일": 이미 점검한 화면도 맨 위에 같은 '다음 장보기' 카드로 시작해요.
-  const tripCard = <NextTripCard next={next} last={last} today={todayInSeoul()} />;
+  // 점검 전(맨 위)과 이미 점검한 화면(장보기 순서 아래)이 같은 '다음 장보기' 카드를 써요.
+  // 점검한 뒤에는 오늘 장보기를 '다음'으로 보여 주지 않아요 (checked).
+  const checked = openTrips.length > 0;
+  const tripCard = <NextTripCard next={next} last={last} today={todayInSeoul()} checked={checked} />;
 
-  if (openTrips.length > 0) {
+  if (checked) {
     return <AlreadyChecked trip={openTrips[0] as OpenTrip} tripCard={tripCard} />;
   }
 
@@ -184,16 +186,9 @@ function AlreadyChecked({ trip, tripCard }: { trip: OpenTrip; tripCard: React.Re
   );
 }
 
-// "12월 16일 오후 3:20" (한국 시간)
+// "2026.12.16(수) 오후 3:20" (한국 시간)
 function formatTime(iso: string) {
-  const parts = new Intl.DateTimeFormat("ko-KR", {
-    timeZone: "Asia/Seoul",
-    month: "numeric",
-    day: "numeric",
-    hour: "numeric",
-    minute: "2-digit",
-    hour12: true,
-  }).formatToParts(new Date(iso));
-  const get = (t: string) => parts.find((p) => p.type === t)?.value ?? "";
-  return `${get("month")}월 ${get("day")}일 ${get("dayPeriod")} ${get("hour")}:${get("minute")}`;
+  const at = new Date(iso);
+  const time = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Seoul", hour: "2-digit", minute: "2-digit" }).format(at); // "15:20"
+  return `${dateLabel(ymdInSeoul(at))} ${timeLabel(time)}`;
 }
