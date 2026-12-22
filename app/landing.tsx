@@ -52,11 +52,13 @@ export default function Landing() {
           {/* 로고·캐릭터는 원본 파일 그대로 써요(unoptimized: 줄이거나 압축하지 않음). 2026-12-22 사용자 요청 "크게 늘리지 말고 PC도 그대로".
               전에는 자동으로 128px 폭으로 줄인 파일을 PC에서 163px로 늘려 보여 줘서 흐릿했어요. */}
           <Image src="/logo.png" alt="챙겨와" width={349} height={120} priority unoptimized className="mb-2 h-9 w-auto self-start md:h-14" />
-          <p className="text-[0.8125rem] font-semibold text-ink-3">집에서 장을 도맡아 보는 사람을 위해</p>
           <h1 className="text-[1.75rem] leading-tight font-extrabold tracking-[-0.03em] text-balance md:text-[2.5rem]">
             장보기 직전 1분, 빠뜨린 물건 없이 챙겨요
           </h1>
-          <p className="text-base text-ink-2">떨어진 물건을 고르고, 가족에게 물어서 한 목록으로 장을 봐요.</p>
+          {/* 2026-12-22 사용자 요청: 제목 위 작은 글('누구를 위한 것')을 없애고 이 설명과 한 문장으로 합쳤어요 (글이 여러 단이라 복잡해 보여서) */}
+          <p className="text-base break-keep text-balance text-ink-2">
+            집에서 장을 도맡아 보는 사람을 위해 <span className="whitespace-nowrap">떨어진 물건과</span> 가족 부탁을 한 목록에 모아 줘요.
+          </p>
         </div>
         <Start />
         </div>
